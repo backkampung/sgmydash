@@ -5,7 +5,8 @@ Live at **https://sgmydash.backkampung.com**
 A single static page for Singapore–Malaysia travellers: Causeway checkpoint
 conditions, SGD→MYR rates (CIMB vs Wise with a fee calculator), weather for
 Singapore / Johor Bahru / Muar, Singapore PSI by region, and SG + Malaysia
-(+ Johor) holidays with the next long weekend highlighted.
+(+ Johor) holidays with the next long weekend highlighted. In English, 中文
+and Bahasa Malaysia.
 
 ## How it stays fresh
 
@@ -13,8 +14,10 @@ Singapore / Johor Bahru / Muar, Singapore PSI by region, and SG + Malaysia
   the rate cannot be read, the rates show N/A — there is no fallback rate.
 - **Checkpoints, weather, PSI, holidays** — fetched live on every page
   open and every 30 minutes while open; holidays re-checked at midnight.
-  If the data cannot be read, the affected cards show N/A — there is no
-  baked snapshot.
+  The page opens with a baked snapshot so it never loads blank; live data
+  replaces it as soon as it arrives. If live data cannot be read, the
+  affected card shows N/A, and a failed background refresh never wipes
+  data that is already showing.
 - **Refresh button** — on the Send card, dim and disabled while the rate is
   fresh, lit and clickable once it is over 5 minutes old. FX never
   auto-refreshes.
@@ -23,9 +26,9 @@ Singapore / Johor Bahru / Muar, Singapore PSI by region, and SG + Malaysia
 
 | Card | Source |
 | --- | --- |
-| Checkpoints | LTA DataMall Traffic Speed Bands v4 + Traffic Incidents. Approach-road speed bands only — **not** immigration clearance time, and no public source publishes clearance times. Singapore side only. |
+| Checkpoints | LTA DataMall Traffic Speed Bands v4 + Traffic Incidents. Approach-road speed bands (BKE / AYE, both directions) only — **not** immigration clearance time, and no public source publishes clearance times. Singapore side only. |
 | Send SGD→MYR | CIMB Singapore board rate, scraped from the `rateList` field at cimbclicks.com.sg/sgd-to-myr (zero fees); Wise live mid-market rate from wise.com/rates/live, used unrounded. |
-| Weather | OpenWeather, Singapore / Johor Bahru / Muar. |
+| Weather | Singapore: NEA (data.gov.sg, no key) — island-wide summary of the 2-hour forecast across 47 areas, with the areas currently expecting rain listed. Johor Bahru: OpenWeather, averaged across 5 points in the JB district. Muar: OpenWeather, single point. |
 | PSI | data.gov.sg `v1/environment/psi`, no key. |
 | Holidays | Singapore (MOM), Malaysia federal and Johor state holidays are all curated files. |
 
@@ -39,6 +42,8 @@ slightly. Check in the Wise app before sending.
 ```
 index.html                        the page (single static file)
 CNAME                             sgmydash.backkampung.com
+fonts.css                         self-hosted fonts (no external requests)
+terms.html                        terms of use
 data/sg-holidays-2026.json        Singapore holidays, curated (MOM)
 data/sg-holidays-2027.json        Singapore holidays, curated (MOM)
 data/my-holidays-2026.json        Malaysia federal holidays, curated
