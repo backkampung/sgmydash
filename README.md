@@ -14,8 +14,10 @@ and Bahasa Malaysia.
   the rate cannot be read, the rates show N/A — there is no fallback rate.
 - **Checkpoints, weather, PSI, holidays** — fetched live on every page
   open and every 30 minutes while open; holidays re-checked at midnight.
-  The page opens with a baked snapshot so it never loads blank; live data
-  replaces it as soon as it arrives. If live data cannot be read, the
+  A loading screen covers the page until the first pull finishes, so the
+  first thing you see is live data, not the baked snapshot. The baked
+  snapshot (15 Nov 2026 values) is an embedded fallback — it is what the
+  page shows with JavaScript disabled. If live data cannot be read, the
   affected card shows N/A, and a failed background refresh never wipes
   data that is already showing.
 - **Refresh button** — on the Send card, dim and disabled while the rate is
