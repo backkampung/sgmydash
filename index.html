@@ -241,6 +241,13 @@
   .fuel-chg.down{color:var(--ok)}
   .fuel-budi{font-size:11px;color:var(--muted);white-space:nowrap}
   .fuel-foot{padding:2px 12px 0;font-size:10px;color:var(--muted)}
+  /* Reduced motion: the global rule stops the ticker, so show all three
+     fuels statically instead of clipping to RON95 only. The track holds a
+     duplicated set for the loop — hide the copies (items 4-6). */
+  @media (prefers-reduced-motion: reduce){
+    .fuel-viewport{height:auto}
+    .fuel-item:nth-child(n+4){display:none}
+  }
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -275,8 +282,6 @@
       <div class="fuel-track" id="fuelTrack"></div>
     </div>
     <div class="fuel-foot"><span id="fuelMeta"></span></div>
-  </div>
-    </div>
   </div>
 
   <div class="offline-banner" id="offlineBanner" role="alert" hidden>
