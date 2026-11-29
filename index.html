@@ -1278,12 +1278,14 @@
       {name:'RON97', price:ron97, chg:chg.ron97, budi:''},
       {name:'Diesel', price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
-    var one = items.map(function(it){
-      return '<div class="fuel-item"><span class="fuel-name">' + it.name + '</span>' +
+    var itemHtml = function(it, hidden){
+      return '<div class="fuel-item"' + (hidden ? ' aria-hidden="true"' : '') + '><span class="fuel-name">' + it.name + '</span>' +
         '<span class="fuel-price">' + it.price + '</span>' + fuelChgHtml(it.chg) +
         (it.budi ? '<span class="fuel-budi">' + it.budi + '</span>' : '') + '</div>';
-    }).join('');
-    track.innerHTML = one + one; // duplicate the set so the CSS loop is seamless
+    };
+    var one = items.map(function(it){ return itemHtml(it, false); }).join('');
+    var dup = items.map(function(it){ return itemHtml(it, true); }).join('');
+    track.innerHTML = one + dup; // duplicate the set so the CSS loop is seamless; the copy is aria-hidden so screen readers hear each price once
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
