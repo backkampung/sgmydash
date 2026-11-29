@@ -1510,6 +1510,15 @@
     if(data && data.holidays) applyHolidays(data.holidays);
     else showHolidaysNA();
     if(data && data.fuel) applyFuel(data.fuel);
+    // Keep the language-switch cache fresh: a midnight refresh carries new
+    // holidays + fuel, so merge them into lastData — otherwise a later
+    // language switch would re-render the old week's fuel prices from lastData.
+    // Only merge into an existing lastData; a holidays-only payload must never
+    // become lastData itself, or it would blank the other cards on a switch.
+    if(lastData && data){
+      if(data.holidays) lastData.holidays = data.holidays;
+      if(data.fuel) lastData.fuel = data.fuel;
+    }
   }
   function fetchWorkerRates(){
     // Rates from the Worker — { wiseRate, cimbRate, updatedAt } (either rate may be
