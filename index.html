@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-11-29.3 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-11-29.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -224,30 +224,20 @@
   .loader-text{font-size:14px;color:var(--muted)}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
   /* MY fuel prices — slim vertical ticker below the header (not a card).
-     One line per fuel: market price + change + BUDI subsidy, scrolling
-     upward continuously and looping seamlessly (the set is duplicated, so
-     after Diesel the list keeps scrolling up into RON95 again). Up = red,
-     down = green. */
+     One line per fuel: market price + change + BUDI subsidy (same size as
+     the market price), flipping upward every 4s. Up = red, down = green. */
   .fuel{margin:10px 0 0}
   .fuel[hidden]{display:none}
   .fuel-viewport{overflow:hidden;height:34px;position:relative}
-  .fuel-track{animation:fuelTicker 12s linear infinite}
-  @keyframes fuelTicker{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  .fuel-track{transition:transform .5s ease}
   .fuel-item{height:34px;display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
   .fuel-name{font-weight:800}
   .fuel-price{font-weight:800;font-size:16px}
   .fuel-chg{font-size:11px;font-weight:700;white-space:nowrap}
   .fuel-chg.up{color:var(--bad)}
   .fuel-chg.down{color:var(--ok)}
-  .fuel-budi{font-size:11px;color:var(--muted);white-space:nowrap}
+  .fuel-budi{font-size:16px;font-weight:800;white-space:nowrap}
   .fuel-foot{padding:2px 12px 0;font-size:10px;color:var(--muted)}
-  /* Reduced motion: the global rule stops the ticker, so show all three
-     fuels statically instead of clipping to RON95 only. The track holds a
-     duplicated set for the loop — hide the copies (items 4-6). */
-  @media (prefers-reduced-motion: reduce){
-    .fuel-viewport{height:auto}
-    .fuel-item:nth-child(n+4){display:none}
-  }
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -1231,12 +1221,11 @@
     renderMergedList($('holAll'), merged);
   }
   /* ============ MY fuel prices — data.gov.my, weekly. A vertical ticker:
-     one line per fuel (market price + change + BUDI subsidy), scrolling up
-     continuously. The item set is duplicated in the track so that after
-     Diesel the list keeps scrolling up into RON95 again — a seamless loop.
-     Up = red, down = green. Only updates on valid data — a failed refresh
-     leaves the last good (still current-week) prices in place instead of
-     blanking them. ============ */
+     one line per fuel (market price + change + BUDI subsidy, same size as
+     the market price), flipping upward every 4s. Up = red, down = green.
+     Only updates on valid data — a failed refresh leaves the last good
+     (still current-week) prices in place instead of blanking them. ============ */
+  var fuelIdx = 0, fuelTimer = null, fuelPopulated = false;
   function fuelFmt(v){ return (v == null || !isFinite(Number(v))) ? null : 'RM' + Number(v).toFixed(2); }
   function fuelChgHtml(chg){
     if(chg == null || !isFinite(Number(chg)) || Number(chg) === 0) return '';
@@ -1263,6 +1252,18 @@
       return new Intl.DateTimeFormat(loc(), {timeZone:'Asia/Singapore', day:'numeric', month:'short', year:'numeric'}).format(d);
     }catch(e){ return ''; }
   }
+  function fuelShow(i){
+    fuelIdx = ((i % 3) + 3) % 3;
+    var track = $('fuelTrack');
+    if(track){
+      var h = (track.children[0] ? track.children[0].offsetHeight : 0) || 34;
+      track.style.transform = 'translateY(' + (-fuelIdx * h) + 'px)';
+    }
+  }
+  function fuelStart(){
+    if(fuelTimer) clearInterval(fuelTimer);
+    fuelTimer = setInterval(function(){ fuelShow(fuelIdx + 1); }, 4000);
+  }
   function applyFuel(f){
     if(!f || typeof f !== 'object' || typeof f.date !== 'string') return;
     var ron95 = fuelFmt(f.ron95), ron97 = fuelFmt(f.ron97), diesel = fuelFmt(f.diesel);
@@ -1278,20 +1279,22 @@
       {name:'RON97', price:ron97, chg:chg.ron97, budi:''},
       {name:'Diesel', price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
-    var itemHtml = function(it, hidden){
-      return '<div class="fuel-item"' + (hidden ? ' aria-hidden="true"' : '') + '><span class="fuel-name">' + it.name + '</span>' +
+    track.innerHTML = items.map(function(it){
+      return '<div class="fuel-item"><span class="fuel-name">' + it.name + '</span>' +
         '<span class="fuel-price">' + it.price + '</span>' + fuelChgHtml(it.chg) +
         (it.budi ? '<span class="fuel-budi">' + it.budi + '</span>' : '') + '</div>';
-    };
-    var one = items.map(function(it){ return itemHtml(it, false); }).join('');
-    var dup = items.map(function(it){ return itemHtml(it, true); }).join('');
-    track.innerHTML = one + dup; // duplicate the set so the CSS loop is seamless; the copy is aria-hidden so screen readers hear each price once
+    }).join('');
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
     setText('fuelMeta', meta);
     var block = $('fuelBlock');
     if(block) block.hidden = false;
+    if(!fuelPopulated){
+      fuelPopulated = true;
+      fuelShow(0);
+      fuelStart();
+    }
   }
   function applyRates(r){
     // Worker-only: r comes from fetchWorkerRates(). A missing rate is
