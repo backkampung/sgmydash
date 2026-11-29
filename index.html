@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-11-29.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-11-29.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -223,25 +223,25 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .loader-text{font-size:14px;color:var(--muted)}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-  /* MY fuel prices — strip below the header, auto-flips vertically by fuel
-     type (RON95 / RON97 / Diesel). Each page shows that fuel's unsubsidised
-     price plus its subsidised variants. Up = red, down = green. */
-  .fuel{margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  /* MY fuel prices — slim strip below the header (not a card), auto-flips
+     vertically by fuel type (RON95 / RON97 / Diesel). Each page shows that
+     fuel's unsubsidised price plus its subsidised variants. Up = red, down = green. */
+  .fuel{margin:10px 0 0}
   .fuel[hidden]{display:none}
-  .fuel-viewport{overflow:hidden;height:64px;position:relative}
+  .fuel-viewport{overflow:hidden;height:56px;position:relative}
   .fuel-pages{transition:transform .5s ease}
-  .fuel-page{height:64px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px}
-  .fuel-row1{display:flex;align-items:baseline;gap:8px;font-size:15px}
+  .fuel-page{height:56px;padding:6px 12px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+  .fuel-row1{display:flex;align-items:baseline;gap:7px;font-size:14px}
   .fuel-name{font-weight:800}
-  .fuel-price{font-weight:800;font-size:17px}
-  .fuel-chg{font-size:12px;font-weight:700;white-space:nowrap}
+  .fuel-price{font-weight:800;font-size:16px}
+  .fuel-chg{font-size:11px;font-weight:700;white-space:nowrap}
   .fuel-chg.up{color:var(--bad)}
   .fuel-chg.down{color:var(--ok)}
   .fuel-chg.flat{color:var(--muted)}
   .fuel-row2{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;white-space:nowrap}
-  .fuel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px 8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .fuel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 12px 0;font-size:10px;color:var(--muted)}
   .fuel-dots{display:flex;gap:6px;flex:0 0 auto}
-  .fuel-dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;min-height:0}
+  .fuel-dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;min-height:0}
   .fuel-dots button.on{background:var(--accent)}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
@@ -611,7 +611,7 @@
     footer_sources: "Sources:", footer_rights: "All rights reserved.", footer_terms: "Terms & Disclaimer", footer_feedback: "Report a problem",
     header_place: "Singapore / Malaysia (UTC+8)",
     rain_likely: "likely", rain_possible: "possible", rain_unlikely: "unlikely",
-    fuel_east: "East Msia", fuel_effective: "Effective {date}", fuel_next: "Next update {date}",
+    fuel_east: "East Msia", fuel_effective: "Effective from {date}", fuel_next: "Next update {date}",
     feels_like: "Feels like {f}°C, H {h}°C / L {l}°C",
     wx_advice_na: "Weather unavailable."
   },
@@ -731,7 +731,7 @@
     footer_sources: "Sumber:", footer_rights: "Hak cipta terpelihara.", footer_terms: "Terma & Penafian", footer_feedback: "Laporkan masalah",
     header_place: "Singapura / Malaysia (UTC+8)",
     rain_likely: "kemungkinan besar", rain_possible: "mungkin", rain_unlikely: "tidak mungkin",
-    fuel_east: "Msia Timur", fuel_effective: "Berkuat kuasa {date}", fuel_next: "Kemas kini seterusnya {date}",
+    fuel_east: "Msia Timur", fuel_effective: "Berkuat kuasa dari {date}", fuel_next: "Kemas kini seterusnya {date}",
     feels_like: "Terasa seperti {f}° · Tertinggi {h}° / Terendah {l}°",
     wx_advice_na: "Cuaca tidak tersedia."
   }
@@ -1283,7 +1283,7 @@
     fuelIdx = ((i % 3) + 3) % 3;
     var pages = $('fuelPages');
     if(pages){
-      var h = (pages.children[0] ? pages.children[0].offsetHeight : 0) || 64;
+      var h = (pages.children[0] ? pages.children[0].offsetHeight : 0) || 56;
       pages.style.transform = 'translateY(' + (-fuelIdx * h) + 'px)';
     }
     var dots = document.querySelectorAll('[data-fuel-dot]');
