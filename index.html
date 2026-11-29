@@ -238,6 +238,11 @@
   .fuel-chg.down{color:var(--ok)}
   .fuel-budi{font-size:16px;font-weight:800;white-space:nowrap}
   .fuel-foot{padding:2px 12px 0;font-size:10px;color:var(--muted)}
+  /* Reduced motion: the JS does not auto-flip (see fuelStart), so show all
+     three fuels statically instead of one at a time. */
+  @media (prefers-reduced-motion: reduce){
+    .fuel-viewport{height:auto}
+  }
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -1262,6 +1267,9 @@
   }
   function fuelStart(){
     if(fuelTimer) clearInterval(fuelTimer);
+    // Reduced motion: do not auto-flip — the CSS expands the viewport so all
+    // three fuels stay visible statically.
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     fuelTimer = setInterval(function(){ fuelShow(fuelIdx + 1); }, 4000);
   }
   function applyFuel(f){
