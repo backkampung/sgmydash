@@ -238,7 +238,7 @@
   .fuel-chg.up{color:var(--bad)}
   .fuel-chg.down{color:var(--ok)}
   .fuel-chg.flat{color:var(--muted)}
-  .fuel-row2{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+  .fuel-row2{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;white-space:nowrap}
   .fuel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px 8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
   .fuel-dots{display:flex;gap:6px;flex:0 0 auto}
   .fuel-dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;min-height:0}
@@ -611,7 +611,7 @@
     footer_sources: "Sources:", footer_rights: "All rights reserved.", footer_terms: "Terms & Disclaimer", footer_feedback: "Report a problem",
     header_place: "Singapore / Malaysia (UTC+8)",
     rain_likely: "likely", rain_possible: "possible", rain_unlikely: "unlikely",
-    fuel_effective: "Effective {date}", fuel_next: "Next update {date}",
+    fuel_east: "East Msia", fuel_effective: "Effective {date}", fuel_next: "Next update {date}",
     feels_like: "Feels like {f}°C, H {h}°C / L {l}°C",
     wx_advice_na: "Weather unavailable."
   },
@@ -671,7 +671,7 @@
     footer_sources: "来源：", footer_rights: "版权所有。", footer_terms: "条款与免责声明", footer_feedback: "反馈问题",
     header_place: "新加坡 / 马来西亚 (UTC+8)",
     rain_likely: "很可能", rain_possible: "可能", rain_unlikely: "不太可能",
-    fuel_effective: "自 {date} 起生效", fuel_next: "下次更新 {date}",
+    fuel_east: "东马", fuel_effective: "自 {date} 起生效", fuel_next: "下次更新 {date}",
     feels_like: "体感 {f}° · 最高 {h}° / 最低 {l}°",
     wx_advice_na: "天气不可用。"
   },
@@ -731,7 +731,7 @@
     footer_sources: "Sumber:", footer_rights: "Hak cipta terpelihara.", footer_terms: "Terma & Penafian", footer_feedback: "Laporkan masalah",
     header_place: "Singapura / Malaysia (UTC+8)",
     rain_likely: "kemungkinan besar", rain_possible: "mungkin", rain_unlikely: "tidak mungkin",
-    fuel_effective: "Berkuat kuasa {date}", fuel_next: "Kemas kini seterusnya {date}",
+    fuel_east: "Msia Timur", fuel_effective: "Berkuat kuasa {date}", fuel_next: "Kemas kini seterusnya {date}",
     feels_like: "Terasa seperti {f}° · Tertinggi {h}° / Terendah {l}°",
     wx_advice_na: "Cuaca tidak tersedia."
   }
@@ -1302,7 +1302,6 @@
     setText('fuelRon97', ron97); fuelChg($('fuelRon97Chg'), chg.ron97);
     setText('fuelDiesel', diesel); fuelChg($('fuelDieselChg'), chg.diesel);
     // Subsidised variants, shown alongside the unsubsidised price on the same page.
-    // East Malaysia diesel is not shown — sgmydash users cross to Johor (Peninsular).
     var sub95 = [];
     if(fuelFmt(f.ron95_budi95) != null) sub95.push('BUDI95 ' + fuelFmt(f.ron95_budi95));
     if(fuelFmt(f.ron95_skps) != null) sub95.push('SKPS ' + fuelFmt(f.ron95_skps));
@@ -1311,6 +1310,7 @@
     var subD = [];
     if(fuelFmt(f.diesel_budi) != null) subD.push('BUDI ' + fuelFmt(f.diesel_budi));
     if(fuelFmt(f.diesel_skds) != null) subD.push('SKDS ' + fuelFmt(f.diesel_skds));
+    if(fuelFmt(f.diesel_eastmsia) != null) subD.push(t('fuel_east') + ' ' + fuelFmt(f.diesel_eastmsia));
     setText('fuelDieselSub', subD.join(' · '));
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
