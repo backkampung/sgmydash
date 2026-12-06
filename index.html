@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-06.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-06.5 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -1728,11 +1728,14 @@
   /* == card-view tracker == */
   // Which card the visitor actually looks at: IntersectionObserver counts a
   // card once it is >=50% visible for >=1s (once per page load per card).
-  // Started from hideLoader, so the full-screen loader never inflates the
-  // counts. On pagehide (visibilitychange to hidden as a mobile fallback)
-  // exactly one beacon carries the viewed list to POST /track. Fire-and-
-  // forget: no UI, no retry, no error if the endpoint is down. Never throws
-  // into the page. The beacon is a plain string (text/plain), so no CORS
+  // Dwell: each card also accumulates total visible time (entry on >=50%,
+  // banked on exit / tab-hide / beacon send), so reach can be told apart
+  // from actually staying to read. Started from hideLoader, so the
+  // full-screen loader never inflates the counts. On pagehide
+  // (visibilitychange to hidden as a mobile fallback) exactly one beacon
+  // carries {cards, dwell, sessionSeconds} to POST /track. Fire-and-forget:
+  // no UI, no retry, no error if the endpoint is down. Never throws into
+  // the page. The beacon is a plain string (text/plain), so no CORS
   // preflight is needed.
   var cardTrackerStarted = false;
   function initCardTracker(){
@@ -1740,15 +1743,25 @@
     try{
       if(!('IntersectionObserver' in window) || !navigator.sendBeacon) return;
       var names = { 'card-checkpoints': 'checkpoints', 'card-fx': 'fx', 'card-weather': 'weather', 'card-psi': 'psi', 'card-holidays': 'holidays' };
-      var viewed = {}, timers = {}, sent = false;
+      var viewed = {}, timers = {}, dwell = {}, entry = {}, sent = false, startMs = Date.now();
       var trackUrl = WORKER_URL.replace(/\/$/, '') + '/track';
+      function bankDwell(name){
+        if(entry[name] != null){ dwell[name] = (dwell[name] || 0) + (Date.now() - entry[name]); entry[name] = null; }
+      }
+      function bankAllDwell(){
+        Object.keys(entry).forEach(bankDwell);
+      }
       var obs = new IntersectionObserver(function(entries){
         entries.forEach(function(en){
           var name = names[en.target.id];
-          if(!name || viewed[name]) return;
+          if(!name) return;
           if(en.isIntersecting && en.intersectionRatio >= 0.5){
-            if(!timers[name]) timers[name] = setTimeout(function(){ viewed[name] = true; timers[name] = null; }, 1000);
-          } else if(timers[name]){ clearTimeout(timers[name]); timers[name] = null; }
+            if(entry[name] == null) entry[name] = Date.now();
+            if(!viewed[name] && !timers[name]) timers[name] = setTimeout(function(){ viewed[name] = true; timers[name] = null; }, 1000);
+          } else {
+            bankDwell(name);
+            if(timers[name]){ clearTimeout(timers[name]); timers[name] = null; }
+          }
         });
       }, { threshold: 0.5 });
       Object.keys(names).forEach(function(id){
@@ -1760,10 +1773,14 @@
       }
       function sendViews(){
         if(sent) return;
+        bankAllDwell();
         var list = Object.keys(viewed);
         if(!list.length) return;
         sent = true;
-        try{ navigator.sendBeacon(trackUrl, JSON.stringify({ cards: list })); }catch(e){}
+        var dwellSecs = {};
+        list.forEach(function(name){ dwellSecs[name] = Math.round((dwell[name] || 0) / 1000); });
+        var body = { cards: list, dwell: dwellSecs, sessionSeconds: Math.max(0, Math.round((Date.now() - startMs) / 1000)) };
+        try{ navigator.sendBeacon(trackUrl, JSON.stringify(body)); }catch(e){}
       }
       window.addEventListener('pagehide', sendViews);
       document.addEventListener('visibilitychange', function(){
