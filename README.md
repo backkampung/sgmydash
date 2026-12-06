@@ -32,7 +32,7 @@ and Bahasa Malaysia.
 | Send SGD→MYR | CIMB Singapore board rate, scraped from the `rateList` field at cimbclicks.com.sg/sgd-to-myr (zero fees); Wise live mid-market rate from wise.com/rates/live, used unrounded. |
 | Weather | Singapore: NEA (data.gov.sg, no key) — island-wide summary of the 2-hour forecast across 47 areas, with the areas currently expecting rain listed. Johor Bahru: OpenWeather, averaged across 5 points in the JB district. Muar: OpenWeather, single point. |
 | PSI | data.gov.sg `v1/environment/psi`, no key. |
-| Holidays | Singapore (MOM), Malaysia federal and Johor state holidays are all curated files. |
+| Holidays | Singapore (MOM), Malaysia federal and Johor state holidays are all curated files. School holidays (SG: MOE; MY Group B: KPM) are curated files too, shown in their own section in the Holidays card. |
 
 ## A note on the Wise calculator
 
@@ -51,6 +51,8 @@ data/sg-holidays-2027.json        Singapore holidays, curated (MOM)
 data/my-holidays-2026.json        Malaysia federal holidays, curated
 data/my-holidays-2027.json        (Prime Minister's Department schedule)
 data/johor-holidays.json          Johor state holidays, curated
+data/sg-school-holidays.json      Singapore school holidays, curated (MOE)
+data/my-school-holidays.json      Malaysia Group B school holidays, curated (KPM)
 ```
 
 ## Notes
