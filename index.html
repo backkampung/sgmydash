@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-06.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-06.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -593,7 +593,7 @@
     hol_days: "{n} days", hol_day1: "1 day",
     hol_replacement_for: "Replacement for {name}",
     hol_tag_johor: "Johor only", hol_tag_replace: "Replacement",
-    hol_school_title: "School holidays", hol_school_now: "Now",
+    hol_school_title: "School holidays", hol_now: "Now",
     footer_snapshot: "Snapshot:", footer_sg_time: ", Singapore time.",
     footer_stale: " Showing last available data — may be out of date.",
     footer_data_na: "Data unavailable — the live data could not be loaded.",
@@ -654,7 +654,7 @@
     hol_days: "{n} 天", hol_day1: "1 天",
     hol_replacement_for: "{name}的补假",
     hol_tag_johor: "仅柔佛", hol_tag_replace: "补假",
-    hol_school_title: "学校假期", hol_school_now: "进行中",
+    hol_school_title: "学校假期", hol_now: "进行中",
     footer_snapshot: "快照：", footer_sg_time: "，新加坡时间。",
     footer_stale: " 显示的是最后可用数据 — 可能已过期。",
     footer_data_na: "数据不可用 — 无法加载实时数据。",
@@ -715,7 +715,7 @@
     hol_days: "{n} hari", hol_day1: "1 hari",
     hol_replacement_for: "Cuti gantian untuk {name}",
     hol_tag_johor: "Johor sahaja", hol_tag_replace: "Gantian",
-    hol_school_title: "Cuti sekolah", hol_school_now: "Sekarang",
+    hol_school_title: "Cuti sekolah", hol_now: "Sekarang",
     footer_snapshot: "Syot kilat:", footer_sg_time: ", waktu Singapura.",
     footer_stale: " Menunjukkan data terakhir yang tersedia — mungkin sudah lapuk.",
     footer_data_na: "Data tidak tersedia — data langsung tidak dapat dimuatkan.",
@@ -1170,6 +1170,7 @@
       });
       if(h.johorOnly && tags.indexOf(t('hol_tag_johor')) === -1) tags += '<span class="tag tag-only">' + esc(t('hol_tag_johor')) + '</span>';
       if(h.replacement) tags += '<span class="tag tag-replace">' + esc(t('hol_tag_replace')) + '</span>';
+      if(x.iso && x.iso === today) tags += '<span class="tag tag-now">' + esc(t('hol_now')) + '</span>';
       var sub = h.sub || h.note || (h.replacementFor ? t('hol_replacement_for').replace('{name}', trHoliday(h.replacementFor)) : '');
       var subHtml = sub ? '<span class="hol-sub">'+esc(sub)+'</span>' : '';
       var dateLabel = h.date || '';
@@ -1240,7 +1241,7 @@
       var sc = String(x.scope || '').toLowerCase();
       if(sc === 'sg') tags += '<span class="tag tag-sg">SG</span>';
       else if(sc === 'my') tags += '<span class="tag tag-my">MY</span>';
-      if(x.start <= today && today <= x.end) tags += '<span class="tag tag-now">' + esc(t('hol_school_now')) + '</span>';
+      if(x.start <= today && today <= x.end) tags += '<span class="tag tag-now">' + esc(t('hol_now')) + '</span>';
       html += '<li><time>' + esc(fmtSchoolRange(x.start, x.end)) + '</time><span class="hol-main">' + esc(trHoliday(x.name)) + tags + '</span></li>';
     });
     ul.innerHTML = html;
