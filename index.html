@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-05.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-06.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -204,6 +204,7 @@
   .tag-replace{background:var(--amber-soft);color:#92400e;border:1px solid #ecd28a}
   .tag-sg{background:#fdecea;color:#b42318;border:1px solid #f5b5ae}
   .tag-my{background:#e8effc;color:#175cd3;border:1px solid #b8cdf5}
+  .tag-now{background:var(--ok);color:#fff;border:1px solid var(--ok)}
   @media(prefers-color-scheme:dark){.tag-replace{color:#fbbf24;border-color:#5a4718}.tag-sg{background:#2a1512;color:#f97066;border-color:#5a2a22}.tag-my{background:#14213d;color:#84adff;border-color:#2f4a7a}}
   .hol-merged li{align-items:flex-start}
   .hol-merged .hol-main{flex:1;min-width:0;line-height:1.4}
@@ -463,6 +464,10 @@
         <ul class="hol hol-merged" id="holAll">
           <li class="hol-empty" data-i18n="hol_empty">Enable JavaScript to load live holidays.</li>
         </ul>
+        <div id="holSchoolWrap" hidden>
+          <h3 data-i18n="hol_school_title">School holidays</h3>
+          <ul class="hol hol-school" id="holSchool"></ul>
+        </div>
       </div>
     </section>
 
@@ -588,6 +593,7 @@
     hol_days: "{n} days", hol_day1: "1 day",
     hol_replacement_for: "Replacement for {name}",
     hol_tag_johor: "Johor only", hol_tag_replace: "Replacement",
+    hol_school_title: "School holidays", hol_school_now: "Now",
     footer_snapshot: "Snapshot:", footer_sg_time: ", Singapore time.",
     footer_stale: " Showing last available data — may be out of date.",
     footer_data_na: "Data unavailable — the live data could not be loaded.",
@@ -648,6 +654,7 @@
     hol_days: "{n} 天", hol_day1: "1 天",
     hol_replacement_for: "{name}的补假",
     hol_tag_johor: "仅柔佛", hol_tag_replace: "补假",
+    hol_school_title: "学校假期", hol_school_now: "进行中",
     footer_snapshot: "快照：", footer_sg_time: "，新加坡时间。",
     footer_stale: " 显示的是最后可用数据 — 可能已过期。",
     footer_data_na: "数据不可用 — 无法加载实时数据。",
@@ -708,6 +715,7 @@
     hol_days: "{n} hari", hol_day1: "1 hari",
     hol_replacement_for: "Cuti gantian untuk {name}",
     hol_tag_johor: "Johor sahaja", hol_tag_replace: "Gantian",
+    hol_school_title: "Cuti sekolah", hol_school_now: "Sekarang",
     footer_snapshot: "Syot kilat:", footer_sg_time: ", waktu Singapura.",
     footer_stale: " Menunjukkan data terakhir yang tersedia — mungkin sudah lapuk.",
     footer_data_na: "Data tidak tersedia — data langsung tidak dapat dimuatkan.",
@@ -735,6 +743,7 @@
     "Christmas Day": {zh:"圣诞节", ms:"Hari Krismas"},
     "Deepavali": {zh:"屠妖节", ms:"Deepavali"},
     "Good Friday": {zh:"耶稣受难日", ms:"Jumaat Agung"},
+    "June Holidays": {zh:"六月假期", ms:"Cuti Jun"},
     "Hari Hol Almarhum Sultan Iskandar": {zh:"已故苏丹依斯干达纪念日", ms:"Hari Hol Almarhum Sultan Iskandar"},
     "Hari Hol Almarhum Sultan Iskandar (Replacement)": {zh:"已故苏丹依斯干达纪念日（补假）", ms:"Hari Hol Almarhum Sultan Iskandar (Gantian)"},
     "Hari Raya Aidiladha": {zh:"哈芝节", ms:"Hari Raya Aidiladha"},
@@ -746,16 +755,23 @@
     "Hari Raya Puasa": {zh:"开斋节", ms:"Hari Raya Puasa"},
     "Labour Day": {zh:"劳动节", ms:"Hari Pekerja"},
     "Malaysia Day": {zh:"马来西亚日", ms:"Hari Malaysia"},
+    "March Holidays": {zh:"三月假期", ms:"Cuti Mac"},
+    "Mid-year Break": {zh:"年中假期", ms:"Cuti Pertengahan Tahun"},
     "National Day": {zh:"国庆日", ms:"Hari Kebangsaan"},
     "New Year's Day": {zh:"元旦", ms:"Hari Tahun Baru"},
     "Nuzul Al-Quran": {zh:"古兰经降示日", ms:"Nuzul Al-Quran"},
+    "September Holidays": {zh:"九月假期", ms:"Cuti September"},
     "Substitute holiday for Deepavali": {zh:"屠妖节补假", ms:"Cuti gantian Deepavali"},
     "Substitute holiday for Hari Raya Aidilfitri (Second Day)": {zh:"开斋节第二天补假", ms:"Cuti gantian Hari Raya Aidilfitri (Hari Kedua)"},
     "Substitute holiday for Wesak Day": {zh:"卫塞节补假", ms:"Cuti gantian Hari Wesak"},
+    "Term 1 Break": {zh:"第一学期假期", ms:"Cuti Penggal 1"},
+    "Term 2 Break": {zh:"第二学期假期", ms:"Cuti Penggal 2"},
     "Thaipusam": {zh:"大宝森节", ms:"Thaipusam"},
     "Thaipusam (Replacement)": {zh:"大宝森节（补假）", ms:"Thaipusam (Gantian)"},
     "Vesak Day": {zh:"卫塞节", ms:"Hari Wesak"},
-    "Wesak Day": {zh:"卫塞节", ms:"Hari Wesak"}
+    "Wesak Day": {zh:"卫塞节", ms:"Hari Wesak"},
+    "Year-end Break": {zh:"年终假期", ms:"Cuti Akhir Persekolahan"},
+    "Year-end Holidays": {zh:"年终假期", ms:"Cuti Akhir Tahun"}
   };
   var WEATHER_COND = {
     "Clear sky": {zh:"晴空", ms:"Langit cerah"},
@@ -1199,6 +1215,43 @@
     }
     return out;
   }
+  function fmtSchoolRange(start, end){
+    // "13–21 Mar 2027" if same month, "29 May – 27 Jun 2027" if same year,
+    // full dates if spanning years. Short so it fits the time column.
+    try{
+      var s = new Date(start + 'T12:00:00+08:00'), e = new Date(end + 'T12:00:00+08:00');
+      if(isNaN(s) || isNaN(e)) return start + ' – ' + end;
+      var mon = function(d){ return new Intl.DateTimeFormat(loc(), {timeZone:'Asia/Singapore', month:'short'}).format(d); };
+      var dm = function(d){ return new Intl.DateTimeFormat(loc(), {timeZone:'Asia/Singapore', day:'numeric', month:'short'}).format(d); };
+      var dmy = function(d){ return new Intl.DateTimeFormat(loc(), {timeZone:'Asia/Singapore', day:'numeric', month:'short', year:'numeric'}).format(d); };
+      if(s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth())
+        return s.getDate() + '–' + e.getDate() + ' ' + mon(s) + ' ' + s.getFullYear();
+      if(s.getFullYear() === e.getFullYear()) return dm(s) + ' – ' + dm(e) + ' ' + s.getFullYear();
+      return dmy(s) + ' – ' + dmy(e);
+    }catch(err){ return start + ' – ' + end; }
+  }
+  function renderSchoolList(ul, items){
+    // items: [{name, start, end, scope}] — upcoming or ongoing only, by start.
+    // Returns true if anything rendered (caller shows the section), else false.
+    if(!ul) return false;
+    var today = todaySgISO();
+    var list = (items || []).filter(function(x){
+      return x && typeof x === 'object' && x.start && x.end && x.end >= today;
+    });
+    list.sort(function(a,b){ return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0); });
+    if(!list.length) return false;
+    var html = '';
+    list.forEach(function(x){
+      var tags = '';
+      var sc = String(x.scope || '').toLowerCase();
+      if(sc === 'sg') tags += '<span class="tag tag-sg">SG</span>';
+      else if(sc === 'my') tags += '<span class="tag tag-my">MY</span>';
+      if(x.start <= today && today <= x.end) tags += '<span class="tag tag-now">' + esc(t('hol_school_now')) + '</span>';
+      html += '<li><time>' + esc(fmtSchoolRange(x.start, x.end)) + '</time><span class="hol-main">' + esc(trHoliday(x.name)) + tags + '</span></li>';
+    });
+    ul.innerHTML = html;
+    return true;
+  }
   function applyHolidays(h){
     if(!h || typeof h !== 'object'){ showHolidaysNA(); return; }
     var merged = h.all || h.merged || h.combined;
@@ -1227,6 +1280,11 @@
       setText('lwDetail', '');
     }
     renderMergedList($('holAll'), merged);
+    // School holidays — own section, hidden when the Worker returns none
+    // (e.g. old Worker) or when nothing is upcoming. Re-renders on a
+    // language switch like the public list, via applyHolidays.
+    var schoolWrap = $('holSchoolWrap'), schoolUl = $('holSchool');
+    if(schoolWrap && schoolUl) schoolWrap.hidden = !renderSchoolList(schoolUl, h.school);
   }
   /* ============ MY fuel prices — data.gov.my, weekly. A vertical ticker:
      one line per fuel (market price + change + BUDI subsidy, same size as
