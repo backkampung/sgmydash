@@ -464,10 +464,6 @@
         <ul class="hol hol-merged" id="holAll">
           <li class="hol-empty" data-i18n="hol_empty">Enable JavaScript to load live holidays.</li>
         </ul>
-        <div id="holSchoolWrap" hidden>
-          <h3 data-i18n="hol_school_title">School holidays</h3>
-          <ul class="hol hol-school" id="holSchool"></ul>
-        </div>
       </div>
     </section>
 
@@ -593,7 +589,7 @@
     hol_days: "{n} days", hol_day1: "1 day",
     hol_replacement_for: "Replacement for {name}",
     hol_tag_johor: "Johor only", hol_tag_replace: "Replacement",
-    hol_school_title: "School holidays", hol_now: "Now",
+    hol_now: "Now",
     footer_snapshot: "Snapshot:", footer_sg_time: ", Singapore time.",
     footer_stale: " Showing last available data — may be out of date.",
     footer_data_na: "Data unavailable — the live data could not be loaded.",
@@ -654,7 +650,7 @@
     hol_days: "{n} 天", hol_day1: "1 天",
     hol_replacement_for: "{name}的补假",
     hol_tag_johor: "仅柔佛", hol_tag_replace: "补假",
-    hol_school_title: "学校假期", hol_now: "进行中",
+    hol_now: "进行中",
     footer_snapshot: "快照：", footer_sg_time: "，新加坡时间。",
     footer_stale: " 显示的是最后可用数据 — 可能已过期。",
     footer_data_na: "数据不可用 — 无法加载实时数据。",
@@ -715,7 +711,7 @@
     hol_days: "{n} hari", hol_day1: "1 hari",
     hol_replacement_for: "Cuti gantian untuk {name}",
     hol_tag_johor: "Johor sahaja", hol_tag_replace: "Gantian",
-    hol_school_title: "Cuti sekolah", hol_now: "Sekarang",
+    hol_now: "Sekarang",
     footer_snapshot: "Syot kilat:", footer_sg_time: ", waktu Singapura.",
     footer_stale: " Menunjukkan data terakhir yang tersedia — mungkin sudah lapuk.",
     footer_data_na: "Data tidak tersedia — data langsung tidak dapat dimuatkan.",
@@ -1139,27 +1135,41 @@
     Object.keys(x).forEach(function(k){ if(Array.isArray(x[k])) out = out.concat(x[k]); });
     return out;
   }
-  function renderMergedList(ul, items){
+  function renderMergedList(ul, items, schoolItems){
+    // One chronological list: public holidays (single dates) + school breaks
+    // (ranges), interleaved by date. A public holiday shows when it is
+    // upcoming (iso >= today); a school break shows while it is upcoming or
+    // ongoing (end >= today). School rows are told apart by their date range
+    // ("21 Nov – 31 Dec 2026") and their break name — no separate section.
     if(!ul) return;
     var today = todaySgISO(), curYear = today.slice(0,4);
-    var list = flattenYearly(items).map(function(h){ return {h:h, iso:isoOf(h)}; })
+    var list = [];
+    flattenYearly(items).map(function(h){ return {h:h, iso:isoOf(h)}; })
       .filter(function(x){ return x.h && typeof x.h === 'object'; })   // a non-object item can't render — drop it
-      .filter(function(x){ return !x.iso || x.iso >= today; });   // upcoming only — past dates hidden
-    list.sort(function(a,b){
-      if(a.iso && b.iso) return a.iso < b.iso ? -1 : (a.iso > b.iso ? 1 : 0);
-      if(a.iso) return -1;
-      if(b.iso) return 1;
-      return 0;
+      .forEach(function(x){ if(!x.iso || x.iso >= today) list.push({kind:'ph', h:x.h, iso:x.iso, key:x.iso || '9999'}); });
+    (schoolItems || []).forEach(function(s){
+      if(!s || typeof s !== 'object' || !s.start || !s.end || s.end < today) return;
+      list.push({kind:'school', s:s, key:s.start});
     });
+    list.sort(function(a,b){ return a.key < b.key ? -1 : (a.key > b.key ? 1 : 0); });
     if(!list.length){
       ul.innerHTML = '<li class="hol-empty">' + esc(t('hol_none')) + '</li>';
       return;
     }
     var html = '', lastYear = '';
-    list.forEach(function(x){
-      var h = x.h;
-      var yr = x.iso ? x.iso.slice(0,4) : '';
+    list.forEach(function(it){
+      var yr = it.key ? it.key.slice(0,4) : '';
       if(yr && yr !== lastYear){ html += yearSepHtml(yr, curYear); lastYear = yr; }
+      if(it.kind === 'school'){
+        var s = it.s, tags = '';
+        var sc = String(s.scope || '').toLowerCase();
+        if(sc === 'sg') tags += '<span class="tag tag-sg">SG</span>';
+        else if(sc === 'my') tags += '<span class="tag tag-my">MY</span>';
+        if(s.start <= today && today <= s.end) tags += '<span class="tag tag-now">' + esc(t('hol_now')) + '</span>';
+        html += '<li><time>' + esc(fmtSchoolRange(s.start, s.end)) + '</time><span class="hol-main">' + esc(trHoliday(s.name)) + tags + '</span><span class="dow">' + esc(dowOf(s.start)) + '</span></li>';
+        return;
+      }
+      var h = it.h;
       var tags = '';
       var scopes = Array.isArray(h.scopes) ? h.scopes : (h.scope ? [h.scope] : []);
       scopes.forEach(function(s){
@@ -1170,12 +1180,12 @@
       });
       if(h.johorOnly && tags.indexOf(t('hol_tag_johor')) === -1) tags += '<span class="tag tag-only">' + esc(t('hol_tag_johor')) + '</span>';
       if(h.replacement) tags += '<span class="tag tag-replace">' + esc(t('hol_tag_replace')) + '</span>';
-      if(x.iso && x.iso === today) tags += '<span class="tag tag-now">' + esc(t('hol_now')) + '</span>';
+      if(it.iso && it.iso === today) tags += '<span class="tag tag-now">' + esc(t('hol_now')) + '</span>';
       var sub = h.sub || h.note || (h.replacementFor ? t('hol_replacement_for').replace('{name}', trHoliday(h.replacementFor)) : '');
       var subHtml = sub ? '<span class="hol-sub">'+esc(sub)+'</span>' : '';
       var dateLabel = h.date || '';
-      if(!dateLabel || /^\d{4}-\d{2}-\d{2}/.test(String(dateLabel))) dateLabel = x.iso ? fmtHolDate(x.iso) : dateLabel;
-      var dow = h.dow || (x.iso ? dowOf(x.iso) : '');
+      if(!dateLabel || /^\d{4}-\d{2}-\d{2}/.test(String(dateLabel))) dateLabel = it.iso ? fmtHolDate(it.iso) : dateLabel;
+      var dow = h.dow || (it.iso ? dowOf(it.iso) : '');
       html += '<li><time>'+esc(dateLabel)+'</time><span class="hol-main">'+esc(trHoliday(h.name||h.label))+tags+subHtml+'</span><span class="dow">'+esc(dow)+'</span></li>';
     });
     ul.innerHTML = html;
@@ -1225,28 +1235,6 @@
       return dmy(s) + ' – ' + dmy(e);
     }catch(err){ return start + ' – ' + end; }
   }
-  function renderSchoolList(ul, items){
-    // items: [{name, start, end, scope}] — upcoming or ongoing only, by start.
-    // Returns true if anything rendered (caller shows the section), else false.
-    if(!ul) return false;
-    var today = todaySgISO();
-    var list = (items || []).filter(function(x){
-      return x && typeof x === 'object' && x.start && x.end && x.end >= today;
-    });
-    list.sort(function(a,b){ return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0); });
-    if(!list.length) return false;
-    var html = '';
-    list.forEach(function(x){
-      var tags = '';
-      var sc = String(x.scope || '').toLowerCase();
-      if(sc === 'sg') tags += '<span class="tag tag-sg">SG</span>';
-      else if(sc === 'my') tags += '<span class="tag tag-my">MY</span>';
-      if(x.start <= today && today <= x.end) tags += '<span class="tag tag-now">' + esc(t('hol_now')) + '</span>';
-      html += '<li><time>' + esc(fmtSchoolRange(x.start, x.end)) + '</time><span class="hol-main">' + esc(trHoliday(x.name)) + tags + '</span></li>';
-    });
-    ul.innerHTML = html;
-    return true;
-  }
   function applyHolidays(h){
     if(!h || typeof h !== 'object'){ showHolidaysNA(); return; }
     var merged = h.all || h.merged || h.combined;
@@ -1274,12 +1262,7 @@
       setText('lwTitle', '');
       setText('lwDetail', '');
     }
-    renderMergedList($('holAll'), merged);
-    // School holidays — own section, hidden when the Worker returns none
-    // (e.g. old Worker) or when nothing is upcoming. Re-renders on a
-    // language switch like the public list, via applyHolidays.
-    var schoolWrap = $('holSchoolWrap'), schoolUl = $('holSchool');
-    if(schoolWrap && schoolUl) schoolWrap.hidden = !renderSchoolList(schoolUl, h.school);
+    renderMergedList($('holAll'), merged, h.school);
   }
   /* ============ MY fuel prices — data.gov.my, weekly. A vertical ticker:
      one line per fuel (market price + change + BUDI subsidy, same size as
