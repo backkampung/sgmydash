@@ -1146,10 +1146,10 @@
     var list = [];
     flattenYearly(items).map(function(h){ return {h:h, iso:isoOf(h)}; })
       .filter(function(x){ return x.h && typeof x.h === 'object'; })   // a non-object item can't render — drop it
-      .forEach(function(x){ if(!x.iso || x.iso >= today) list.push({kind:'ph', h:x.h, iso:x.iso, key:x.iso || '9999'}); });
+      .forEach(function(x){ if(!x.iso || x.iso >= today) list.push({kind:'ph', h:x.h, iso:x.iso, key:x.iso || '9999', yr:x.iso ? x.iso.slice(0,4) : ''}); });
     (schoolItems || []).forEach(function(s){
       if(!s || typeof s !== 'object' || !s.start || !s.end || s.end < today) return;
-      list.push({kind:'school', s:s, key:s.start});
+      list.push({kind:'school', s:s, key:s.start, yr:s.start.slice(0,4)});
     });
     list.sort(function(a,b){ return a.key < b.key ? -1 : (a.key > b.key ? 1 : 0); });
     if(!list.length){
@@ -1158,7 +1158,10 @@
     }
     var html = '', lastYear = '';
     list.forEach(function(it){
-      var yr = it.key ? it.key.slice(0,4) : '';
+      // Year heading from the real date (it.yr), NOT the sort key — an
+      // undated public holiday keeps key '9999' so it sorts last, but must
+      // not get a fake "9999" year heading.
+      var yr = it.yr || '';
       if(yr && yr !== lastYear){ html += yearSepHtml(yr, curYear); lastYear = yr; }
       if(it.kind === 'school'){
         var s = it.s, tags = '';
