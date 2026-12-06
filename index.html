@@ -1695,6 +1695,7 @@
   function hideLoader(){
     if(loaderDone) return; loaderDone = true;
     var l = $('loader'); if(l) l.classList.add('done');
+    initCardTracker();   // start counting views only once the loader is gone
   }
   setTimeout(hideLoader, 12000);   // safety net — never block the page forever
   // One retry of the initial load (after 1.5s) before showing N/A — a single
@@ -1727,11 +1728,15 @@
   /* == card-view tracker == */
   // Which card the visitor actually looks at: IntersectionObserver counts a
   // card once it is >=50% visible for >=1s (once per page load per card).
-  // On pagehide (visibilitychange to hidden as a mobile fallback) exactly
-  // one beacon carries the viewed list to POST /track. Fire-and-forget: no
-  // UI, no retry, no error if the endpoint is down. Never throws into the page.
-  // The beacon is a plain string (text/plain), so no CORS preflight is needed.
+  // Started from hideLoader, so the full-screen loader never inflates the
+  // counts. On pagehide (visibilitychange to hidden as a mobile fallback)
+  // exactly one beacon carries the viewed list to POST /track. Fire-and-
+  // forget: no UI, no retry, no error if the endpoint is down. Never throws
+  // into the page. The beacon is a plain string (text/plain), so no CORS
+  // preflight is needed.
+  var cardTrackerStarted = false;
   function initCardTracker(){
+    if(cardTrackerStarted) return; cardTrackerStarted = true;
     try{
       if(!('IntersectionObserver' in window) || !navigator.sendBeacon) return;
       var names = { 'card-checkpoints': 'checkpoints', 'card-fx': 'fx', 'card-weather': 'weather', 'card-psi': 'psi', 'card-holidays': 'holidays' };
@@ -1750,6 +1755,9 @@
         var el = document.getElementById(id);
         if(el) obs.observe(el);
       });
+      function clearTimers(){
+        Object.keys(timers).forEach(function(name){ if(timers[name]){ clearTimeout(timers[name]); timers[name] = null; } });
+      }
       function sendViews(){
         if(sent) return;
         var list = Object.keys(viewed);
@@ -1758,10 +1766,11 @@
         try{ navigator.sendBeacon(trackUrl, JSON.stringify({ cards: list })); }catch(e){}
       }
       window.addEventListener('pagehide', sendViews);
-      document.addEventListener('visibilitychange', function(){ if(document.hidden) sendViews(); });
+      document.addEventListener('visibilitychange', function(){
+        if(document.hidden){ clearTimers(); sendViews(); }
+      });
     }catch(e){}
   }
-  initCardTracker();
   /* == end card-view tracker == */
 })();
 </script>
