@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-12.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-12.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -224,29 +224,21 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .loader-text{font-size:14px;color:var(--muted)}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-  /* MY fuel prices — slim vertical ticker below the header (not a card).
-     One line per fuel: market price + change + BUDI subsidy (same size as
-     the market price), flipping upward every 4s — including from Diesel back
-     to RON95, so the loop always runs upward. Up = red, down = green. */
-  .fuel{margin:10px 0 0}
+  /* MY fuel prices — a card below the header, three columns side by side
+     (RON95 / RON97 / Diesel), no flipping. Name is a small muted label,
+     price is large, change is small and coloured, BUDI sits below.
+     Up = red, down = green, unchanged = grey dash. */
+  .fuel{margin:14px 0 0}
   .fuel[hidden]{display:none}
-  .fuel-viewport{overflow:hidden;height:34px;position:relative}
-  .fuel-track{transition:transform .5s ease}
-  .fuel-item{height:34px;display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
-  .fuel-name{font-weight:800;font-size:16px}
-  .fuel-price{font-weight:800;font-size:16px}
-  .fuel-chg{font-size:11px;font-weight:700;white-space:nowrap}
+  .fuel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .fuel-col{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;min-width:0}
+  .fuel-name{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .fuel-price{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800;margin-top:4px}
+  .fuel-chg{display:block;font-size:11.5px;font-weight:700;margin-top:2px;min-height:1.4em}
   .fuel-chg.up{color:var(--bad)}
   .fuel-chg.down{color:var(--ok)}
-  .fuel-budi{font-size:16px;font-weight:800;white-space:nowrap}
-  .fuel-foot{padding:2px 12px 0;font-size:10px;color:var(--muted)}
-  /* Reduced motion: the JS does not auto-flip (see fuelStart), so show all
-     three fuels statically instead of one at a time. The track holds a
-     duplicated set for the loop — hide the copies (items 4-6). */
-  @media (prefers-reduced-motion: reduce){
-    .fuel-viewport{height:auto}
-    .fuel-item:nth-child(n+4){display:none}
-  }
+  .fuel-chg.flat{color:var(--muted-2)}
+  .fuel-budi{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -275,13 +267,17 @@
     </div>
   </header>
 
-  <!-- MY fuel prices — data.gov.my, vertical ticker (one line per fuel) -->
-  <div class="fuel" id="fuelBlock" hidden>
-    <div class="fuel-viewport">
-      <div class="fuel-track" id="fuelTrack"></div>
+  <!-- MY fuel prices — data.gov.my, three-column card -->
+  <section class="fuel card" id="fuelBlock" aria-labelledby="fuel-h" hidden>
+    <div class="card-head">
+      <div class="card-title">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h14"/><path d="M15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L20 6"/><path d="M8 7h4v4H8z"/></svg></div>
+        <div><h2 id="fuel-h" data-i18n="fuel_title">Malaysia fuel prices</h2><p data-i18n="fuel_sub">Weekly · per litre</p></div>
+      </div>
     </div>
-    <div class="fuel-foot"><span id="fuelMeta"></span></div>
-  </div>
+    <div class="fuel-grid" id="fuelGrid"></div>
+    <p class="src-foot"><span id="fuelMeta"></span></p>
+  </section>
 
   <div class="offline-banner" id="offlineBanner" role="alert" hidden>
     <span data-i18n-html="offline"><strong>No internet connection.</strong> Please check your device network, then refresh this page.</span>
@@ -596,6 +592,7 @@
     footer_sources: "Sources:", footer_rights: "All rights reserved.", footer_terms: "Terms & Disclaimer", footer_feedback: "Report a problem",
     header_place: "Singapore / Malaysia (UTC+8)",
     rain_likely: "likely", rain_possible: "possible", rain_unlikely: "unlikely",
+    fuel_title: "Malaysia fuel prices", fuel_sub: "Weekly · per litre", fuel_diesel: "Diesel",
     fuel_effective: "Effective from {date}", fuel_next: "Next update {date}",
     feels_like: "Feels like {f}°C, H {h}°C / L {l}°C",
     wx_advice_na: "Weather unavailable."
@@ -657,6 +654,7 @@
     footer_sources: "来源：", footer_rights: "版权所有。", footer_terms: "条款与免责声明", footer_feedback: "反馈问题",
     header_place: "新加坡 / 马来西亚 (UTC+8)",
     rain_likely: "很可能", rain_possible: "可能", rain_unlikely: "不太可能",
+    fuel_title: "马来西亚油价", fuel_sub: "每周更新 · 每升", fuel_diesel: "柴油",
     fuel_effective: "自 {date} 起生效", fuel_next: "下次更新 {date}",
     feels_like: "体感 {f}° · 最高 {h}° / 最低 {l}°",
     wx_advice_na: "天气不可用。"
@@ -718,6 +716,7 @@
     footer_sources: "Sumber:", footer_rights: "Hak cipta terpelihara.", footer_terms: "Terma & Penafian", footer_feedback: "Laporkan masalah",
     header_place: "Singapura / Malaysia (UTC+8)",
     rain_likely: "kemungkinan besar", rain_possible: "mungkin", rain_unlikely: "tidak mungkin",
+    fuel_title: "Harga minyak Malaysia", fuel_sub: "Mingguan · seliter", fuel_diesel: "Diesel",
     fuel_effective: "Berkuat kuasa dari {date}", fuel_next: "Kemas kini seterusnya {date}",
     feels_like: "Terasa seperti {f}° · Tertinggi {h}° / Terendah {l}°",
     wx_advice_na: "Cuaca tidak tersedia."
@@ -1267,18 +1266,16 @@
     }
     renderMergedList($('holAll'), merged, h.school);
   }
-  /* ============ MY fuel prices — data.gov.my, weekly. A vertical ticker:
-     one line per fuel (market price + change + BUDI subsidy, same size as
-     the market price), flipping upward every 4s. The item set is duplicated
-     in the track so that after Diesel the list keeps flipping up into RON95
-     again — a seamless loop that always runs upward. Up = red, down = green.
-     Only updates on valid data — a failed refresh leaves the last good
-     (still current-week) prices in place instead of blanking them. ============ */
-  var fuelIdx = 0, fuelTimer = null, fuelPopulated = false;
+  /* ============ MY fuel prices — data.gov.my, weekly. A three-column card
+     (RON95 / RON97 / Diesel) below the header. Up = red, down = green,
+     unchanged = grey dash — every state has a label. Only updates on valid
+     data — a failed refresh leaves the last good (still current-week)
+     prices in place instead of blanking them. ============ */
   function fuelFmt(v){ return (v == null || !isFinite(Number(v))) ? null : 'RM' + Number(v).toFixed(2); }
   function fuelChgHtml(chg){
-    if(chg == null || !isFinite(Number(chg)) || Number(chg) === 0) return '';
+    if(chg == null || !isFinite(Number(chg))) return '<span class="fuel-chg" aria-hidden="true">&nbsp;</span>';
     var c = Number(chg);
+    if(c === 0) return '<span class="fuel-chg flat">— 0.00</span>';
     return '<span class="fuel-chg ' + (c > 0 ? 'up' : 'down') + '">' + (c > 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(2) + '</span>';
   }
   function fuelDate(iso){
@@ -1301,69 +1298,31 @@
       return new Intl.DateTimeFormat(loc(), {timeZone:'Asia/Singapore', day:'numeric', month:'short', year:'numeric'}).format(d);
     }catch(e){ return ''; }
   }
-  function fuelShow(i){
-    var track = $('fuelTrack');
-    if(!track) return;
-    var h = (track.children[0] ? track.children[0].offsetHeight : 0) || 34;
-    if(i === 3){
-      // Wrap: slide up onto the duplicated RON95, then jump back to the real
-      // RON95 instantly (same content, so the jump is invisible) and keep
-      // the loop running upward.
-      fuelIdx = 3;
-      track.style.transform = 'translateY(' + (-3 * h) + 'px)';
-      setTimeout(function(){
-        track.style.transition = 'none';
-        track.style.transform = 'translateY(0px)';
-        void track.offsetHeight; // force reflow so the reset is instant
-        track.style.transition = '';
-        fuelIdx = 0;
-      }, 550);
-      return;
-    }
-    fuelIdx = ((i % 3) + 3) % 3;
-    track.style.transform = 'translateY(' + (-fuelIdx * h) + 'px)';
-  }
-  function fuelStart(){
-    if(fuelTimer) clearInterval(fuelTimer);
-    // Reduced motion: do not auto-flip — the CSS expands the viewport so all
-    // three fuels stay visible statically.
-    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    fuelTimer = setInterval(function(){ fuelShow(fuelIdx + 1); }, 4000);
-  }
   function applyFuel(f){
     if(!f || typeof f !== 'object' || typeof f.date !== 'string') return;
     var ron95 = fuelFmt(f.ron95), ron97 = fuelFmt(f.ron97), diesel = fuelFmt(f.diesel);
     if(ron95 == null || ron97 == null || diesel == null) return;
     var chg = (f.change && typeof f.change === 'object') ? f.change : {};
-    var track = $('fuelTrack');
-    if(!track) return;
-    // One line per fuel: market price + change, with the BUDI subsidy beside it.
+    var grid = $('fuelGrid');
+    if(!grid) return;
     // SKPS/SKDS (commercial-vehicle schemes) and East Malaysia diesel (same
     // price as Peninsular since the 1 Jul 2026 unification) are not shown.
     var items = [
       {name:'RON95', price:ron95, chg:chg.ron95, budi:(fuelFmt(f.ron95_budi95) != null ? 'BUDI95 ' + fuelFmt(f.ron95_budi95) : '')},
       {name:'RON97', price:ron97, chg:chg.ron97, budi:''},
-      {name:'Diesel', price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
+      {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
-    var itemHtml = function(it, hidden){
-      return '<div class="fuel-item"' + (hidden ? ' aria-hidden="true"' : '') + '><span class="fuel-name">' + it.name + '</span>' +
-        '<span class="fuel-price">' + it.price + '</span>' + fuelChgHtml(it.chg) +
-        (it.budi ? '<span class="fuel-budi">' + it.budi + '</span>' : '') + '</div>';
-    };
-    var one = items.map(function(it){ return itemHtml(it, false); }).join('');
-    var dup = items.map(function(it){ return itemHtml(it, true); }).join('');
-    track.innerHTML = one + dup; // duplicate the set so the wrap flips upward; the copy is aria-hidden so screen readers hear each price once
+    grid.innerHTML = items.map(function(it){
+      return '<div class="fuel-col"><div class="fuel-name">' + it.name + '</div>' +
+        '<div class="fuel-price">' + it.price + '</div>' + fuelChgHtml(it.chg) +
+        '<div class="fuel-budi">' + (it.budi || '&nbsp;') + '</div></div>';
+    }).join('');
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
     setText('fuelMeta', meta);
     var block = $('fuelBlock');
     if(block) block.hidden = false;
-    if(!fuelPopulated){
-      fuelPopulated = true;
-      fuelShow(0);
-      fuelStart();
-    }
   }
   function applyRates(r){
     // Worker-only: r comes from fetchWorkerRates(). A missing rate is
