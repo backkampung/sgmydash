@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-12.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-16.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -97,6 +97,11 @@
   .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:8px;height:8px;border-radius:50%}
+  .besttime{margin-top:12px;border-top:1px dashed var(--line);padding-top:9px}
+  .besttime-title{font-size:12px;font-weight:700;color:var(--muted)}
+  .bt-line{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-top:4px}
+  .bt-line b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+  .besttime-note{margin-top:6px;font-size:11.5px;color:var(--muted-2)}
   .updated{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
   .updated strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
   .fresh{font-size:11px;color:var(--muted-2)}
@@ -341,6 +346,11 @@
         <span><i style="background:#d9930d"></i><span data-i18n="leg_moderate">Moderate 40–59</span></span>
         <span><i style="background:#00a87e"></i><span data-i18n="leg_smooth">Smooth 60+ km/h</span></span>
       </div>
+      <div class="besttime" id="bestTime" style="display:none">
+        <div class="besttime-title" data-i18n="bt_title">Best time to cross tomorrow</div>
+        <div id="bestTimeLines"></div>
+        <div class="besttime-note" data-i18n="bt_note">From the past few weeks — usually smooth then, not a guarantee.</div>
+      </div>
       <p class="src-foot" data-i18n="cp_foot">Singapore-side approach speeds only — not immigration clearance time.</p>
     </section>
 
@@ -549,6 +559,7 @@
     st_jammed: "Jammed", st_busy: "Busy", st_moderate: "Moderate", st_smooth: "Smooth",
     leg_jammed: "Jammed <20", leg_busy: "Busy 20–39", leg_moderate: "Moderate 40–59", leg_smooth: "Smooth 60+ km/h",
     cp_foot: "Singapore-side approach speeds only — not immigration clearance time.",
+    bt_title: "Best time to cross tomorrow", bt_allday: "All day", bt_note: "From the past few weeks — usually smooth then, not a guarantee.",
     fx_title: "Send SGD → MYR", fx_sub: "CIMB vs Wise — what the recipient gets",
     fx_compare: "Compare on your amount", fx_send: "You send (SGD)",
     fx_bank_rate: "Bank rate", fx_mid_rate: "Mid-market rate",
@@ -611,6 +622,7 @@
     st_jammed: "严重拥堵", st_busy: "拥堵", st_moderate: "一般", st_smooth: "顺畅",
     leg_jammed: "严重拥堵 <20", leg_busy: "拥堵 20–39", leg_moderate: "一般 40–59", leg_smooth: "顺畅 60+ km/h",
     cp_foot: "仅为新加坡一侧的接近路段车速 — 不是通关时间。",
+    bt_title: "明天最佳过关时间", bt_allday: "全天", bt_note: "根据过去几周的路况 — 通常顺畅，不保证。",
     fx_title: "汇款 新元 → 马币", fx_sub: "CIMB 对比 Wise — 收款人实际到手",
     fx_compare: "按您的金额比较", fx_send: "您汇出 (新元)",
     fx_bank_rate: "银行汇率", fx_mid_rate: "中间市场汇率",
@@ -673,6 +685,7 @@
     st_jammed: "Sesak Teruk", st_busy: "Sesak", st_moderate: "Sederhana", st_smooth: "Lancar",
     leg_jammed: "Sesak Teruk <20", leg_busy: "Sesak 20–39", leg_moderate: "Sederhana 40–59", leg_smooth: "Lancar 60+ km/h",
     cp_foot: "Hanya kelajuan pendekatan di sebelah Singapura — bukan masa pelepasan imigresen.",
+    bt_title: "Masa terbaik untuk melintas esok", bt_allday: "Sepanjang hari", bt_note: "Berdasarkan beberapa minggu lalu — biasanya lancar, bukan jaminan.",
     fx_title: "Hantar SGD → MYR", fx_sub: "CIMB lawan Wise — jumlah yang diterima",
     fx_compare: "Bandingkan dengan jumlah anda", fx_send: "Anda hantar (SGD)",
     fx_bank_rate: "Kadar bank", fx_mid_rate: "Kadar pasaran tengah",
@@ -1016,6 +1029,52 @@
       dirIncident(dirs.tuas_sg_jb) || dirIncident(dirs.tuas_jb_sg));
     var updTime = fmtTime(cp.updatedAt || cp.snapshotAt);
     setText('cpUpdated', updTime || 'N/A');
+  }
+  /* ============ Best time to cross — from the Worker's /besttime endpoint ============ */
+  // Fetched once on page load (not on the 30-min refresh — the history only
+  // changes when the cron writes, and a best window is a slow-moving
+  // summary). Shows tomorrow's best window per direction; a direction with
+  // no eligible data yet is skipped, and a failed or empty fetch hides the
+  // whole block — never N/A, never an error on screen.
+  var lastBestTime = null;
+  function tomorrowDowSg(){
+    // Tomorrow's day-of-week (0=Sunday..6=Saturday) in Singapore time.
+    var d = new Date(todaySgISO() + 'T12:00:00+08:00');
+    if(isNaN(d)) return (new Date().getDay() + 1) % 7;
+    return (d.getUTCDay() + 1) % 7;
+  }
+  function applyBestTime(best){
+    var box = $('bestTime'); if(!box) return;
+    var linesEl = $('bestTimeLines'); if(!linesEl) return;
+    var dow = tomorrowDowSg();
+    var dirs = [
+      ['woodlandsTo', t('cp_woodlands') + ' SG → JB'],
+      ['woodlandsFrom', t('cp_woodlands') + ' JB → SG'],
+      ['tuasTo', t('cp_tuas') + ' SG → JB'],
+      ['tuasFrom', t('cp_tuas') + ' JB → SG'],
+    ];
+    var html = '';
+    dirs.forEach(function(pair){
+      var arr = best[pair[0]];
+      if(!Array.isArray(arr)) return;
+      var win = null;
+      for(var i = 0; i < arr.length; i++){ if(arr[i] && arr[i].day === dow){ win = arr[i]; break; } }
+      if(!win || typeof win.start !== 'string' || typeof win.end !== 'string') return;
+      var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : win.start + '–' + win.end;
+      html += '<div class="bt-line"><span>' + esc(pair[1]) + '</span><b>' + esc(when) + '</b></div>';
+    });
+    if(!html) return;   // no direction has a window for tomorrow yet — stay hidden
+    linesEl.innerHTML = html;
+    box.style.display = '';
+  }
+  function loadBestTime(){
+    if(!WORKER_URL) return;
+    var url = WORKER_URL.replace(/\/$/, '') + '/besttime';
+    fetchJson(url, 15000).then(function(j){
+      if(!j || typeof j !== 'object' || !j.best || typeof j.best !== 'object') return;
+      lastBestTime = j.best;
+      applyBestTime(j.best);
+    }).catch(function(){ /* hide silently — no best-time lines, no error */ });
   }
   function psiColor(v){ return v <= 50 ? '#00a87e' : (v <= 100 ? '#d9930d' : (v <= 200 ? '#ec7e00' : (v <= 300 ? '#e23b4a' : '#991b1b'))); }
   function psiBandKey(v){ return v <= 50 ? 'good' : (v <= 100 ? 'moderate' : (v <= 200 ? 'unhealthy' : (v <= 300 ? 'vunhealthy' : 'hazardous'))); }
@@ -1622,6 +1681,7 @@
     setHeaderDate();
     if(lastRatesAt) setText('ratesUpdatedAt', fmtTime(lastRatesAt) || 'N/A');
     if(lastData) applyData(lastData, false);
+    if(lastBestTime) applyBestTime(lastBestTime);   // re-render tomorrow's windows in the new language — same data, no new fetch
   }
   var langBtnEl = document.getElementById('langBtn');
   var langMenuEl = document.getElementById('langMenu');
@@ -1676,6 +1736,7 @@
     });
   }
   Promise.all([loadDataRetry(applyData, showDataNA), loadRatesRetry()]).then(hideLoader, hideLoader);   // hide the loader even if a promise rejects — never block the page forever
+  loadBestTime();   // best-time history — once on load, independent of the loader
 
   calcCmp();
   setCity('sg');
