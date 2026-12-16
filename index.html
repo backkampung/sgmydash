@@ -1063,7 +1063,7 @@
       var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : win.start + '–' + win.end;
       html += '<div class="bt-line"><span>' + esc(pair[1]) + '</span><b>' + esc(when) + '</b></div>';
     });
-    if(!html) return;   // no direction has a window for tomorrow yet — stay hidden
+    if(!html){ box.style.display = 'none'; return; }   // no window for tomorrow — hide (also clears stale lines after midnight)
     linesEl.innerHTML = html;
     box.style.display = '';
   }
@@ -1642,7 +1642,11 @@
   var lastHolidayDay = todaySgISO();
   setInterval(function(){
     var today = todaySgISO();
-    if(today !== lastHolidayDay){ lastHolidayDay = today; loadData(applyHolidaysSection, showHolidaysNA, 'holidays'); }
+    if(today !== lastHolidayDay){
+      lastHolidayDay = today;
+      loadData(applyHolidaysSection, showHolidaysNA, 'holidays');
+      if(lastBestTime) applyBestTime(lastBestTime);   // "tomorrow" moved — re-render from stored payload, no new fetch
+    }
   }, 30000);
   // Back in the tab / back online: core data catches up, but the FX rate is left to its refresh button.
   document.addEventListener('visibilitychange', function(){
