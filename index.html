@@ -1089,9 +1089,10 @@
       var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + ' – ' + fmt12(win.end);
       slot.querySelector('.cp-best-label').textContent = t('bt_label');
       slot.querySelector('.cp-best-time').textContent = when;
-      var startH = parseInt(win.start, 10), endH = parseInt(win.end, 10);
+      var toMin = function(x){ var p = String(x).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); };
+      var startM = toMin(win.start), endM = toMin(win.end);
       var bar = '';
-      for(var h = 0; h < 24; h++) bar += '<i' + (h >= startH && h < endH ? ' class="on"' : '') + ' style="animation-delay:' + (h * 25) + 'ms"></i>';
+      for(var h = 0; h < 24; h++) bar += '<i' + (h * 60 < endM && (h + 1) * 60 > startM ? ' class="on"' : '') + ' style="animation-delay:' + (h * 25) + 'ms"></i>';
       slot.querySelector('.bt-bar').innerHTML = bar;
       slot.hidden = false;
       any = true;
