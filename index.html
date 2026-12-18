@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -101,9 +101,10 @@
   .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:8px;height:8px;border-radius:50%}
-  .cp-best{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .cp-best{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;background:#e6f7f1;border:1px solid #a7e3cf;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#065f46}
   .cp-best[hidden]{display:none}
-  .cp-best b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink);white-space:nowrap}
+  .cp-best b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+  @media(prefers-color-scheme:dark){.cp-best{background:#0a2422;border-color:#134e4a;color:#5eead4}}
   .besttime-note{margin-top:8px;font-size:11.5px;color:var(--muted-2)}
   .besttime-note[hidden]{display:none}
   .updated{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
@@ -1056,6 +1057,11 @@
     if(isNaN(d)) return (new Date().getDay() + 1) % 7;
     return (d.getUTCDay() + 1) % 7;
   }
+  function fmt12(hhmm){   // "14:30" -> "2:30 PM", "24:00" -> "12:00 AM"
+    var p = String(hhmm).split(':'); var h = parseInt(p[0], 10);
+    if(isNaN(h)) return hhmm;
+    return (h % 12 || 12) + ':' + (p[1] || '00') + ' ' + (h % 24 < 12 ? 'AM' : 'PM');
+  }
   function applyBestTime(best){
     var dow = tomorrowDowSg();
     var dirs = [
@@ -1074,7 +1080,7 @@
         for(var i = 0; i < arr.length; i++){ if(arr[i] && arr[i].day === dow){ win = arr[i]; break; } }
       }
       if(!win || typeof win.start !== 'string' || typeof win.end !== 'string'){ slot.hidden = true; return; }
-      var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : win.start + '–' + win.end;
+      var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + ' – ' + fmt12(win.end);
       slot.querySelector('.cp-best-label').textContent = t('bt_label');
       slot.querySelector('.cp-best-time').textContent = when;
       slot.hidden = false;
