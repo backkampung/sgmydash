@@ -113,8 +113,6 @@
   .bandbar i,.bt-bar i{animation:barIn .45s ease both}
   .bandbar i:nth-child(2){animation-delay:40ms}.bandbar i:nth-child(3){animation-delay:80ms}.bandbar i:nth-child(4){animation-delay:120ms}.bandbar i:nth-child(5){animation-delay:160ms}.bandbar i:nth-child(6){animation-delay:200ms}.bandbar i:nth-child(7){animation-delay:240ms}.bandbar i:nth-child(8){animation-delay:280ms}
   @media(prefers-reduced-motion:reduce){.bandbar i,.bt-bar i{animation:none}}
-  .besttime-note{margin-top:8px;font-size:11.5px;color:var(--muted-2)}
-  .besttime-note[hidden]{display:none}
   .updated{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
   .updated strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
   .fresh{font-size:11px;color:var(--muted-2)}
@@ -369,8 +367,7 @@
         <span><i style="background:#d9930d"></i><span data-i18n="leg_moderate">Moderate 40–59</span></span>
         <span><i style="background:#00a87e"></i><span data-i18n="leg_smooth">Smooth 60+ km/h</span></span>
       </div>
-      <div class="besttime-note" id="bestTimeNote" data-i18n="bt_note" hidden>Based on the past few weeks — usually smooth, not a guarantee.</div>
-      <p class="src-foot" data-i18n="cp_foot">Singapore-side approach speeds only — not immigration clearance time.</p>
+      <p class="src-foot"><span id="bestTimeNote" data-i18n="bt_note" hidden>Based on the past few weeks — usually smooth, not a guarantee.</span> <span data-i18n="cp_foot">Singapore-side approach speeds only — not immigration clearance time.</span></p>
     </section>
 
     <!-- 2 · CIMB vs Wise -->
