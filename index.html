@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.3 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -34,7 +34,7 @@
     :root{ --bg:#101216; --surface:#22262f; --surface-2:#2b303c; --ink:#f2f4f7; --muted:#a1a2b3; --muted-2:#92929c; --line:#343a47; --accent:#818cf8; --accent-soft:#1e1b4b; --amber-soft:#2a2113; --ok:#00a87e; --warn:#ec7e00; --bad:#e23b4a; --amber:#d9930d; --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.35); }
   }
   *{box-sizing:border-box}
-  body{margin:0;padding-bottom:84px;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;padding-bottom:24px;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
   button,input{min-height:2.25rem}
   a{color:var(--accent)}
   .wrap{max-width:640px;margin:0 auto;padding:0 16px 32px}
@@ -231,6 +231,7 @@
   .share-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,.28)}
   .share-btn svg{width:20px;height:20px;flex:none}
   @media (prefers-color-scheme:dark){.share-btn{color:#1e1b4b}}
+  @media (max-width:700px){body{padding-bottom:80px}}
   /* Loading screen — covers the page until the first data pull finishes,
      so the first paint is never a stale snapshot. Fades out once ready. */
   .loader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);color:var(--ink);transition:opacity .35s ease,visibility .35s ease}
