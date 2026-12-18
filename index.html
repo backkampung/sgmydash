@@ -223,8 +223,10 @@
   .hol li.hol-year::after{content:"";flex:1;border-top:2px solid var(--accent-soft)}
   .hol li.hol-empty{border-top:0;color:var(--muted);font-size:12.5px;line-height:1.5}
   #holAll{max-height:500px;overflow-y:auto}
-  footer{margin-top:14px;font-size:11.5px;color:var(--muted-2);line-height:1.7}
-  footer a{text-decoration:underline}
+  footer{margin-top:18px;text-align:center;font-size:11.5px;color:var(--muted-2);line-height:1.7}
+  footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .foot-sources{margin-top:2px;font-size:11px}
+  .foot-legal{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
   .share-row{text-align:center;margin-top:16px}
   .share-btn{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
   .share-btn svg{width:15px;height:15px;flex:none}
@@ -490,9 +492,9 @@
   </div>
 
   <footer>
-    <span id="footerSnapshot">Snapshot: Sun 15 Nov 2026, Singapore time.</span><br>
-    <span data-i18n="footer_sources">Sources:</span> <a href="https://datamall.lta.gov.sg/content/datamall/en.html" target="_blank" rel="noopener">LTA DataMall</a> · <a href="https://www.cimbclicks.com.sg/sgd-to-myr" target="_blank" rel="noopener">CIMB Clicks SG</a> · <a href="https://wise.com/" target="_blank" rel="noopener">Wise</a> · <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a> · <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg / NEA</a> · <a href="https://www.johor.gov.my/" target="_blank" rel="noopener">johor.gov.my</a> · MOM · FMM · <a href="https://www.bilanakcuti.com/" target="_blank" rel="noopener">bilanakcuti.com</a> · <a href="https://publicholidays.info/malaysia/johor/" target="_blank" rel="noopener">publicholidays.info</a><br>
-    © 2026 backkampung.com. <span data-i18n="footer_rights">All rights reserved.</span> · <a href="terms.html" data-i18n="footer_terms">Terms &amp; Disclaimer</a> · <a href="mailto:contact@backkampung.com" data-i18n="footer_feedback">Report a problem</a>
+    <div id="footerSnapshot">Snapshot: Sun 15 Nov 2026, Singapore time.</div>
+    <div class="foot-sources"><span data-i18n="footer_sources">Sources:</span> <a href="https://datamall.lta.gov.sg/content/datamall/en.html" target="_blank" rel="noopener">LTA DataMall</a> · <a href="https://www.cimbclicks.com.sg/sgd-to-myr" target="_blank" rel="noopener">CIMB Clicks SG</a> · <a href="https://wise.com/" target="_blank" rel="noopener">Wise</a> · <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a> · <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg / NEA</a> · <a href="https://www.johor.gov.my/" target="_blank" rel="noopener">johor.gov.my</a> · MOM · FMM · <a href="https://www.bilanakcuti.com/" target="_blank" rel="noopener">bilanakcuti.com</a> · <a href="https://publicholidays.info/malaysia/johor/" target="_blank" rel="noopener">publicholidays.info</a></div>
+    <div class="foot-legal">© 2026 backkampung.com. <span data-i18n="footer_rights">All rights reserved.</span> · <a href="terms.html" data-i18n="footer_terms">Terms &amp; Disclaimer</a> · <a href="mailto:contact@backkampung.com" data-i18n="footer_feedback">Report a problem</a></div>
   </footer>
 </div>
 
