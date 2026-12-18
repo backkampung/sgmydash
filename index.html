@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.5 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -77,7 +77,7 @@
   .cp-speed{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:22px;white-space:nowrap;text-align:right}
   .cp-speed small{display:block;font-family:"Inter",sans-serif;font-size:10px;font-weight:600;color:var(--muted)}
   .status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
-  .cp-dir .status{margin-top:8px}
+  .cp-dir .status{margin-top:0}
   .status i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
   .st-smooth{background:#e6f4ea;color:#067a52;border-color:#bfe3cc}
   .st-moderate{background:#fef7e0;color:#b06000;border-color:#f2dd9a}
@@ -101,18 +101,16 @@
   .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:8px;height:8px;border-radius:50%}
-  .cp-best{margin-top:10px}
+  .cp-status-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .cp-best{display:inline-flex;align-items:center;gap:6px;background:#eef4ff;color:#175cd3;border-radius:99px;padding:5px 11px;font-size:12px;animation:barIn .45s ease both}
   .cp-best[hidden]{display:none}
-  .cp-best-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
-  .cp-best-top b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink);white-space:nowrap}
-  .bt-bar{display:flex;gap:2px;margin-top:6px}
-  .bt-bar i{height:6px;flex:1;border-radius:99px;background:var(--line)}
-  .bt-bar i.on{background:#00a87e}
-  .bt-ticks{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;color:var(--muted-2)}
+  .cp-best svg{width:13px;height:13px;flex:none}
+  .cp-best b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+  @media(prefers-color-scheme:dark){.cp-best{background:#1e1b4b;color:#b2ccff}}
   @keyframes barIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-  .bandbar i,.bt-bar i{animation:barIn .45s ease both}
+  .bandbar i{animation:barIn .45s ease both}
   .bandbar i:nth-child(2){animation-delay:40ms}.bandbar i:nth-child(3){animation-delay:80ms}.bandbar i:nth-child(4){animation-delay:120ms}.bandbar i:nth-child(5){animation-delay:160ms}.bandbar i:nth-child(6){animation-delay:200ms}.bandbar i:nth-child(7){animation-delay:240ms}.bandbar i:nth-child(8){animation-delay:280ms}
-  @media(prefers-reduced-motion:reduce){.bandbar i,.bt-bar i{animation:none}}
+  @media(prefers-reduced-motion:reduce){.bandbar i,.cp-best{animation:none}}
   .updated{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
   .updated strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
   .fresh{font-size:11px;color:var(--muted-2)}
@@ -324,18 +322,16 @@
             <div class="cp-dir-main"><div class="cp-dir-name">SG → JB</div><div class="cp-dir-road" data-i18n="road_bke_to">BKE towards Woodlands</div></div>
             <div class="cp-speed"><span class="cp-speed-num">14 km/h</span><small class="cp-band">Band 2 of 8</small></div>
           </div>
-          <span class="status st-jammed"><i></i><span class="status-label">Jammed</span></span>
+          <div class="cp-status-row"><span class="status st-jammed"><i></i><span class="status-label">Jammed</span></span><span class="cp-best" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cp-best-label"></span><b class="cp-best-time"></b></span></div>
           <div class="bandbar" aria-hidden="true"><i class="on-jammed"></i><i class="on-jammed"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="cp-dir" data-cp="woodlands_jb_sg">
           <div class="cp-top">
             <div class="cp-dir-main"><div class="cp-dir-name">JB → SG</div><div class="cp-dir-road" data-i18n="road_bke_from">BKE from Woodlands</div></div>
             <div class="cp-speed"><span class="cp-speed-num">70+ km/h</span><small class="cp-band">Band 8 of 8</small></div>
           </div>
-          <span class="status st-smooth"><i></i><span class="status-label">Smooth</span></span>
+          <div class="cp-status-row"><span class="status st-smooth"><i></i><span class="status-label">Smooth</span></span><span class="cp-best" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cp-best-label"></span><b class="cp-best-time"></b></span></div>
           <div class="bandbar" aria-hidden="true"><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i></div>
-          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="incident" id="cpIncident" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentText"></span></div>
       </div>
@@ -346,18 +342,16 @@
             <div class="cp-dir-main"><div class="cp-dir-name">SG → JB</div><div class="cp-dir-road" data-i18n="road_aye_to">AYE towards Tuas</div></div>
             <div class="cp-speed"><span class="cp-speed-num">48 km/h</span><small class="cp-band">Band 6 of 8</small></div>
           </div>
-          <span class="status st-moderate"><i></i><span class="status-label">Moderate</span></span>
+          <div class="cp-status-row"><span class="status st-moderate"><i></i><span class="status-label">Moderate</span></span><span class="cp-best" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cp-best-label"></span><b class="cp-best-time"></b></span></div>
           <div class="bandbar" aria-hidden="true"><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i></i><i></i></div>
-          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="cp-dir" data-cp="tuas_jb_sg">
           <div class="cp-top">
             <div class="cp-dir-main"><div class="cp-dir-name">JB → SG</div><div class="cp-dir-road" data-i18n="road_aye_from">AYE from Tuas</div></div>
             <div class="cp-speed"><span class="cp-speed-num">31 km/h</span><small class="cp-band">Band 4 of 8</small></div>
           </div>
-          <span class="status st-busy"><i></i><span class="status-label">Busy</span></span>
+          <div class="cp-status-row"><span class="status st-busy"><i></i><span class="status-label">Busy</span></span><span class="cp-best" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cp-best-label"></span><b class="cp-best-time"></b></span></div>
           <div class="bandbar" aria-hidden="true"><i class="on-busy"></i><i class="on-busy"></i><i class="on-busy"></i><i class="on-busy"></i><i></i><i></i><i></i><i></i></div>
-          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="incident" id="cpIncidentTuas" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentTuasText"></span></div>
       </div>
@@ -1089,11 +1083,6 @@
       var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + ' – ' + fmt12(win.end);
       slot.querySelector('.cp-best-label').textContent = t('bt_label');
       slot.querySelector('.cp-best-time').textContent = when;
-      var toMin = function(x){ var p = String(x).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); };
-      var startM = toMin(win.start), endM = toMin(win.end);
-      var bar = '';
-      for(var h = 0; h < 24; h++) bar += '<i' + (h * 60 < endM && (h + 1) * 60 > startM ? ' class="on"' : '') + ' style="animation-delay:' + (h * 25) + 'ms"></i>';
-      slot.querySelector('.bt-bar').innerHTML = bar;
       slot.hidden = false;
       any = true;
     });
