@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.5 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.6 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -573,7 +573,7 @@
     st_jammed: "Jammed", st_busy: "Busy", st_moderate: "Moderate", st_smooth: "Smooth",
     leg_jammed: "Jammed <20", leg_busy: "Busy 20–39", leg_moderate: "Moderate 40–59", leg_smooth: "Smooth 60+ km/h",
     cp_foot: "Singapore-side approach speeds only — not immigration clearance time.",
-    bt_label: "Best tomorrow", bt_allday: "All day", share_btn: "Share", share_copied: "Link copied", share_text: "SG ⇄ MY Dashboard — checkpoint speeds, SGD→MYR rates, fuel prices, weather & holidays", bt_note: "Based on the past few weeks — usually smooth, not a guarantee.",
+    bt_today: "Today", bt_tomorrow: "Tomorrow", bt_allday: "All day", share_btn: "Share", share_copied: "Link copied", share_text: "SG ⇄ MY Dashboard — checkpoint speeds, SGD→MYR rates, fuel prices, weather & holidays", bt_note: "Based on the past few weeks — usually smooth, not a guarantee.",
     fx_title: "Send SGD → MYR", fx_sub: "CIMB vs Wise — what the recipient gets",
     fx_compare: "Compare on your amount", fx_send: "You send (SGD)",
     fx_bank_rate: "Bank rate", fx_mid_rate: "Mid-market rate",
@@ -636,7 +636,7 @@
     st_jammed: "严重拥堵", st_busy: "拥堵", st_moderate: "一般", st_smooth: "顺畅",
     leg_jammed: "严重拥堵 <20", leg_busy: "拥堵 20–39", leg_moderate: "一般 40–59", leg_smooth: "顺畅 60+ km/h",
     cp_foot: "仅为新加坡一侧的接近路段车速 — 不是通关时间。",
-    bt_label: "明天最佳", bt_allday: "全天", share_btn: "分享", share_copied: "链接已复制", share_text: "SG ⇄ MY Dashboard — 关卡速度、SGD→MYR 汇率、油价、天气和假期", bt_note: "根据过去几周 — 通常顺畅，不保证。",
+    bt_today: "今天", bt_tomorrow: "明天", bt_allday: "全天", share_btn: "分享", share_copied: "链接已复制", share_text: "SG ⇄ MY Dashboard — 关卡速度、SGD→MYR 汇率、油价、天气和假期", bt_note: "根据过去几周 — 通常顺畅，不保证。",
     fx_title: "汇款 新元 → 马币", fx_sub: "CIMB 对比 Wise — 收款人实际到手",
     fx_compare: "按您的金额比较", fx_send: "您汇出 (新元)",
     fx_bank_rate: "银行汇率", fx_mid_rate: "中间市场汇率",
@@ -699,7 +699,7 @@
     st_jammed: "Sesak Teruk", st_busy: "Sesak", st_moderate: "Sederhana", st_smooth: "Lancar",
     leg_jammed: "Sesak Teruk <20", leg_busy: "Sesak 20–39", leg_moderate: "Sederhana 40–59", leg_smooth: "Lancar 60+ km/h",
     cp_foot: "Hanya kelajuan pendekatan di sebelah Singapura — bukan masa pelepasan imigresen.",
-    bt_label: "Terbaik esok", bt_allday: "Sepanjang hari", share_btn: "Kongsi", share_copied: "Pautan disalin", share_text: "SG ⇄ MY Dashboard — kelajuan pusat pemeriksaan, kadar SGD→MYR, harga minyak, cuaca & cuti", bt_note: "Berdasarkan beberapa minggu lalu — biasanya lancar, bukan jaminan.",
+    bt_today: "Hari ini", bt_tomorrow: "Esok", bt_allday: "Sepanjang hari", share_btn: "Kongsi", share_copied: "Pautan disalin", share_text: "SG ⇄ MY Dashboard — kelajuan pusat pemeriksaan, kadar SGD→MYR, harga minyak, cuaca & cuti", bt_note: "Berdasarkan beberapa minggu lalu — biasanya lancar, bukan jaminan.",
     fx_title: "Hantar SGD → MYR", fx_sub: "CIMB lawan Wise — jumlah yang diterima",
     fx_compare: "Bandingkan dengan jumlah anda", fx_send: "Anda hantar (SGD)",
     fx_bank_rate: "Kadar bank", fx_mid_rate: "Kadar pasaran tengah",
@@ -1047,23 +1047,32 @@
   /* ============ Best time to cross — from the Worker's /besttime endpoint ============ */
   // Fetched once on page load (not on the 30-min refresh — the history only
   // changes when the cron writes, and a best window is a slow-moving
-  // summary). Shows tomorrow's best window per direction; a direction with
+  // summary). Shows today's best window per direction (tomorrow's once
+  // today's has passed); a direction with
   // no eligible data yet is skipped, and a failed or empty fetch hides the
   // whole block — never N/A, never an error on screen.
   var lastBestTime = null;
-  function tomorrowDowSg(){
-    // Tomorrow's day-of-week (0=Sunday..6=Saturday) in Singapore time.
-    var d = new Date(todaySgISO() + 'T12:00:00+08:00');
-    if(isNaN(d)) return (new Date().getDay() + 1) % 7;
-    return (d.getUTCDay() + 1) % 7;
+  function nowSg(){
+    // Current Singapore day-of-week (0=Sunday..6=Saturday) and minutes.
+    var d = new Date(Date.now() + 8 * 3600000);
+    return { dow: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
   }
+  function winForDay(arr, dow){
+    if(!Array.isArray(arr)) return null;
+    for(var i = 0; i < arr.length; i++){
+      var w = arr[i];
+      if(w && w.day === dow && typeof w.start === 'string' && typeof w.end === 'string') return w;
+    }
+    return null;
+  }
+  function toMin(hhmm){ var p = String(hhmm).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
   function fmt12(hhmm){   // "14:30" -> "2:30 PM", "24:00" -> "12:00 AM"
     var p = String(hhmm).split(':'); var h = parseInt(p[0], 10);
     if(isNaN(h)) return hhmm;
     return (h % 12 || 12) + ':' + (p[1] || '00') + ' ' + (h % 24 < 12 ? 'AM' : 'PM');
   }
   function applyBestTime(best){
-    var dow = tomorrowDowSg();
+    var now = nowSg();
     var dirs = [
       ['woodlandsTo', 'woodlands_sg_jb'],
       ['woodlandsFrom', 'woodlands_jb_sg'],
@@ -1075,19 +1084,23 @@
       var slot = document.querySelector('[data-cp="' + pair[1] + '"] .cp-best');
       if(!slot) return;
       var arr = best[pair[0]];
-      var win = null;
-      if(Array.isArray(arr)){
-        for(var i = 0; i < arr.length; i++){ if(arr[i] && arr[i].day === dow){ win = arr[i]; break; } }
+      // Today's window while it is still ahead or running; once it has
+      // passed, tomorrow's — one chip serves both same-day and planning.
+      var win = winForDay(arr, now.dow);
+      var labelKey = 'bt_today';
+      if(!win || toMin(win.end) <= now.min){
+        win = winForDay(arr, (now.dow + 1) % 7);
+        labelKey = 'bt_tomorrow';
       }
-      if(!win || typeof win.start !== 'string' || typeof win.end !== 'string'){ slot.hidden = true; return; }
+      if(!win){ slot.hidden = true; return; }
       var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + ' – ' + fmt12(win.end);
-      slot.querySelector('.cp-best-label').textContent = t('bt_label');
+      slot.querySelector('.cp-best-label').textContent = t(labelKey);
       slot.querySelector('.cp-best-time').textContent = when;
       slot.hidden = false;
       any = true;
     });
     var note = $('bestTimeNote');
-    if(note) note.hidden = !any;   // no window for tomorrow — hide note too (also clears stale lines after midnight)
+    if(note) note.hidden = !any;   // no window at all — hide note too
   }
   function loadBestTime(){
     if(!WORKER_URL) return;
@@ -1667,8 +1680,8 @@
     if(today !== lastHolidayDay){
       lastHolidayDay = today;
       loadData(applyHolidaysSection, showHolidaysNA, 'holidays');
-      if(lastBestTime) applyBestTime(lastBestTime);   // "tomorrow" moved — re-render from stored payload, no new fetch
     }
+    if(lastBestTime) applyBestTime(lastBestTime);   // today/tomorrow flip + midnight — re-render from stored payload, no new fetch
   }, 30000);
   // Back in the tab / back online: core data catches up, but the FX rate is left to its refresh button.
   document.addEventListener('visibilitychange', function(){
@@ -1707,7 +1720,7 @@
     setHeaderDate();
     if(lastRatesAt) setText('ratesUpdatedAt', fmtTime(lastRatesAt) || 'N/A');
     if(lastData) applyData(lastData, false);
-    if(lastBestTime) applyBestTime(lastBestTime);   // re-render tomorrow's windows in the new language — same data, no new fetch
+    if(lastBestTime) applyBestTime(lastBestTime);   // re-render best-time chips in the new language — same data, no new fetch
     var sb = $('shareBtn'); if(sb) sb.setAttribute('aria-label', t('share_btn'));
   }
   var langBtnEl = document.getElementById('langBtn');
