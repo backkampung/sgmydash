@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.3 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -101,12 +101,18 @@
   .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:8px;height:8px;border-radius:50%}
-  .cp-best{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;background:#eef4ff;border:1px solid #b2ccff;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#175cd3}
+  .cp-best{margin-top:10px}
   .cp-best[hidden]{display:none}
-  .cp-best b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
-  @media(prefers-color-scheme:dark){.cp-best{background:#1e1b4b;border-color:#3538cd;color:#b2ccff}}
-  .besttime-note{margin-top:8px;font-size:11.5px;color:var(--muted-2)}
-  .besttime-note[hidden]{display:none}
+  .cp-best-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+  .cp-best-top b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink);white-space:nowrap}
+  .bt-bar{display:flex;gap:2px;margin-top:6px}
+  .bt-bar i{height:6px;flex:1;border-radius:99px;background:var(--line)}
+  .bt-bar i.on{background:#00a87e}
+  .bt-ticks{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;color:var(--muted-2)}
+  @keyframes barIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .bandbar i,.bt-bar i{animation:barIn .45s ease both}
+  .bandbar i:nth-child(2){animation-delay:40ms}.bandbar i:nth-child(3){animation-delay:80ms}.bandbar i:nth-child(4){animation-delay:120ms}.bandbar i:nth-child(5){animation-delay:160ms}.bandbar i:nth-child(6){animation-delay:200ms}.bandbar i:nth-child(7){animation-delay:240ms}.bandbar i:nth-child(8){animation-delay:280ms}
+  @media(prefers-reduced-motion:reduce){.bandbar i,.bt-bar i{animation:none}}
   .updated{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
   .updated strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
   .fresh{font-size:11px;color:var(--muted-2)}
@@ -320,7 +326,7 @@
           </div>
           <span class="status st-jammed"><i></i><span class="status-label">Jammed</span></span>
           <div class="bandbar" aria-hidden="true"><i class="on-jammed"></i><i class="on-jammed"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="cp-best" hidden><span class="cp-best-label"></span><b class="cp-best-time"></b></div>
+          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="cp-dir" data-cp="woodlands_jb_sg">
           <div class="cp-top">
@@ -329,7 +335,7 @@
           </div>
           <span class="status st-smooth"><i></i><span class="status-label">Smooth</span></span>
           <div class="bandbar" aria-hidden="true"><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i></div>
-          <div class="cp-best" hidden><span class="cp-best-label"></span><b class="cp-best-time"></b></div>
+          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="incident" id="cpIncident" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentText"></span></div>
       </div>
@@ -342,7 +348,7 @@
           </div>
           <span class="status st-moderate"><i></i><span class="status-label">Moderate</span></span>
           <div class="bandbar" aria-hidden="true"><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i></i><i></i></div>
-          <div class="cp-best" hidden><span class="cp-best-label"></span><b class="cp-best-time"></b></div>
+          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="cp-dir" data-cp="tuas_jb_sg">
           <div class="cp-top">
@@ -351,7 +357,7 @@
           </div>
           <span class="status st-busy"><i></i><span class="status-label">Busy</span></span>
           <div class="bandbar" aria-hidden="true"><i class="on-busy"></i><i class="on-busy"></i><i class="on-busy"></i><i class="on-busy"></i><i></i><i></i><i></i><i></i></div>
-          <div class="cp-best" hidden><span class="cp-best-label"></span><b class="cp-best-time"></b></div>
+          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="incident" id="cpIncidentTuas" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentTuasText"></span></div>
       </div>
@@ -361,8 +367,7 @@
         <span><i style="background:#d9930d"></i><span data-i18n="leg_moderate">Moderate 40–59</span></span>
         <span><i style="background:#00a87e"></i><span data-i18n="leg_smooth">Smooth 60+ km/h</span></span>
       </div>
-      <div class="besttime-note" id="bestTimeNote" data-i18n="bt_note" hidden>From the past few weeks — usually smooth then, not a guarantee.</div>
-      <p class="src-foot" data-i18n="cp_foot">Singapore-side approach speeds only — not immigration clearance time.</p>
+      <p class="src-foot"><span id="bestTimeNote" data-i18n="bt_note" hidden>Based on the past few weeks — usually smooth, not a guarantee.</span> <span data-i18n="cp_foot">Singapore-side approach speeds only — not immigration clearance time.</span></p>
     </section>
 
     <!-- 2 · CIMB vs Wise -->
@@ -574,7 +579,7 @@
     st_jammed: "Jammed", st_busy: "Busy", st_moderate: "Moderate", st_smooth: "Smooth",
     leg_jammed: "Jammed <20", leg_busy: "Busy 20–39", leg_moderate: "Moderate 40–59", leg_smooth: "Smooth 60+ km/h",
     cp_foot: "Singapore-side approach speeds only — not immigration clearance time.",
-    bt_label: "Best tomorrow", bt_allday: "All day", share_btn: "Share", share_copied: "Link copied", share_text: "SG ⇄ MY Dashboard — checkpoint speeds, SGD→MYR rates, fuel prices, weather & holidays", bt_note: "From the past few weeks — usually smooth then, not a guarantee.",
+    bt_label: "Best tomorrow", bt_allday: "All day", share_btn: "Share", share_copied: "Link copied", share_text: "SG ⇄ MY Dashboard — checkpoint speeds, SGD→MYR rates, fuel prices, weather & holidays", bt_note: "Based on the past few weeks — usually smooth, not a guarantee.",
     fx_title: "Send SGD → MYR", fx_sub: "CIMB vs Wise — what the recipient gets",
     fx_compare: "Compare on your amount", fx_send: "You send (SGD)",
     fx_bank_rate: "Bank rate", fx_mid_rate: "Mid-market rate",
@@ -637,7 +642,7 @@
     st_jammed: "严重拥堵", st_busy: "拥堵", st_moderate: "一般", st_smooth: "顺畅",
     leg_jammed: "严重拥堵 <20", leg_busy: "拥堵 20–39", leg_moderate: "一般 40–59", leg_smooth: "顺畅 60+ km/h",
     cp_foot: "仅为新加坡一侧的接近路段车速 — 不是通关时间。",
-    bt_label: "明天最佳", bt_allday: "全天", share_btn: "分享", share_copied: "链接已复制", share_text: "SG ⇄ MY Dashboard — 关卡速度、SGD→MYR 汇率、油价、天气和假期", bt_note: "根据过去几周的路况 — 通常顺畅，不保证。",
+    bt_label: "明天最佳", bt_allday: "全天", share_btn: "分享", share_copied: "链接已复制", share_text: "SG ⇄ MY Dashboard — 关卡速度、SGD→MYR 汇率、油价、天气和假期", bt_note: "根据过去几周 — 通常顺畅，不保证。",
     fx_title: "汇款 新元 → 马币", fx_sub: "CIMB 对比 Wise — 收款人实际到手",
     fx_compare: "按您的金额比较", fx_send: "您汇出 (新元)",
     fx_bank_rate: "银行汇率", fx_mid_rate: "中间市场汇率",
@@ -1084,6 +1089,11 @@
       var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + ' – ' + fmt12(win.end);
       slot.querySelector('.cp-best-label').textContent = t('bt_label');
       slot.querySelector('.cp-best-time').textContent = when;
+      var toMin = function(x){ var p = String(x).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); };
+      var startM = toMin(win.start), endM = toMin(win.end);
+      var bar = '';
+      for(var h = 0; h < 24; h++) bar += '<i' + (h * 60 < endM && (h + 1) * 60 > startM ? ' class="on"' : '') + ' style="animation-delay:' + (h * 25) + 'ms"></i>';
+      slot.querySelector('.bt-bar').innerHTML = bar;
       slot.hidden = false;
       any = true;
     });
