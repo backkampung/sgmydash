@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.3 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -101,10 +101,14 @@
   .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:8px;height:8px;border-radius:50%}
-  .cp-best{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;background:#eef4ff;border:1px solid #b2ccff;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#175cd3}
+  .cp-best{margin-top:10px}
   .cp-best[hidden]{display:none}
-  .cp-best b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
-  @media(prefers-color-scheme:dark){.cp-best{background:#1e1b4b;border-color:#3538cd;color:#b2ccff}}
+  .cp-best-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+  .cp-best-top b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink);white-space:nowrap}
+  .bt-bar{display:flex;gap:2px;margin-top:6px}
+  .bt-bar i{height:6px;flex:1;border-radius:99px;background:var(--line)}
+  .bt-bar i.on{background:#00a87e}
+  .bt-ticks{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;color:var(--muted-2)}
   .besttime-note{margin-top:8px;font-size:11.5px;color:var(--muted-2)}
   .besttime-note[hidden]{display:none}
   .updated{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
@@ -320,7 +324,7 @@
           </div>
           <span class="status st-jammed"><i></i><span class="status-label">Jammed</span></span>
           <div class="bandbar" aria-hidden="true"><i class="on-jammed"></i><i class="on-jammed"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="cp-best" hidden><span class="cp-best-label"></span><b class="cp-best-time"></b></div>
+          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="cp-dir" data-cp="woodlands_jb_sg">
           <div class="cp-top">
@@ -329,7 +333,7 @@
           </div>
           <span class="status st-smooth"><i></i><span class="status-label">Smooth</span></span>
           <div class="bandbar" aria-hidden="true"><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i><i class="on-smooth"></i></div>
-          <div class="cp-best" hidden><span class="cp-best-label"></span><b class="cp-best-time"></b></div>
+          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="incident" id="cpIncident" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentText"></span></div>
       </div>
@@ -342,7 +346,7 @@
           </div>
           <span class="status st-moderate"><i></i><span class="status-label">Moderate</span></span>
           <div class="bandbar" aria-hidden="true"><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i class="on-moderate"></i><i></i><i></i></div>
-          <div class="cp-best" hidden><span class="cp-best-label"></span><b class="cp-best-time"></b></div>
+          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="cp-dir" data-cp="tuas_jb_sg">
           <div class="cp-top">
@@ -351,7 +355,7 @@
           </div>
           <span class="status st-busy"><i></i><span class="status-label">Busy</span></span>
           <div class="bandbar" aria-hidden="true"><i class="on-busy"></i><i class="on-busy"></i><i class="on-busy"></i><i class="on-busy"></i><i></i><i></i><i></i><i></i></div>
-          <div class="cp-best" hidden><span class="cp-best-label"></span><b class="cp-best-time"></b></div>
+          <div class="cp-best" hidden><div class="cp-best-top"><span class="cp-best-label"></span><b class="cp-best-time"></b></div><div class="bt-bar" aria-hidden="true"></div><div class="bt-ticks" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
         </div>
         <div class="incident" id="cpIncidentTuas" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentTuasText"></span></div>
       </div>
@@ -1084,6 +1088,10 @@
       var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + ' – ' + fmt12(win.end);
       slot.querySelector('.cp-best-label').textContent = t('bt_label');
       slot.querySelector('.cp-best-time').textContent = when;
+      var startH = parseInt(win.start, 10), endH = parseInt(win.end, 10);
+      var bar = '';
+      for(var h = 0; h < 24; h++) bar += '<i' + (h >= startH && h < endH ? ' class="on"' : '') + '></i>';
+      slot.querySelector('.bt-bar').innerHTML = bar;
       slot.hidden = false;
       any = true;
     });
