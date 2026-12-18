@@ -34,7 +34,7 @@
     :root{ --bg:#101216; --surface:#22262f; --surface-2:#2b303c; --ink:#f2f4f7; --muted:#a1a2b3; --muted-2:#92929c; --line:#343a47; --accent:#818cf8; --accent-soft:#1e1b4b; --amber-soft:#2a2113; --ok:#00a87e; --warn:#ec7e00; --bad:#e23b4a; --amber:#d9930d; --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.35); }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;padding-bottom:84px;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
   button,input{min-height:2.25rem}
   a{color:var(--accent)}
   .wrap{max-width:640px;margin:0 auto;padding:0 16px 32px}
@@ -227,9 +227,9 @@
   footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   .foot-sources{margin-top:2px;font-size:11px}
   .foot-legal{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-  .share-row{text-align:center;margin-top:16px}
-  .share-btn{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
-  .share-btn svg{width:15px;height:15px;flex:none}
+  .share-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,.28)}
+  .share-btn svg{width:20px;height:20px;flex:none}
+  @media (prefers-color-scheme:dark){.share-btn{color:#1e1b4b}}
   /* Loading screen — covers the page until the first data pull finishes,
      so the first paint is never a stale snapshot. Fades out once ready. */
   .loader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);color:var(--ink);transition:opacity .35s ease,visibility .35s ease}
@@ -484,12 +484,9 @@
 
   </main>
 
-  <div class="share-row">
-    <button class="share-btn" id="shareBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-      <span data-i18n="share_btn">Share</span>
-    </button>
-  </div>
+  <button class="share-btn" id="shareBtn" type="button" aria-label="Share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+  </button>
 
   <footer>
     <div id="footerSnapshot">Snapshot: Sun 15 Nov 2026, Singapore time.</div>
@@ -1705,6 +1702,7 @@
     if(lastRatesAt) setText('ratesUpdatedAt', fmtTime(lastRatesAt) || 'N/A');
     if(lastData) applyData(lastData, false);
     if(lastBestTime) applyBestTime(lastBestTime);   // re-render tomorrow's windows in the new language — same data, no new fetch
+    var sb = $('shareBtn'); if(sb) sb.setAttribute('aria-label', t('share_btn'));
   }
   var langBtnEl = document.getElementById('langBtn');
   var langMenuEl = document.getElementById('langMenu');
@@ -1768,9 +1766,10 @@
       navigator.share({ title: 'SG–MY Cross-Border Dashboard', text: t('share_text'), url: url }).catch(function(){});
     } else if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(url).then(function(){
-        var label = shareBtn.querySelector('span'); if(!label) return;
-        label.textContent = t('share_copied');
-        setTimeout(function(){ label.textContent = t('share_btn'); }, 2000);
+        var orig = shareBtn.innerHTML;
+        shareBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+        shareBtn.setAttribute('aria-label', t('share_copied'));
+        setTimeout(function(){ shareBtn.innerHTML = orig; shareBtn.setAttribute('aria-label', t('share_btn')); }, 2000);
       }).catch(function(){});
     }
   });
