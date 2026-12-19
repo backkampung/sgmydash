@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.8 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.9 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -1448,7 +1448,8 @@
   // holidays). Each section degrades to its own N/A, so one bad section can't take the page down.
   function applyData(data, coreOnly){
     if(!data || typeof data !== 'object'){ if(coreOnly) showCoreNA(); else showDataNA(); return; }
-    if(!coreOnly) lastData = data;   // only a full payload is safe to re-render on a language switch — a core-only refresh carries no holidays, and caching it would blank the holidays card on the next language switch
+    lastData = Object.assign({}, lastData || {}, data);   // merge, never replace — a core-only refresh carries no holidays/fuel, and dropping them would blank those cards on the next language switch
+    ['checkpoints','weather','psi'].forEach(function(k){ if(!(k in data)) delete lastData[k]; });   // but a section this payload omitted is N/A now — the cache must not resurrect its stale value on a language switch
     try{ if(data.checkpoints) applyCheckpoints(data.checkpoints); else showCheckpointsNA(); }catch(e){ showCheckpointsNA(); }
     try{ if(data.weather) applyWeather(data.weather); else showWeatherNA(); }catch(e){ showWeatherNA(); }
     try{ if(data.psi) applyPsi(data.psi); else showPsiNA(); }catch(e){ showPsiNA(); }
@@ -1458,7 +1459,8 @@
     }
     var genTime = fmtTime(data.generatedAt);
     if(genTime) setText('footerSnapshot', t('footer_snapshot') + ' ' + genTime + t('footer_sg_time') + (data.stale ? t('footer_stale') : ''));
-    else setText('footerSnapshot', t('footer_snapshot') + t('footer_stale'));   // no valid timestamp — never leave the baked date on screen as if it were current
+    else if(data.checkpoints || data.weather || data.psi) setText('footerSnapshot', t('footer_snapshot') + t('footer_stale'));   // no valid timestamp — never leave the baked date on screen as if it were current
+    else setText('footerSnapshot', t('footer_data_na'));   // holidays-only replay after a core failure — keep the unavailable marker
   }
 
   /* ============ Data N/A — when the Worker data fetch fails (or a section is
@@ -1539,7 +1541,7 @@
   }
   // One loader for the three data paths: the full load on open, the 30-min core
   // refresh, and the midnight holidays re-check. sections picks the Worker slice
-  // (?sections=core / holidays; omitted = full). applyFn gets the data plus true
+  // (?sections=core / holidays; omitted = core). applyFn gets the data plus true
   // when only the core sections should be applied.
   var dataLoadInFlight = false;
   var hasAppliedData = false;   // true once any payload has been applied — a failed background refresh must not wipe good data to N/A
@@ -1597,7 +1599,8 @@
     // language switch would re-render the old week's fuel prices from lastData.
     // Only merge into an existing lastData; a holidays-only payload must never
     // become lastData itself, or it would blank the other cards on a switch.
-    if(lastData && data){
+    if(data){
+      lastData = lastData || {};   // core may have failed first — holidays still need a cache for language switches
       if(data.holidays) lastData.holidays = data.holidays;
       if(data.fuel) lastData.fuel = data.fuel;
     }
@@ -1770,7 +1773,9 @@
       });
     });
   }
-  Promise.all([loadDataRetry(applyData, showDataNA), loadRatesRetry()]).then(hideLoader, hideLoader);   // hide the loader even if a promise rejects — never block the page forever
+  // Core first, then holidays+fuel — sequential because loadData allows one
+  // request at a time; bare /data is core-only since Worker v2026-12-19.2.
+  Promise.all([loadDataRetry(applyData, showCoreNA, 'core').then(function(data){ if(!data) setText('footerSnapshot', t('footer_data_na')); return loadDataRetry(applyHolidaysSection, showHolidaysNA, 'holidays'); }).then(function(data){ if(!data) showHolidaysNA(); }), loadRatesRetry()]).then(hideLoader, hideLoader);   // hide the loader even if a promise rejects — never block the page forever
   loadBestTime();   // best-time history — once on load, independent of the loader
   // Share button — native share sheet where available, else copy the link.
   var shareBtn = $('shareBtn');
