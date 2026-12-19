@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.8 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.9 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -1448,7 +1448,7 @@
   // holidays). Each section degrades to its own N/A, so one bad section can't take the page down.
   function applyData(data, coreOnly){
     if(!data || typeof data !== 'object'){ if(coreOnly) showCoreNA(); else showDataNA(); return; }
-    if(!coreOnly) lastData = data;   // only a full payload is safe to re-render on a language switch — a core-only refresh carries no holidays, and caching it would blank the holidays card on the next language switch
+    lastData = Object.assign({}, lastData || {}, data);   // merge, never replace — a core-only refresh carries no holidays/fuel, and dropping them would blank those cards on the next language switch
     try{ if(data.checkpoints) applyCheckpoints(data.checkpoints); else showCheckpointsNA(); }catch(e){ showCheckpointsNA(); }
     try{ if(data.weather) applyWeather(data.weather); else showWeatherNA(); }catch(e){ showWeatherNA(); }
     try{ if(data.psi) applyPsi(data.psi); else showPsiNA(); }catch(e){ showPsiNA(); }
@@ -1539,7 +1539,7 @@
   }
   // One loader for the three data paths: the full load on open, the 30-min core
   // refresh, and the midnight holidays re-check. sections picks the Worker slice
-  // (?sections=core / holidays; omitted = full). applyFn gets the data plus true
+  // (?sections=core / holidays; omitted = core). applyFn gets the data plus true
   // when only the core sections should be applied.
   var dataLoadInFlight = false;
   var hasAppliedData = false;   // true once any payload has been applied — a failed background refresh must not wipe good data to N/A
@@ -1770,7 +1770,9 @@
       });
     });
   }
-  Promise.all([loadDataRetry(applyData, showDataNA), loadRatesRetry()]).then(hideLoader, hideLoader);   // hide the loader even if a promise rejects — never block the page forever
+  // Core first, then holidays+fuel — sequential because loadData allows one
+  // request at a time; bare /data is core-only since Worker v2026-12-19.2.
+  Promise.all([loadDataRetry(applyData, showCoreNA, 'core').then(function(){ return loadDataRetry(applyHolidaysSection, showHolidaysNA, 'holidays'); }), loadRatesRetry()]).then(hideLoader, hideLoader);   // hide the loader even if a promise rejects — never block the page forever
   loadBestTime();   // best-time history — once on load, independent of the loader
   // Share button — native share sheet where available, else copy the link.
   var shareBtn = $('shareBtn');
