@@ -1459,7 +1459,8 @@
     }
     var genTime = fmtTime(data.generatedAt);
     if(genTime) setText('footerSnapshot', t('footer_snapshot') + ' ' + genTime + t('footer_sg_time') + (data.stale ? t('footer_stale') : ''));
-    else setText('footerSnapshot', t('footer_snapshot') + t('footer_stale'));   // no valid timestamp — never leave the baked date on screen as if it were current
+    else if(data.checkpoints || data.weather || data.psi) setText('footerSnapshot', t('footer_snapshot') + t('footer_stale'));   // no valid timestamp — never leave the baked date on screen as if it were current
+    else setText('footerSnapshot', t('footer_data_na'));   // holidays-only replay after a core failure — keep the unavailable marker
   }
 
   /* ============ Data N/A — when the Worker data fetch fails (or a section is
