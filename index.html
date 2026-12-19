@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.7 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.8 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -21,7 +21,10 @@
 <meta name="twitter:image" content="https://sgmydash.backkampung.com/og.jpg" />
 <meta name="twitter:title" content="SG–MY Cross-Border Dashboard" />
 <meta name="twitter:description" content="Live Causeway checkpoint speeds, CIMB vs Wise SGD to MYR rates, Malaysia fuel prices, Singapore/JB/Muar weather, PSI and holidays." />
-<link rel="stylesheet" href="fonts.css">
+<link rel="canonical" href="https://sgmydash.backkampung.com/" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9edf5" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101216" />
+<link rel="stylesheet" href="fonts.css?v=1">
 <style>
   :root{
     --bg:#e9edf5; --surface:#ffffff; --surface-2:#eef0f8; --ink:#101828; --muted:#596476; --muted-2:#5f6a7a; --line:#d5d9e8;
@@ -52,9 +55,6 @@
   .lang-menu button:hover{background:rgba(255,255,255,.12);color:#fff}
   .lang-menu button.active{background:#fff;color:#1e1b4b}
   .date-line{font-size:12px;color:#c3c6f2;margin-top:3px}
-  .live-row{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:4px;font-size:11px;color:#c3c6f2}
-  .live-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex:0 0 auto;animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   .stack{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;min-width:0}
   .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -198,23 +198,13 @@
   .offline-banner button{flex:0 0 auto;font:800 13px "Inter",sans-serif;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
   .hol-cols h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 6px;display:flex;align-items:center;gap:8px}
   .hol-cols h3:first-child{margin-top:0}
-  .flag{width:22px;height:15px;border-radius:3px;overflow:hidden;display:inline-block;flex:0 0 auto;border:1px solid var(--line)}
   .hol{list-style:none;margin:0;padding:0}
   .hol li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13px;align-items:baseline}
   .hol li:first-child{border-top:0}
   .hol time{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;min-width:84px}
   .hol .dow{color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}
-  .johor-box{margin-top:14px;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:12px 13px}
-  .johor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
-  .johor-head h4{margin:0;font-size:13.5px}
-  .johor-head span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);padding:4px 8px;border-radius:999px;white-space:nowrap}
-  .johor-note{font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 4px}
-  .hol-johor li{align-items:flex-start}
-  .hol-johor .hol-main{flex:1;min-width:0;line-height:1.4}
-  .hol-johor .hol-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
   .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:999px;vertical-align:1px;margin-left:6px;white-space:nowrap}
   .tag-only{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe}
-  .tag-shared{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
   .tag-replace{background:var(--amber-soft);color:#92400e;border:1px solid #ecd28a}
   .tag-sg{background:#fdecea;color:#b42318;border:1px solid #f5b5ae}
   .tag-my{background:#e8effc;color:#175cd3;border:1px solid #b8cdf5}
@@ -255,8 +245,9 @@
   .fuel-name{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .fuel-price{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800;margin-top:4px}
   .fuel-chg{display:block;font-size:11.5px;font-weight:700;margin-top:2px;min-height:1.4em}
-  .fuel-chg.up{color:var(--bad)}
-  .fuel-chg.down{color:var(--ok)}
+  .fuel-chg.up{color:#b42318}
+  .fuel-chg.down{color:#067a52}
+  @media(prefers-color-scheme:dark){.fuel-chg.up{color:#f97066}.fuel-chg.down{color:#34d399}}
   .fuel-chg.flat{color:var(--muted-2)}
   .fuel-budi{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap}
 </style>
@@ -577,7 +568,7 @@
     st_jammed: "Jammed", st_busy: "Busy", st_moderate: "Moderate", st_smooth: "Smooth",
     leg_jammed: "Jammed <20", leg_busy: "Busy 20–39", leg_moderate: "Moderate 40–59", leg_smooth: "Smooth 60+ km/h",
     cp_foot: "Singapore-side approach speeds only — not immigration clearance time.",
-    bt_today: "Best today", bt_tomorrow: "Best tomorrow", bt_allday: "All day", share_btn: "Share", share_copied: "Link copied", share_text: "SG ⇄ MY Dashboard — checkpoint speeds, SGD→MYR rates, fuel prices, weather & holidays", bt_note: "Based on the past few weeks — usually smooth, not a guarantee.",
+    bt_today: "Best today", bt_tomorrow: "Best tomorrow", bt_allday: "All day", share_btn: "Share", share_copied: "Link copied", share_text: "SG ⇄ MY Dashboard — checkpoint speeds, SGD→MYR rates, fuel prices, weather & holidays", bt_note: "Based on the past few weeks — usually smooth, not a guarantee.", lta_advisory: "LTA advisory:", refreshing: "Refreshing…", hol_remaining: "· remaining",
     fx_title: "Send SGD → MYR", fx_sub: "CIMB vs Wise — what the recipient gets",
     fx_compare: "Compare on your amount", fx_send: "You send (SGD)",
     fx_bank_rate: "Bank rate", fx_mid_rate: "Mid-market rate",
@@ -640,7 +631,7 @@
     st_jammed: "严重拥堵", st_busy: "拥堵", st_moderate: "一般", st_smooth: "顺畅",
     leg_jammed: "严重拥堵 <20", leg_busy: "拥堵 20–39", leg_moderate: "一般 40–59", leg_smooth: "顺畅 60+ km/h",
     cp_foot: "仅为新加坡一侧的接近路段车速 — 不是通关时间。",
-    bt_today: "今天最佳", bt_tomorrow: "明天最佳", bt_allday: "全天", share_btn: "分享", share_copied: "链接已复制", share_text: "SG ⇄ MY Dashboard — 关卡速度、SGD→MYR 汇率、油价、天气和假期", bt_note: "根据过去几周 — 通常顺畅，不保证。",
+    bt_today: "今天最佳", bt_tomorrow: "明天最佳", bt_allday: "全天", share_btn: "分享", share_copied: "链接已复制", share_text: "SG ⇄ MY Dashboard — 关卡速度、SGD→MYR 汇率、油价、天气和假期", bt_note: "根据过去几周 — 通常顺畅，不保证。", lta_advisory: "LTA 通告：", refreshing: "刷新中…", hol_remaining: "· 今年剩余",
     fx_title: "汇款 新元 → 马币", fx_sub: "CIMB 对比 Wise — 收款人实际到手",
     fx_compare: "按您的金额比较", fx_send: "您汇出 (新元)",
     fx_bank_rate: "银行汇率", fx_mid_rate: "中间市场汇率",
@@ -703,7 +694,7 @@
     st_jammed: "Sesak Teruk", st_busy: "Sesak", st_moderate: "Sederhana", st_smooth: "Lancar",
     leg_jammed: "Sesak Teruk <20", leg_busy: "Sesak 20–39", leg_moderate: "Sederhana 40–59", leg_smooth: "Lancar 60+ km/h",
     cp_foot: "Hanya kelajuan pendekatan di sebelah Singapura — bukan masa pelepasan imigresen.",
-    bt_today: "Terbaik hari ini", bt_tomorrow: "Terbaik esok", bt_allday: "Sepanjang hari", share_btn: "Kongsi", share_copied: "Pautan disalin", share_text: "SG ⇄ MY Dashboard — kelajuan pusat pemeriksaan, kadar SGD→MYR, harga minyak, cuaca & cuti", bt_note: "Berdasarkan beberapa minggu lalu — biasanya lancar, bukan jaminan.",
+    bt_today: "Terbaik hari ini", bt_tomorrow: "Terbaik esok", bt_allday: "Sepanjang hari", share_btn: "Kongsi", share_copied: "Pautan disalin", share_text: "SG ⇄ MY Dashboard — kelajuan pusat pemeriksaan, kadar SGD→MYR, harga minyak, cuaca & cuti", bt_note: "Berdasarkan beberapa minggu lalu — biasanya lancar, bukan jaminan.", lta_advisory: "Makluman LTA:", refreshing: "Menyegar…", hol_remaining: "· baki tahun ini",
     fx_title: "Hantar SGD → MYR", fx_sub: "CIMB lawan Wise — jumlah yang diterima",
     fx_compare: "Bandingkan dengan jumlah anda", fx_send: "Anda hantar (SGD)",
     fx_bank_rate: "Kadar bank", fx_mid_rate: "Kadar pasaran tengah",
@@ -887,7 +878,7 @@
     var amt = parseFloat(sendAmt.value);
     var cimbRecvEl = $('cimbRecv'), wiseRecvEl = $('wiseRecv'), verdict = $('verdict');
     if(!cimbRecvEl || !wiseRecvEl || !verdict) return;   // a missing id must not abort setLang / applyRates mid-way
-    if(!isFinite(amt) || amt < 0){ cimbRecvEl.textContent='—'; wiseRecvEl.textContent='—'; verdict.textContent=t('verdict_type'); return; }
+    if(!isFinite(amt) || amt <= 0){ cimbRecvEl.textContent='—'; wiseRecvEl.textContent='—'; verdict.textContent=t('verdict_type'); return; }
     // No live rate — show — while still loading, N/A only once a fetch has really failed.
     var cimbOk = (CIMB_RATE != null && !isNaN(CIMB_RATE));
     var wiseOk = (MID_RATE != null && !isNaN(MID_RATE));
@@ -1037,7 +1028,7 @@
     function setIncident(boxId, textId, msg){
       var box = $(boxId), txt = $(textId);
       if(!box || !txt) return;
-      if(msg){ box.style.display=''; txt.innerHTML = '<strong>LTA advisory:</strong> ' + esc(msg); }
+      if(msg){ box.style.display=''; txt.innerHTML = '<strong>' + esc(t('lta_advisory')) + '</strong> ' + esc(msg); }
       else { box.style.display='none'; }
     }
     setIncident('cpIncident', 'cpIncidentText',
@@ -1222,7 +1213,7 @@
     try{ return new Intl.DateTimeFormat(loc(),{timeZone:'Asia/Singapore',weekday:'short'}).format(new Date(iso + 'T12:00:00+08:00')); }catch(e){ return ''; }
   }
   function yearSepHtml(year, curYear){
-    return '<li class="hol-year"><span>' + year + (year === curYear ? ' · remaining' : '') + '</span></li>';
+    return '<li class="hol-year"><span>' + year + (year === curYear ? ' ' + t('hol_remaining') : '') + '</span></li>';
   }
   function flattenYearly(x){
     // Plain array, or per-year map {2026:[...], 2027:[...]} — years not present are just skipped
@@ -1411,9 +1402,9 @@
       {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
     grid.innerHTML = items.map(function(it){
-      return '<div class="fuel-col"><div class="fuel-name">' + it.name + '</div>' +
-        '<div class="fuel-price">' + it.price + '</div>' + fuelChgHtml(it.chg) +
-        '<div class="fuel-budi">' + (it.budi || '&nbsp;') + '</div></div>';
+      return '<div class="fuel-col"><div class="fuel-name">' + esc(it.name) + '</div>' +
+        '<div class="fuel-price">' + esc(it.price) + '</div>' + fuelChgHtml(it.chg) +
+        '<div class="fuel-budi">' + (it.budi ? esc(it.budi) : '&nbsp;') + '</div></div>';
     }).join('');
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
@@ -1591,7 +1582,7 @@
       }
       if(sections !== 'holidays' && data.generatedAt && data.generatedAt === lastDataGen) return data;   // unchanged — skip re-applying
       if(sections !== 'holidays' && lastDataGen && data.generatedAt && data.generatedAt < lastDataGen) return data;   // a slow retry must not overwrite fresher data
-      lastDataGen = data.generatedAt;
+      if(sections !== 'holidays') lastDataGen = data.generatedAt;
       hasAppliedData = true;
       applyFn(data, sections === 'core');
       return data;
@@ -1665,7 +1656,7 @@
     rateRefreshInFlight = true;
     refreshBtn.classList.add('busy');
     refreshBtn.disabled = true;
-    if(label) label.textContent = 'Refreshing…';
+    if(label) label.textContent = t('refreshing');
     loadRates().then(function(){
       rateRefreshInFlight = false;
       refreshBtn.classList.remove('busy');
