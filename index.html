@@ -1449,6 +1449,7 @@
   function applyData(data, coreOnly){
     if(!data || typeof data !== 'object'){ if(coreOnly) showCoreNA(); else showDataNA(); return; }
     lastData = Object.assign({}, lastData || {}, data);   // merge, never replace — a core-only refresh carries no holidays/fuel, and dropping them would blank those cards on the next language switch
+    ['checkpoints','weather','psi'].forEach(function(k){ if(!(k in data)) delete lastData[k]; });   // but a section this payload omitted is N/A now — the cache must not resurrect its stale value on a language switch
     try{ if(data.checkpoints) applyCheckpoints(data.checkpoints); else showCheckpointsNA(); }catch(e){ showCheckpointsNA(); }
     try{ if(data.weather) applyWeather(data.weather); else showWeatherNA(); }catch(e){ showWeatherNA(); }
     try{ if(data.psi) applyPsi(data.psi); else showPsiNA(); }catch(e){ showPsiNA(); }
@@ -1772,7 +1773,7 @@
   }
   // Core first, then holidays+fuel — sequential because loadData allows one
   // request at a time; bare /data is core-only since Worker v2026-12-19.2.
-  Promise.all([loadDataRetry(applyData, showCoreNA, 'core').then(function(){ return loadDataRetry(applyHolidaysSection, showHolidaysNA, 'holidays'); }), loadRatesRetry()]).then(hideLoader, hideLoader);   // hide the loader even if a promise rejects — never block the page forever
+  Promise.all([loadDataRetry(applyData, showCoreNA, 'core').then(function(){ return loadDataRetry(applyHolidaysSection, showHolidaysNA, 'holidays'); }).then(function(data){ if(!data) showHolidaysNA(); })   // core success sets hasAppliedData, which would otherwise skip the holidays fallback, loadRatesRetry()]).then(hideLoader, hideLoader);   // hide the loader even if a promise rejects — never block the page forever
   loadBestTime();   // best-time history — once on load, independent of the loader
   // Share button — native share sheet where available, else copy the link.
   var shareBtn = $('shareBtn');
