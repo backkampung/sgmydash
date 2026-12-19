@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.9 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-19.10 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -1754,7 +1754,10 @@
     var l = $('loader'); if(l) l.classList.add('done');
     initCardTracker();   // start counting views only once the loader is gone
   }
-  setTimeout(hideLoader, 12000);   // safety net — never block the page forever
+  // Safety net — never block the page forever. If data is still in flight at
+  // 12s, blank the cards to N/A first: the baked snapshot must never be
+  // revealed as if it were live. A late success still applies over the N/A.
+  setTimeout(function(){ if(!hasAppliedData) showDataNA(); hideLoader(); }, 12000);
   // One retry of the initial load (after 1.5s) before showing N/A — a single
   // dropped packet should not leave a first-time visitor staring at N/A cards.
   function loadDataRetry(applyFn, naFn, sections){
@@ -1830,7 +1833,7 @@
         entries.forEach(function(en){
           var name = names[en.target.id];
           if(!name) return;
-          if(en.isIntersecting && en.intersectionRatio >= 0.5){
+          if(en.isIntersecting && en.intersectionRatio >= 0.35){   // 0.35 since 2026-12-19 (was 0.5 — the tall holidays card could never reach it on short phones; view counts before/after are not directly comparable)
             if(entry[name] == null) entry[name] = Date.now();
             if(!viewed[name] && !timers[name]) timers[name] = setTimeout(function(){ viewed[name] = true; timers[name] = null; }, 1000);
           } else {
@@ -1838,7 +1841,7 @@
             if(timers[name]){ clearTimeout(timers[name]); timers[name] = null; }
           }
         });
-      }, { threshold: 0.5 });
+      }, { threshold: 0.35 });
       Object.keys(names).forEach(function(id){
         var el = document.getElementById(id);
         if(el) obs.observe(el);
