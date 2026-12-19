@@ -3,18 +3,24 @@
 Live at **https://sgmydash.backkampung.com**
 
 A single static page for Singapore–Malaysia travellers: Malaysia fuel
-prices, Causeway checkpoint conditions with the best time to cross
-tomorrow, SGD→MYR rates (CIMB vs Wise with a fee calculator), weather for
+prices, Causeway checkpoint conditions with a best-time-to-cross hint,
+SGD→MYR rates (CIMB vs Wise with a fee calculator), weather for
 Singapore / Johor Bahru / Muar, Singapore PSI by region, and SG + Malaysia
 (+ Johor) holidays with the next long weekend highlighted. In English, 中文
-and Bahasa Malaysia.
+and Bahasa Malaysia. A floating share button shares the page via the
+device share sheet (or copies the link).
 
 ## How it stays fresh
 
 - **FX rates** — fetched live on every page open from Wise and CIMB. If
   the rate cannot be read, the rates show N/A — there is no fallback rate.
-- **Checkpoints, weather, PSI, holidays** — fetched live on every page
-  open and every 30 minutes while open; holidays re-checked at midnight.
+- **Checkpoints, weather, PSI** — fetched live on every page open and
+  every 30 minutes while open. **Holidays and fuel prices** — fetched on
+  page open; holidays re-checked at midnight.
+- **Best time to cross** — each checkpoint direction shows the historically
+  smoothest window for today (or tomorrow, once today's has passed), based
+  on approach-speed samples collected every 30 minutes over the past few
+  weeks. It is a pattern, not a prediction or a guarantee.
   A loading screen covers the page until the first pull finishes, so the
   first thing you see is live data, not the baked snapshot. The baked
   snapshot (15 Nov 2026 values) is an embedded fallback — it is what the
@@ -30,12 +36,11 @@ and Bahasa Malaysia.
 | Card | Source |
 | --- | --- |
 | Checkpoints | LTA DataMall Traffic Speed Bands v4 + Traffic Incidents. Approach-road speed bands (BKE / AYE, both directions) only — **not** immigration clearance time, and no public source publishes clearance times. Singapore side only. |
-| Best time to cross | Derived from the same LTA approach-road speed bands, recorded every 30 minutes. Per weekday and direction, the longest usually-smooth window (60+ km/h) from recent weeks. A historical pattern, not a live prediction — it cannot account for an accident right now. |
-| Fuel prices | data.gov.my fuel price API, weekly (announced Wednesdays, effective Thursdays). RON95, RON97 and diesel with the weekly change and BUDI subsidised prices. |
 | Send SGD→MYR | CIMB Singapore board rate, scraped from the `rateList` field at cimbclicks.com.sg/sgd-to-myr (zero fees); Wise live mid-market rate from wise.com/rates/live, used unrounded. |
 | Weather | Singapore: NEA (data.gov.sg, no key) — island-wide summary of the 2-hour forecast across 47 areas, with the areas currently expecting rain listed. Johor Bahru: OpenWeather, averaged across 5 points in the JB district. Muar: OpenWeather, single point. |
 | PSI | data.gov.sg `v1/environment/psi`, no key. |
 | Holidays | Singapore (MOM), Malaysia federal and Johor state holidays are all curated files. School holidays (SG: MOE; MY Group B: KPM) are range entries mixed into the same per-year files, shown interleaved with public holidays in one date-sorted list in the Holidays card (told apart by their date range and break name). |
+| Fuel prices | data.gov.my weekly fuel price catalogue (RON95 / RON97 / Diesel, with BUDI95 / BUDI subsidised prices where they apply). Announced Wednesdays, effective Thursdays. |
 
 ## A note on the Wise calculator
 
@@ -48,6 +53,7 @@ slightly. Check in the Wise app before sending.
 index.html                        the page (single static file)
 CNAME                             sgmydash.backkampung.com
 fonts.css                         self-hosted fonts (no external requests)
+og.jpg                            social share preview image (1200×630)
 terms.html                        terms of use
 data/sg-holidays-2026.json        Singapore holidays, curated (MOM)
 data/sg-holidays-2027.json        Singapore holidays, curated (MOM)
@@ -61,5 +67,5 @@ data/johor-holidays.json          Johor state holidays, curated
 - No secrets or keys anywhere in this repo.
 - CIMB's rate is read from its public page: if CIMB changes the layout,
   the CIMB rate shows N/A.
-- Holiday dates marked as provisional are subject to official announcement
-  (moon sighting).
+- Some Malaysia/Johor holiday dates depend on moon sighting and are
+  subject to official announcement.
