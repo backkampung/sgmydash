@@ -1545,6 +1545,7 @@
   // when only the core sections should be applied.
   var dataLoadInFlight = false;
   var hasAppliedData = false;   // true once any payload has been applied — a failed background refresh must not wipe good data to N/A
+  var holidaysApplied = false;   // true once a holidays payload has been applied (loader timeout guard)
   function loadData(applyFn, naFn, sections, quiet, _retried){
     if(dataLoadInFlight) return Promise.resolve(null);   // a refresh is already running
     dataLoadInFlight = true;
@@ -1591,6 +1592,7 @@
     }).catch(function(){ dataLoadInFlight = false; if(!quiet && !hasAppliedData) naFn(); return null; });
   }
   function applyHolidaysSection(data){
+    holidaysApplied = true;
     if(data && data.holidays) applyHolidays(data.holidays);
     else showHolidaysNA();
     if(data && data.fuel) applyFuel(data.fuel);
@@ -1757,7 +1759,7 @@
   // Safety net — never block the page forever. If data is still in flight at
   // 12s, blank the cards to N/A first: the baked snapshot must never be
   // revealed as if it were live. A late success still applies over the N/A.
-  setTimeout(function(){ if(!hasAppliedData) showDataNA(); hideLoader(); }, 12000);
+  setTimeout(function(){ if(!hasAppliedData) showDataNA(); else if(!holidaysApplied) showHolidaysNA(); hideLoader(); }, 12000);
   // One retry of the initial load (after 1.5s) before showing N/A — a single
   // dropped packet should not leave a first-time visitor staring at N/A cards.
   function loadDataRetry(applyFn, naFn, sections){
