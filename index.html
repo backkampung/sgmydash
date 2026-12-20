@@ -1376,6 +1376,9 @@
       fuelPage = ((fuelPage % fuelCount) + fuelCount) % fuelCount;
       track.style.transition = 'none';
       track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
+      var vp0 = $('fuelViewport'), cur0 = track.children[fuelPage + 1];
+      if(vp0 && cur0) vp0.setAttribute('aria-label',
+        cur0.textContent.replace(/\s+/g, ' ').trim() + ' — activate for next fuel');
       return;
     }
     track.style.transition = '';
