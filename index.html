@@ -1370,6 +1370,14 @@
     var track = $('fuelTrack');
     if(!track || !fuelCount) return;
     fuelSnap++;   // any newer navigation cancels a pending boundary snap
+    if(fuelPage > fuelCount || fuelPage < -1){
+      // Rapid navigation past the single clone — snap to the real page
+      // instantly instead of pointing outside the track (blank viewport).
+      fuelPage = ((fuelPage % fuelCount) + fuelCount) % fuelCount;
+      track.style.transition = 'none';
+      track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
+      return;
+    }
     track.style.transition = '';
     track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
     var real = ((fuelPage % fuelCount) + fuelCount) % fuelCount;
