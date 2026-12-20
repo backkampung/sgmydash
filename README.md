@@ -3,7 +3,8 @@
 Live at **https://sgmydash.backkampung.com**
 
 A single static page for Singapore–Malaysia travellers: Malaysia fuel
-prices, Causeway checkpoint conditions with a best-time-to-cross hint,
+prices, expressway jam reports, Causeway checkpoint conditions with a
+best-time-to-cross hint,
 SGD→MYR rates (CIMB vs Wise with a fee calculator), weather for
 Singapore / Johor Bahru / Muar, Singapore PSI by region, and SG + Malaysia
 (+ Johor) holidays with the next long weekend highlighted. In English, 中文
@@ -14,8 +15,9 @@ device share sheet (or copies the link).
 
 - **FX rates** — fetched live on every page open from Wise and CIMB. If
   the rate cannot be read, the rates show N/A — there is no fallback rate.
-- **Checkpoints, weather, PSI** — fetched live on every page open and
-  every 30 minutes while open. **Holidays and fuel prices** — fetched on
+- **Checkpoints, expressway jams, weather, PSI** — fetched live on every
+  page open and
+  every 10 minutes while open. **Holidays and fuel prices** — fetched on
   page open; holidays re-checked at midnight.
 - **Best time to cross** — each checkpoint direction shows the historically
   smoothest window for today (or tomorrow, once today's has passed), based

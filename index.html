@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.5 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -319,7 +319,7 @@
 
   <main class="stack">
 
-    <!-- 1 · Checkpoints — Worker, auto-updates every 30 min -->
+    <!-- 1 · Checkpoints — Worker, auto-updates every 10 min -->
     <section class="card" id="card-checkpoints" aria-labelledby="cp-h">
       <div class="card-head">
         <div class="card-title">
@@ -414,7 +414,7 @@
       <p class="src-foot"><span data-i18n="fx_foot_a">Wise rate</span> <span id="wiseRateFoot">—</span> <span data-i18n="fx_foot_b">— full precision, used unrounded. Wise fee is an estimate (bank-transfer funding, based on the Wise app, Nov 2026). Sources:</span> <a href="https://www.cimbclicks.com.sg/sgd-to-myr" target="_blank" rel="noopener">CIMB Clicks SG</a> · <a href="https://wise.com/" target="_blank" rel="noopener">Wise</a>. <span data-i18n="fx_foot_c">Verify in the Wise app before sending.</span></p>
     </section>
 
-    <!-- 3 · Weather — Worker, auto-updates every 30 min -->
+    <!-- 3 · Weather — Worker, auto-updates every 10 min -->
     <section class="card" id="card-weather" aria-labelledby="wx-h">
       <div class="card-head">
         <div class="card-title">
@@ -446,7 +446,7 @@
       <p class="src-foot"><span data-i18n="updated">Updated</span> <span id="wxUpdated">15 Nov 2026</span> · <span data-i18n="wx_source">Source:</span> <a href="https://www.nea.gov.sg/" target="_blank" rel="noopener">NEA</a> · <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a></p>
     </section>
 
-    <!-- 4 · PSI — Worker, auto-updates every 30 min -->
+    <!-- 4 · PSI — Worker, auto-updates every 10 min -->
     <section class="card" id="card-psi" aria-labelledby="psi-h">
       <div class="card-head">
         <div class="card-title">
@@ -533,7 +533,7 @@
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 
   var RATE_STALE_MS = 5 * 60 * 1000;        // 5 min — how old the rate must be before its refresh button lights up
-  var DATA_REFRESH_MS = 30 * 60 * 1000;     // 30 min — checkpoints / weather / PSI auto-update interval
+  var DATA_REFRESH_MS = 10 * 60 * 1000;     // 10 min — checkpoints / jams / weather / PSI auto-update interval
 
   // All live data comes only from this Cloudflare Worker — no fallback; if it fails, cards show N/A.
   var WORKER_URL = 'https://api.sgmydash.backkampung.com/';
@@ -1663,7 +1663,7 @@
   }
 
   /* ============ Fetching ============ */
-  // Refresh model: FX once on load (refresh button re-locks for 5 min once fresh); checkpoints/weather/PSI every 30 min; holidays at midnight. Worker-only — a failed fetch shows N/A.
+  // Refresh model: FX once on load (refresh button re-locks for 5 min once fresh); checkpoints/jams/weather/PSI every 10 min; holidays at midnight. Worker-only — a failed fetch shows N/A.
   function fetchJson(url, timeoutMs){
     // Fetch with a hard timeout: the request is aborted so a hung Worker can't linger.
     var ctrl = new AbortController();
@@ -1815,7 +1815,7 @@
 
   /* ============ Auto-refresh timers ============ */
   // No FX timer — the rate is pulled once on page open and afterwards only from its refresh button.
-  setInterval(function(){ loadData(applyData, showCoreNA, 'core'); }, DATA_REFRESH_MS);   // checkpoints / weather / PSI — every 30 min
+  setInterval(function(){ loadData(applyData, showCoreNA, 'core'); }, DATA_REFRESH_MS);   // checkpoints / jams / weather / PSI — every 10 min
   // Holidays — re-check at 12am (midnight, Singapore time) if the page is left open
   var lastHolidayDay = todaySgISO();
   setInterval(function(){
