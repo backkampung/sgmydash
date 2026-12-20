@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.11 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.12 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -1430,12 +1430,12 @@
     if(!Array.isArray(jams)){ block.hidden = true; jamFlip.stop(); return; }   // feed failed — unknown, never claim clear
     var pages;
     if(!jams.length){
-      pages = ['<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('jam_tag')) + '</span>' +
+      pages = ['<div class="fuel-page"><div class="fuel-row">' +
         '<span class="jam-clear"><span class="jam-ok-tick">✓</span> ' + esc(t('jam_none')) + '</span></div></div>'];
     } else {
       pages = jams.map(function(j){
         var seg = j.towards ? 'towards ' + j.towards : '';
-        return '<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('jam_tag')) + '</span>' +
+        return '<div class="fuel-page"><div class="fuel-row">' +
           '<span class="jam-pill">' + esc(j.road || '') + '</span>' +
           '<span class="jam-seg">' + esc((seg + ' ' + (j.detail || '')).trim()) + '</span>' +
           (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div></div>';
