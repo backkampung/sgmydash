@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.8 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.9 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -588,7 +588,7 @@
     header_place: "Singapore / Malaysia (UTC+8)",
     rain_likely: "likely", rain_possible: "possible", rain_unlikely: "unlikely",
     fuel_title: "Malaysia fuel prices", fuel_sub: "Weekly · per litre", fuel_tag: "⛽ FUEL", jam_tag: "🛣 JAMS", fuel_diesel: "Diesel",
-    fuel_effective: "Effective from {date}", fuel_next: "Next update {date}",
+    fuel_effective: "From {date}", fuel_next: "next {date}",
     jam_title: "Expressway jams", jam_sub: "LTA reports · 10 expressways", jam_none: "No expressway jams reported", jam_none_sub: "Only LTA-flagged heavy traffic is shown",
     feels_like: "Feels like {f}°C, H {h}°C / L {l}°C",
     wx_advice_na: "Weather unavailable."
@@ -649,7 +649,7 @@
     header_place: "新加坡 / 马来西亚 (UTC+8)",
     rain_likely: "很可能", rain_possible: "可能", rain_unlikely: "不太可能",
     fuel_title: "马来西亚油价", fuel_sub: "每周更新 · 每升", fuel_tag: "⛽ 油价", jam_tag: "🛣 塞车", fuel_diesel: "柴油",
-    fuel_effective: "自 {date} 起生效", fuel_next: "下次更新 {date}",
+    fuel_effective: "{date} 起", fuel_next: "下次 {date}",
     jam_title: "快速路塞车", jam_sub: "LTA 通告 · 10 条快速路", jam_none: "快速路暂无塞车报告", jam_none_sub: "只显示 LTA 标记的塞车路段",
     feels_like: "体感 {f}° · 最高 {h}° / 最低 {l}°",
     wx_advice_na: "天气不可用。"
@@ -710,7 +710,7 @@
     header_place: "Singapura / Malaysia (UTC+8)",
     rain_likely: "kemungkinan besar", rain_possible: "mungkin", rain_unlikely: "tidak mungkin",
     fuel_title: "Harga minyak Malaysia", fuel_sub: "Mingguan · seliter", fuel_tag: "⛽ MINYAK", jam_tag: "🛣 JEM", fuel_diesel: "Diesel",
-    fuel_effective: "Berkuat kuasa dari {date}", fuel_next: "Kemas kini seterusnya {date}",
+    fuel_effective: "Dari {date}", fuel_next: "seterusnya {date}",
     jam_title: "Kesesakan lebuh raya", jam_sub: "Laporan LTA · 10 lebuh raya", jam_none: "Lebuh raya tiada kesesakan dilaporkan", jam_none_sub: "Hanya kesesakan yang ditandakan LTA dipaparkan",
     feels_like: "Terasa seperti {f}° · Tertinggi {h}° / Terendah {l}°",
     wx_advice_na: "Cuaca tidak tersedia."
@@ -1479,7 +1479,7 @@
     // SKPS/SKDS (commercial-vehicle schemes) and East Malaysia diesel (same
     // price as Peninsular since the 1 Jul 2026 unification) are not shown.
     var items = [
-      {name:'RON95', price:ron95, chg:chg.ron95, budi:(fuelFmt(f.ron95_budi95) != null ? 'BUDI95 ' + fuelFmt(f.ron95_budi95) : '')},
+      {name:'RON95', price:ron95, chg:chg.ron95, budi:(fuelFmt(f.ron95_budi95) != null ? 'BUDI ' + fuelFmt(f.ron95_budi95) : '')},
       {name:'RON97', price:ron97, chg:chg.ron97, budi:''},
       {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
