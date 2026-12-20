@@ -291,7 +291,7 @@
         <div><h2 id="fuel-h" data-i18n="fuel_title">Malaysia fuel prices</h2><p data-i18n="fuel_sub">Weekly · per litre</p></div>
       </div>
     </div>
-    <div class="fuel-viewport" id="fuelViewport"><div class="fuel-track" id="fuelTrack"></div></div>
+    <div class="fuel-viewport" id="fuelViewport" tabindex="0" role="button" aria-label="Malaysia fuel prices — activate for next fuel"><div class="fuel-track" id="fuelTrack"></div></div>
     <div class="fuel-dots" id="fuelDots" aria-hidden="true"></div>
     <p class="src-foot"><span id="fuelMeta"></span></p>
   </section>
@@ -1386,8 +1386,15 @@
     if(!vp) return;
     var downAt = 0;
     vp.addEventListener('pointerdown', function(){ downAt = Date.now(); fuelFlipStop(); });
+    // Resume on release/cancel only — pointerleave fires mid-hold if the
+    // pointer drags outside, which would restart flipping during a pause.
     vp.addEventListener('pointerup', fuelFlipStart);
-    vp.addEventListener('pointerleave', fuelFlipStart);
+    vp.addEventListener('pointercancel', fuelFlipStart);
+    vp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+        e.preventDefault(); fuelPage++; fuelShow(); fuelFlipStart();
+      }
+    });
     // A long hold is reading time — releasing it must not also flip.
     vp.addEventListener('click', function(){
       if(Date.now() - downAt > 300) return;
