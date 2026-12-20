@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.3 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -1362,15 +1362,28 @@
      Up = red, down = green, unchanged = grey dash — every state has a
      label. Only updates on valid data — a failed refresh leaves the last
      good (still current-week) prices in place. ============ */
-  var fuelPage = 0, fuelTimer = null;
+  var fuelPage = 0, fuelTimer = null, fuelCount = 0, fuelSnap = 0;
+  // Track holds clones at both ends ([last, ...pages, first]) so flipping
+  // past either end animates one step, then snaps invisibly to the real
+  // page — an endless loop with no rewind/bounce.
   function fuelShow(){
     var track = $('fuelTrack');
-    if(!track || !track.children.length) return;
-    fuelPage = ((fuelPage % track.children.length) + track.children.length) % track.children.length;
-    track.style.transform = 'translateY(-' + (fuelPage * 62) + 'px)';
-    var vp = $('fuelViewport'), cur = track.children[fuelPage];
+    if(!track || !fuelCount) return;
+    track.style.transition = '';
+    track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
+    var real = ((fuelPage % fuelCount) + fuelCount) % fuelCount;
+    var vp = $('fuelViewport'), cur = track.children[real + 1];
     if(vp && cur) vp.setAttribute('aria-label',
       cur.textContent.replace(/\s+/g, ' ').trim() + ' — activate for next fuel');
+    if(fuelPage >= fuelCount || fuelPage < 0){
+      var snap = ++fuelSnap;
+      setTimeout(function(){
+        if(snap !== fuelSnap) return;
+        fuelPage = real;
+        track.style.transition = 'none';
+        track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
+      }, 580);
+    }
   }
   function fuelFlipStart(){
     fuelFlipStop();
@@ -1462,11 +1475,13 @@
       {name:'RON97', price:ron97, chg:chg.ron97, budi:''},
       {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
-    track.innerHTML = items.map(function(it){
+    var pages = items.map(function(it){
       return '<div class="fuel-page"><div class="fuel-row"><span class="fuel-name">' + esc(it.name) + '</span>' +
         '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' + fuelChgHtml(it.chg) + '</div>' +
         '<div class="fuel-budi">' + (it.budi ? esc(it.budi) : '&nbsp;') + '</div></div>';
-    }).join('');
+    });
+    fuelCount = pages.length;
+    track.innerHTML = pages[pages.length - 1] + pages.join('') + pages[0];
     fuelShow();
     fuelFlipStart();
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
