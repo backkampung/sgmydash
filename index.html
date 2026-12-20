@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.3 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -252,6 +252,15 @@
   @media(prefers-color-scheme:dark){.fuel-chg.up{color:#f97066}.fuel-chg.down{color:#34d399}}
   .fuel-chg.flat{color:var(--muted-2)}
   .fuel-budi{font-size:12.5px;color:var(--muted);margin-top:2px;min-height:1.35em}
+  /* Expressway jams — same compact flipping card as fuel. */
+  .jam{margin:14px 0 0}
+  .jam[hidden]{display:none}
+  .jam-pill{background:#e23b4a;color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;flex:0 0 auto}
+  .jam-seg{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  .jam-time{margin-left:auto;font-size:12.5px;color:var(--muted);flex:0 0 auto}
+  .jam-clear{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+  .jam-ok{color:#067a52;font-weight:800}
+  @media(prefers-color-scheme:dark){.jam-ok{color:#34d399}}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -290,6 +299,17 @@
     </div>
     <div class="fuel-viewport" id="fuelViewport" tabindex="0" role="button" aria-label="Malaysia fuel prices — activate for next fuel"><div class="fuel-track" id="fuelTrack"></div></div>
     <p class="src-foot"><span id="fuelMeta"></span></p>
+  </section>
+
+  <!-- Expressway jams — LTA Heavy Traffic reports, flipping card -->
+  <section class="jam card" id="jamBlock" aria-labelledby="jam-h" hidden>
+    <div class="card-head">
+      <div class="card-title">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17a6 6 0 0 1 12 0M12 11V7M12 7l3-2M9 21h6"/></svg></div>
+        <div><h2 id="jam-h" data-i18n="jam_title">Expressway jams</h2><p data-i18n="jam_sub">LTA reports · 10 expressways</p></div>
+      </div>
+    </div>
+    <div class="fuel-viewport" id="jamViewport" tabindex="0" role="button" aria-label="Expressway jams — activate for next report"><div class="fuel-track" id="jamTrack"></div></div>
   </section>
 
   <div class="offline-banner" id="offlineBanner" role="alert" hidden>
@@ -616,6 +636,7 @@
     rain_likely: "likely", rain_possible: "possible", rain_unlikely: "unlikely",
     fuel_title: "Malaysia fuel prices", fuel_sub: "Weekly · per litre", fuel_diesel: "Diesel",
     fuel_effective: "Effective from {date}", fuel_next: "Next update {date}",
+    jam_title: "Expressway jams", jam_sub: "LTA reports · 10 expressways", jam_none: "No expressway jams reported", jam_none_sub: "Only LTA-flagged heavy traffic is shown",
     feels_like: "Feels like {f}°C, H {h}°C / L {l}°C",
     wx_advice_na: "Weather unavailable."
   },
@@ -679,6 +700,7 @@
     rain_likely: "很可能", rain_possible: "可能", rain_unlikely: "不太可能",
     fuel_title: "马来西亚油价", fuel_sub: "每周更新 · 每升", fuel_diesel: "柴油",
     fuel_effective: "自 {date} 起生效", fuel_next: "下次更新 {date}",
+    jam_title: "快速路塞车", jam_sub: "LTA 通告 · 10 条快速路", jam_none: "快速路暂无塞车报告", jam_none_sub: "只显示 LTA 标记的塞车路段",
     feels_like: "体感 {f}° · 最高 {h}° / 最低 {l}°",
     wx_advice_na: "天气不可用。"
   },
@@ -742,6 +764,7 @@
     rain_likely: "kemungkinan besar", rain_possible: "mungkin", rain_unlikely: "tidak mungkin",
     fuel_title: "Harga minyak Malaysia", fuel_sub: "Mingguan · seliter", fuel_diesel: "Diesel",
     fuel_effective: "Berkuat kuasa dari {date}", fuel_next: "Kemas kini seterusnya {date}",
+    jam_title: "Kesesakan lebuh raya", jam_sub: "Laporan LTA · 10 lebuh raya", jam_none: "Lebuh raya tiada kesesakan dilaporkan", jam_none_sub: "Hanya kesesakan yang ditandakan LTA dipaparkan",
     feels_like: "Terasa seperti {f}° · Tertinggi {h}° / Terendah {l}°",
     wx_advice_na: "Cuaca tidak tersedia."
   }
@@ -982,6 +1005,7 @@
   }
   function applyCheckpoints(cp){
     if(!cp || typeof cp !== 'object'){ showCheckpointsNA(); return; }
+    try{ applyJams(cp.jams); }catch(e){ /* jam card is advisory only */ }
     var dirs = cp.directions || cp;
     if(!dirs || typeof dirs !== 'object' || Array.isArray(dirs)){ showCheckpointsNA(); return; }
     // Only directions that match a card on the page count — a payload with no
@@ -1362,90 +1386,122 @@
      Up = red, down = green, unchanged = grey dash — every state has a
      label. Only updates on valid data — a failed refresh leaves the last
      good (still current-week) prices in place. ============ */
-  var fuelPage = 0, fuelTimer = null, fuelCount = 0, fuelSnap = 0;
-  // Track holds clones at both ends ([last, ...pages, first]) so flipping
-  // past either end animates one step, then snaps invisibly to the real
-  // page — an endless loop with no rewind/bounce.
-  function fuelShow(){
-    var track = $('fuelTrack');
-    if(!track || !fuelCount) return;
-    fuelSnap++;   // any newer navigation cancels a pending boundary snap
-    if(fuelPage > fuelCount || fuelPage < -1){
-      // Rapid navigation past the single clone — snap to the real page
-      // instantly instead of pointing outside the track (blank viewport).
-      fuelPage = ((fuelPage % fuelCount) + fuelCount) % fuelCount;
-      track.style.transition = 'none';
-      track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
-      var vp0 = $('fuelViewport'), cur0 = track.children[fuelPage + 1];
-      if(vp0 && cur0) vp0.setAttribute('aria-label',
-        cur0.textContent.replace(/\s+/g, ' ').trim() + ' — activate for next fuel');
-      return;
+  // Shared flipping-card engine (fuel + expressway jams): one page at a
+  // time, auto-flip up every 3s, hold to pause, tap/swipe/wheel/keys to
+  // flip. Track holds clones at both ends ([last, ...pages, first]) so
+  // flipping past either end animates one step, then snaps invisibly to
+  // the real page — an endless loop with no rewind/bounce.
+  function makeFlipper(vpId, trackId, labelSuffix){
+    var page = 0, timer = null, count = 0, snap = 0;
+    function label(idx){
+      var vp = $(vpId), track = $(trackId), cur = track && track.children[idx + 1];
+      if(vp && cur) vp.setAttribute('aria-label',
+        cur.textContent.replace(/\s+/g, ' ').trim() + labelSuffix);
     }
-    track.style.transition = '';
-    track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
-    var real = ((fuelPage % fuelCount) + fuelCount) % fuelCount;
-    var vp = $('fuelViewport'), cur = track.children[real + 1];
-    if(vp && cur) vp.setAttribute('aria-label',
-      cur.textContent.replace(/\s+/g, ' ').trim() + ' — activate for next fuel');
-    if(fuelPage >= fuelCount || fuelPage < 0){
-      var snap = fuelSnap;
-      setTimeout(function(){
-        if(snap !== fuelSnap) return;
-        fuelPage = real;
+    function show(){
+      var track = $(trackId);
+      if(!track || !count) return;
+      snap++;   // any newer navigation cancels a pending boundary snap
+      if(page > count || page < -1){
+        // Rapid navigation past the single clone — snap instantly instead
+        // of pointing outside the track (blank viewport).
+        page = ((page % count) + count) % count;
         track.style.transition = 'none';
-        track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
-      }, 580);
-    }
-  }
-  function fuelFlipStart(){
-    fuelFlipStop();
-    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    fuelTimer = setInterval(function(){ fuelPage++; fuelShow(); }, 3000);
-  }
-  function fuelFlipStop(){ if(fuelTimer){ clearInterval(fuelTimer); fuelTimer = null; } }
-  (function(){
-    var vp = $('fuelViewport');
-    if(!vp) return;
-    var downAt = 0;
-    vp.addEventListener('pointerdown', function(){ downAt = Date.now(); fuelFlipStop(); });
-    // Resume on release/cancel only — pointerleave fires mid-hold if the
-    // pointer drags outside, which would restart flipping during a pause.
-    vp.addEventListener('pointerup', fuelFlipStart);
-    vp.addEventListener('pointercancel', fuelFlipStart);
-    // Releasing outside the card never reaches it — resume from window too.
-    window.addEventListener('pointerup', fuelFlipStart);
-    window.addEventListener('pointercancel', fuelFlipStart);
-    vp.addEventListener('keydown', function(e){
-      if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowRight'){
-        e.preventDefault(); fuelPage++; fuelShow(); fuelFlipStart();
+        track.style.transform = 'translateY(-' + ((page + 1) * 62) + 'px)';
+        label(page);
+        return;
       }
-    });
-    // Swipe up/down on touch, mouse wheel on desktop — both flip pages.
-    var startY = null, swiped = false, wheelAt = 0;
-    vp.addEventListener('pointerdown', function(e){ startY = e.clientY; swiped = false; });
-    vp.addEventListener('pointerup', function(e){
-      if(startY == null) return;
-      var dy = e.clientY - startY;
-      startY = null;
-      if(Math.abs(dy) < 24) return;
-      swiped = true;
-      fuelPage += (dy < 0 ? 1 : -1);
-      fuelShow(); fuelFlipStart();
-    });
-    vp.addEventListener('wheel', function(e){
-      e.preventDefault();
-      var now = Date.now();
-      if(now - wheelAt < 400 || Math.abs(e.deltaY) < 4) return;
-      wheelAt = now;
-      fuelPage += (e.deltaY > 0 ? 1 : -1);
-      fuelShow(); fuelFlipStart();
-    }, {passive:false});
-    // A long hold is reading time — releasing it must not also flip.
-    vp.addEventListener('click', function(){
-      if(swiped || Date.now() - downAt > 300) return;
-      fuelPage++; fuelShow(); fuelFlipStart();
-    });
-  })();
+      track.style.transition = '';
+      track.style.transform = 'translateY(-' + ((page + 1) * 62) + 'px)';
+      var real = ((page % count) + count) % count;
+      label(real);
+      if(page >= count || page < 0){
+        var mySnap = snap;
+        setTimeout(function(){
+          if(mySnap !== snap) return;
+          page = real;
+          track.style.transition = 'none';
+          track.style.transform = 'translateY(-' + ((page + 1) * 62) + 'px)';
+        }, 580);
+      }
+    }
+    function start(){
+      stop();
+      if(count < 2) return;
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = setInterval(function(){ page++; show(); }, 3000);
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    function setPages(pages){
+      var track = $(trackId);
+      if(!track || !pages.length) return;
+      count = pages.length;
+      page = ((page % count) + count) % count;
+      track.innerHTML = pages[pages.length - 1] + pages.join('') + pages[0];
+      show(); start();
+    }
+    (function(){
+      var vp = $(vpId);
+      if(!vp) return;
+      var downAt = 0, startY = null, swiped = false, wheelAt = 0;
+      vp.addEventListener('pointerdown', function(e){ downAt = Date.now(); startY = e.clientY; swiped = false; stop(); });
+      // Resume on release/cancel only — pointerleave fires mid-hold if the
+      // pointer drags outside, which would restart flipping during a pause.
+      vp.addEventListener('pointerup', function(e){
+        if(startY != null && Math.abs(e.clientY - startY) >= 24){
+          swiped = true;
+          page += (e.clientY < startY ? 1 : -1);
+          show();
+        }
+        startY = null;
+        start();
+      });
+      vp.addEventListener('pointercancel', start);
+      window.addEventListener('pointerup', start);
+      window.addEventListener('pointercancel', start);
+      vp.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+          e.preventDefault(); page++; show(); start();
+        }
+      });
+      vp.addEventListener('wheel', function(e){
+        e.preventDefault();
+        var now = Date.now();
+        if(now - wheelAt < 400 || Math.abs(e.deltaY) < 4) return;
+        wheelAt = now;
+        page += (e.deltaY > 0 ? 1 : -1);
+        show(); start();
+      }, {passive:false});
+      // A long hold is reading time — releasing it must not also flip.
+      vp.addEventListener('click', function(){
+        if(swiped || Date.now() - downAt > 300) return;
+        page++; show(); start();
+      });
+    })();
+    return { setPages: setPages, stop: stop };
+  }
+  var fuelFlip = makeFlipper('fuelViewport', 'fuelTrack', ' — activate for next fuel');
+  var jamFlip = makeFlipper('jamViewport', 'jamTrack', ' — activate for next report');
+  function applyJams(jams){
+    var block = $('jamBlock');
+    if(!block) return;
+    if(!Array.isArray(jams)){ block.hidden = true; jamFlip.stop(); return; }   // feed failed — unknown, never claim clear
+    var pages;
+    if(!jams.length){
+      pages = ['<div class="fuel-page"><div class="jam-clear"><span class="jam-ok">✓</span><span>' +
+        esc(t('jam_none')) + '</span></div><div class="fuel-budi">' + esc(t('jam_none_sub')) + '</div></div>'];
+    } else {
+      pages = jams.map(function(j){
+        var seg = j.towards ? 'towards ' + j.towards : '';
+        return '<div class="fuel-page"><div class="fuel-row"><span class="jam-pill">' + esc(j.road || '') + '</span>' +
+          '<span class="jam-seg">' + esc(seg) + '</span>' +
+          (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div>' +
+          '<div class="fuel-budi">' + esc(j.detail || '') + '</div></div>';
+      });
+    }
+    block.hidden = false;
+    jamFlip.setPages(pages);
+  }
   function fuelFmt(v){ return (v == null || !isFinite(Number(v))) ? null : 'RM' + Number(v).toFixed(2); }
   function fuelChgHtml(chg){
     if(chg == null || !isFinite(Number(chg))) return '<span class="fuel-chg" aria-hidden="true">&nbsp;</span>';
@@ -1492,10 +1548,7 @@
         '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' + fuelChgHtml(it.chg) + '</div>' +
         '<div class="fuel-budi">' + (it.budi ? esc(it.budi) : '&nbsp;') + '</div></div>';
     });
-    fuelCount = pages.length;
-    track.innerHTML = pages[pages.length - 1] + pages.join('') + pages[0];
-    fuelShow();
-    fuelFlipStart();
+    fuelFlip.setPages(pages);
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
@@ -1572,6 +1625,7 @@
     var b1 = $('cpIncident'); if(b1) b1.style.display = 'none';
     var b2 = $('cpIncidentTuas'); if(b2) b2.style.display = 'none';
     setText('cpUpdated', 'N/A');
+    try{ applyJams(null); }catch(e){}
   }
   function showWeatherNA(){
     ['sg','jb','muar'].forEach(function(k){ WX[k] = Object.assign({}, WX_NA); });
