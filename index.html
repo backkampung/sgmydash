@@ -65,24 +65,27 @@
   .card-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
   .src-foot{margin:12px 0 0;font-size:11.5px;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:9px;line-height:1.55}
   .src-foot a{font-weight:600}
-  .cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .cp-dir{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:10px 11px;min-width:0}
-  .cp-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .cp-name{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cp-dir-name{font-weight:700;font-size:11px;color:var(--muted);white-space:nowrap}
-  .cp-mid{display:flex;align-items:center;gap:6px;margin-top:5px;white-space:nowrap}
-  .cp-speed-num{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:19px;white-space:nowrap}
-  .status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent;margin-left:auto}
-  .status i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
-  .st-smooth{background:#e6f4ea;color:#067a52;border-color:#bfe3cc}
-  .st-moderate{background:#fef7e0;color:#b06000;border-color:#f2dd9a}
-  .st-busy{background:#feefe3;color:#b54708;border-color:#f5cf9f}
-  .st-jammed{background:#fdecea;color:#b42318;border-color:#f5b5ae}
+  .cp-dir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;margin-top:7px;background:var(--surface-2)}
+  .cp-dir:first-of-type{margin-top:0}
+  .cp-main{min-width:0}
+  .cp-name{font-weight:800;font-size:16px;white-space:nowrap}
+  .cp-dir-name{font-weight:700;font-size:13px;color:var(--muted);margin-left:6px;white-space:nowrap}
+  .cp-best{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;white-space:nowrap}
+  .cp-best[hidden]{display:none}
+  .cp-best b{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
+  .cp-right{text-align:right;flex:none}
+  .cp-speed-num{display:block;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:24px;white-space:nowrap}
+  .status{display:block;font-size:14px;font-weight:800;white-space:nowrap}
+  .status i{display:none}
+  .cp-dir.st-smooth{background:#e9f7f0}.cp-dir.st-smooth .status{color:#067a52}
+  .cp-dir.st-moderate{background:#fff6e0}.cp-dir.st-moderate .status{color:#b06000}
+  .cp-dir.st-busy{background:#ffefe3}.cp-dir.st-busy .status{color:#b54708}
+  .cp-dir.st-jammed{background:#fdecea}.cp-dir.st-jammed .status{color:#b42318}
   @media(prefers-color-scheme:dark){
-    .st-smooth{background:#12291c;color:#7bc98d;border-color:#1f4630}
-    .st-moderate{background:#2e2410;color:#e3b341;border-color:#5a4718}
-    .st-busy{background:#2e1c0d;color:#f0a35e;border-color:#5f3a17}
-    .st-jammed{background:#2a1512;color:#f97066;border-color:#5a2a22}
+    .cp-dir.st-smooth{background:#12291c}.cp-dir.st-smooth .status{color:#7bc98d}
+    .cp-dir.st-moderate{background:#2e2410}.cp-dir.st-moderate .status{color:#e3b341}
+    .cp-dir.st-busy{background:#2e1c0d}.cp-dir.st-busy .status{color:#f0a35e}
+    .cp-dir.st-jammed{background:#2a1512}.cp-dir.st-jammed .status{color:#f97066}
   }
   .incident{display:flex;gap:8px;align-items:flex-start;margin-top:10px;background:#fdecea;border:1px solid #f5b5ae;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5;color:#7a271a}
   @media(prefers-color-scheme:dark){.incident{background:#2a1512;border-color:#5a2a22;color:#fda29b}}
@@ -93,16 +96,6 @@
   .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:8px;height:8px;border-radius:50%}
-  .cp-best-row{margin-top:7px;min-height:24px}
-  .cp-best{display:inline-flex;align-items:center;gap:5px;background:#eef4ff;color:#175cd3;border-radius:99px;padding:4px 9px;font-size:11.5px;max-width:100%;animation:barIn .45s ease both}
-  .cp-best[hidden]{display:none}
-  .cp-best svg{width:12px;height:12px;flex:none}
-  .cp-best-label{white-space:nowrap}
-  .cp-best b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  @media(prefers-color-scheme:dark){.cp-best{background:#1e1b4b;color:#b2ccff}}
-  @keyframes barIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){.cp-best{animation:none}}
-  @media(max-width:340px){.cp-dir{padding:8px 9px}.cp-name{font-size:12px}.cp-speed-num{font-size:17px}.status{font-size:10px;padding:2px 6px}.cp-best{font-size:10.5px;padding:3px 7px}}
   .updated{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
   .updated strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
   .fresh{font-size:11px;color:var(--muted-2)}
@@ -320,27 +313,25 @@
         </div>
       </div>
       <p class="updated"><span data-i18n="updated">Updated</span> <strong id="cpUpdated">15 Nov 2026, 11:45 pm</strong></p>
-      <div class="cp-grid">
-        <div class="cp-dir" data-cp="woodlands_sg_jb">
-          <div class="cp-top"><span class="cp-name" data-i18n="cp_woodlands">Woodlands</span><span class="cp-dir-name">SG → JB</span></div>
-          <div class="cp-mid"><span class="cp-speed-num">14 km/h</span><span class="status st-jammed"><i></i><span class="status-label">Jammed</span></span></div>
-          <div class="cp-best-row"><span class="cp-best" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cp-best-label"></span><b class="cp-best-time"></b></span></div>
-        </div>
-        <div class="cp-dir" data-cp="woodlands_jb_sg">
-          <div class="cp-top"><span class="cp-name" data-i18n="cp_woodlands">Woodlands</span><span class="cp-dir-name">JB → SG</span></div>
-          <div class="cp-mid"><span class="cp-speed-num">70+ km/h</span><span class="status st-smooth"><i></i><span class="status-label">Smooth</span></span></div>
-          <div class="cp-best-row"><span class="cp-best" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cp-best-label"></span><b class="cp-best-time"></b></span></div>
-        </div>
-        <div class="cp-dir" data-cp="tuas_sg_jb">
-          <div class="cp-top"><span class="cp-name" data-i18n="cp_tuas">Tuas · Second Link</span><span class="cp-dir-name">SG → JB</span></div>
-          <div class="cp-mid"><span class="cp-speed-num">48 km/h</span><span class="status st-moderate"><i></i><span class="status-label">Moderate</span></span></div>
-          <div class="cp-best-row"><span class="cp-best" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cp-best-label"></span><b class="cp-best-time"></b></span></div>
-        </div>
-        <div class="cp-dir" data-cp="tuas_jb_sg">
-          <div class="cp-top"><span class="cp-name" data-i18n="cp_tuas">Tuas · Second Link</span><span class="cp-dir-name">JB → SG</span></div>
-          <div class="cp-mid"><span class="cp-speed-num">31 km/h</span><span class="status st-busy"><i></i><span class="status-label">Busy</span></span></div>
-          <div class="cp-best-row"><span class="cp-best" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cp-best-label"></span><b class="cp-best-time"></b></span></div>
-        </div>
+      <div class="cp-dir st-jammed" data-cp="woodlands_sg_jb">
+        <div class="cp-main"><span class="cp-name" data-i18n="cp_woodlands">Woodlands</span><span class="cp-dir-name">SG → JB</span>
+          <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
+        <div class="cp-right"><span class="cp-speed-num">14 km/h</span><span class="status st-jammed"><i></i><span class="status-label">Jammed</span></span></div>
+      </div>
+      <div class="cp-dir st-smooth" data-cp="woodlands_jb_sg">
+        <div class="cp-main"><span class="cp-name" data-i18n="cp_woodlands">Woodlands</span><span class="cp-dir-name">JB → SG</span>
+          <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
+        <div class="cp-right"><span class="cp-speed-num">70+ km/h</span><span class="status st-smooth"><i></i><span class="status-label">Smooth</span></span></div>
+      </div>
+      <div class="cp-dir st-moderate" data-cp="tuas_sg_jb">
+        <div class="cp-main"><span class="cp-name" data-i18n="cp_tuas">Tuas · Second Link</span><span class="cp-dir-name">SG → JB</span>
+          <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
+        <div class="cp-right"><span class="cp-speed-num">48 km/h</span><span class="status st-moderate"><i></i><span class="status-label">Moderate</span></span></div>
+      </div>
+      <div class="cp-dir st-busy" data-cp="tuas_jb_sg">
+        <div class="cp-main"><span class="cp-name" data-i18n="cp_tuas">Tuas · Second Link</span><span class="cp-dir-name">JB → SG</span>
+          <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
+        <div class="cp-right"><span class="cp-speed-num">31 km/h</span><span class="status st-busy"><i></i><span class="status-label">Busy</span></span></div>
       </div>
       <div class="incident" id="cpIncident" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentText"></span></div>
       <div class="incident" id="cpIncidentTuas" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentTuasText"></span></div>
@@ -994,6 +985,7 @@
         : statusForSpeed(speed);   // unknown status — derive it from the speed, never build a class from it
       var numEl = el.querySelector('.cp-speed-num'); if(numEl) numEl.textContent = (band === 8) ? '70+ km/h' : speed + ' km/h';
       var statusEl = el.querySelector('.status');
+      el.className = 'cp-dir ' + st.cls;
       if(statusEl){ statusEl.className = 'status ' + st.cls; var lab = statusEl.querySelector('.status-label'); if(lab) lab.textContent = st.label; }
     });
     // A known direction missing from the payload is a failed direction, not a
@@ -1567,6 +1559,7 @@
     if(!el) return;
     var numEl = el.querySelector('.cp-speed-num'); if(numEl) numEl.textContent = 'N/A';
     var statusEl = el.querySelector('.status');
+    el.className = 'cp-dir';
     if(statusEl){ statusEl.className = 'status'; var lab = statusEl.querySelector('.status-label'); if(lab) lab.textContent = t('na_label'); }
   }
   function showCheckpointsNA(){
