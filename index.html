@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-19.10 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -234,22 +234,27 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .loader-text{font-size:14px;color:var(--muted)}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-  /* MY fuel prices — a card below the header, three columns side by side
-     (RON95 / RON97 / Diesel), no flipping. Name is a small muted label,
-     price is large, change is small and coloured, BUDI sits below.
+  /* MY fuel prices — one fuel per page, auto-flipping up every 3s in a
+     loop (hold to pause, tap for next). Big price for phone readability.
      Up = red, down = green, unchanged = grey dash. */
   .fuel{margin:14px 0 0}
   .fuel[hidden]{display:none}
-  .fuel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-  .fuel-col{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;min-width:0}
-  .fuel-name{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .fuel-price{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800;margin-top:4px}
-  .fuel-chg{display:block;font-size:11.5px;font-weight:700;margin-top:2px;min-height:1.4em}
+  .fuel-viewport{height:104px;overflow:hidden;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);touch-action:pan-y;cursor:pointer}
+  .fuel-track{transition:transform .55s cubic-bezier(.4,0,.2,1)}
+  .fuel-page{height:104px;display:flex;flex-direction:column;justify-content:center;padding:0 18px}
+  .fuel-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .fuel-name{font-size:19px;font-weight:800;letter-spacing:.02em}
+  .fuel-price{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:800}
+  .fuel-unit{font-size:13px;color:var(--muted)}
+  .fuel-chg{font-size:15px;font-weight:700}
   .fuel-chg.up{color:#b42318}
   .fuel-chg.down{color:#067a52}
   @media(prefers-color-scheme:dark){.fuel-chg.up{color:#f97066}.fuel-chg.down{color:#34d399}}
   .fuel-chg.flat{color:var(--muted-2)}
-  .fuel-budi{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap}
+  .fuel-budi{font-size:14px;color:var(--muted);margin-top:5px;min-height:1.4em}
+  .fuel-dots{display:flex;gap:6px;justify-content:center;margin-top:9px}
+  .fuel-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .3s}
+  .fuel-dot.on{background:var(--accent);width:20px;border-radius:99px}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -278,7 +283,7 @@
     </div>
   </header>
 
-  <!-- MY fuel prices — data.gov.my, three-column card -->
+  <!-- MY fuel prices — data.gov.my, auto-flipping card -->
   <section class="fuel card" id="fuelBlock" aria-labelledby="fuel-h" hidden>
     <div class="card-head">
       <div class="card-title">
@@ -286,7 +291,8 @@
         <div><h2 id="fuel-h" data-i18n="fuel_title">Malaysia fuel prices</h2><p data-i18n="fuel_sub">Weekly · per litre</p></div>
       </div>
     </div>
-    <div class="fuel-grid" id="fuelGrid"></div>
+    <div class="fuel-viewport" id="fuelViewport"><div class="fuel-track" id="fuelTrack"></div></div>
+    <div class="fuel-dots" id="fuelDots" aria-hidden="true"></div>
     <p class="src-foot"><span id="fuelMeta"></span></p>
   </section>
 
@@ -1355,11 +1361,39 @@
     }
     renderMergedList($('holAll'), merged, h.school);
   }
-  /* ============ MY fuel prices — data.gov.my, weekly. A three-column card
-     (RON95 / RON97 / Diesel) below the header. Up = red, down = green,
-     unchanged = grey dash — every state has a label. Only updates on valid
-     data — a failed refresh leaves the last good (still current-week)
-     prices in place instead of blanking them. ============ */
+  /* ============ MY fuel prices — data.gov.my, weekly. One fuel per page,
+     auto-flipping up every 3s in a loop; hold to pause, tap for next.
+     Up = red, down = green, unchanged = grey dash — every state has a
+     label. Only updates on valid data — a failed refresh leaves the last
+     good (still current-week) prices in place. ============ */
+  var fuelPage = 0, fuelTimer = null;
+  function fuelShow(){
+    var track = $('fuelTrack'), dots = $('fuelDots');
+    if(!track || !track.children.length) return;
+    fuelPage = ((fuelPage % track.children.length) + track.children.length) % track.children.length;
+    track.style.transform = 'translateY(-' + (fuelPage * 104) + 'px)';
+    if(dots) for(var k = 0; k < dots.children.length; k++)
+      dots.children[k].className = 'fuel-dot' + (k === fuelPage ? ' on' : '');
+  }
+  function fuelFlipStart(){
+    fuelFlipStop();
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    fuelTimer = setInterval(function(){ fuelPage++; fuelShow(); }, 3000);
+  }
+  function fuelFlipStop(){ if(fuelTimer){ clearInterval(fuelTimer); fuelTimer = null; } }
+  (function(){
+    var vp = $('fuelViewport');
+    if(!vp) return;
+    var downAt = 0;
+    vp.addEventListener('pointerdown', function(){ downAt = Date.now(); fuelFlipStop(); });
+    vp.addEventListener('pointerup', fuelFlipStart);
+    vp.addEventListener('pointerleave', fuelFlipStart);
+    // A long hold is reading time — releasing it must not also flip.
+    vp.addEventListener('click', function(){
+      if(Date.now() - downAt > 300) return;
+      fuelPage++; fuelShow(); fuelFlipStart();
+    });
+  })();
   function fuelFmt(v){ return (v == null || !isFinite(Number(v))) ? null : 'RM' + Number(v).toFixed(2); }
   function fuelChgHtml(chg){
     if(chg == null || !isFinite(Number(chg))) return '<span class="fuel-chg" aria-hidden="true">&nbsp;</span>';
@@ -1392,8 +1426,8 @@
     var ron95 = fuelFmt(f.ron95), ron97 = fuelFmt(f.ron97), diesel = fuelFmt(f.diesel);
     if(ron95 == null || ron97 == null || diesel == null) return;
     var chg = (f.change && typeof f.change === 'object') ? f.change : {};
-    var grid = $('fuelGrid');
-    if(!grid) return;
+    var track = $('fuelTrack');
+    if(!track) return;
     // SKPS/SKDS (commercial-vehicle schemes) and East Malaysia diesel (same
     // price as Peninsular since the 1 Jul 2026 unification) are not shown.
     var items = [
@@ -1401,11 +1435,15 @@
       {name:'RON97', price:ron97, chg:chg.ron97, budi:''},
       {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
-    grid.innerHTML = items.map(function(it){
-      return '<div class="fuel-col"><div class="fuel-name">' + esc(it.name) + '</div>' +
-        '<div class="fuel-price">' + esc(it.price) + '</div>' + fuelChgHtml(it.chg) +
+    track.innerHTML = items.map(function(it){
+      return '<div class="fuel-page"><div class="fuel-row"><span class="fuel-name">' + esc(it.name) + '</span>' +
+        '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' + fuelChgHtml(it.chg) + '</div>' +
         '<div class="fuel-budi">' + (it.budi ? esc(it.budi) : '&nbsp;') + '</div></div>';
     }).join('');
+    var dots = $('fuelDots');
+    if(dots) dots.innerHTML = items.map(function(){ return '<span class="fuel-dot"></span>'; }).join('');
+    fuelShow();
+    fuelFlipStart();
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
