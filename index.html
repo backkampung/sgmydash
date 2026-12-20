@@ -1372,6 +1372,9 @@
     if(!track || !track.children.length) return;
     fuelPage = ((fuelPage % track.children.length) + track.children.length) % track.children.length;
     track.style.transform = 'translateY(-' + (fuelPage * 104) + 'px)';
+    var vp = $('fuelViewport'), cur = track.children[fuelPage];
+    if(vp && cur) vp.setAttribute('aria-label',
+      cur.textContent.replace(/\s+/g, ' ').trim() + ' — activate for next fuel');
     if(dots) for(var k = 0; k < dots.children.length; k++)
       dots.children[k].className = 'fuel-dot' + (k === fuelPage ? ' on' : '');
   }
@@ -1390,6 +1393,9 @@
     // pointer drags outside, which would restart flipping during a pause.
     vp.addEventListener('pointerup', fuelFlipStart);
     vp.addEventListener('pointercancel', fuelFlipStart);
+    // Releasing outside the card never reaches it — resume from window too.
+    window.addEventListener('pointerup', fuelFlipStart);
+    window.addEventListener('pointercancel', fuelFlipStart);
     vp.addEventListener('keydown', function(e){
       if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowRight'){
         e.preventDefault(); fuelPage++; fuelShow(); fuelFlipStart();
