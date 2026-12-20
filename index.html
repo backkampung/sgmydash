@@ -222,8 +222,8 @@
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
   /* Announcement bars — fuel first, then expressway jams. One line each,
      auto-flipping every 3s (hold to pause, tap/swipe/wheel for next). */
-  .bar{margin:10px 0 0}
-  .bar[hidden]{display:none}
+  .ann-bar{margin:10px 0 0}
+  .ann-bar[hidden]{display:none}
   .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
   .fuel-bar .fuel-viewport{background:#eef4ff;border:1px solid #b2ccff}
   .jam-bar.jam-ok .fuel-viewport{background:#e9f7f0;border:1px solid #bfe3cc}
@@ -283,10 +283,10 @@
   </header>
 
   <!-- Announcement bars: fuel first, then expressway jams -->
-  <section class="bar fuel-bar" id="fuelBlock" aria-label="Malaysia fuel prices" hidden>
+  <section class="ann-bar fuel-bar" id="fuelBlock" aria-label="Malaysia fuel prices" hidden>
     <div class="fuel-viewport" id="fuelViewport" tabindex="0" role="button" aria-label="Malaysia fuel prices — activate for next fuel"><div class="fuel-track" id="fuelTrack"></div></div>
   </section>
-  <section class="bar jam-bar jam-ok" id="jamBlock" aria-label="Expressway jams" hidden>
+  <section class="ann-bar jam-bar jam-ok" id="jamBlock" aria-label="Expressway jams" hidden>
     <div class="fuel-viewport" id="jamViewport" tabindex="0" role="button" aria-label="Expressway jams — activate for next report"><div class="fuel-track" id="jamTrack"></div></div>
   </section>
 
@@ -1438,7 +1438,7 @@
           (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div></div>';
       });
     }
-    block.className = 'bar jam-bar ' + (jams.length ? 'jam-bad' : 'jam-ok');
+    block.className = 'ann-bar jam-bar ' + (jams.length ? 'jam-bad' : 'jam-ok');
     block.hidden = false;
     jamFlip.setPages(pages);
   }
