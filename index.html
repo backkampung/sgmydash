@@ -252,9 +252,6 @@
   @media(prefers-color-scheme:dark){.fuel-chg.up{color:#f97066}.fuel-chg.down{color:#34d399}}
   .fuel-chg.flat{color:var(--muted-2)}
   .fuel-budi{font-size:12.5px;color:var(--muted);margin-top:2px;min-height:1.35em}
-  .fuel-dots{display:flex;gap:6px;justify-content:center;margin-top:9px}
-  .fuel-dot{width:6px;height:6px;border-radius:50%;background:var(--line);transition:all .3s}
-  .fuel-dot.on{background:var(--accent);width:18px;border-radius:99px}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -292,7 +289,6 @@
       </div>
     </div>
     <div class="fuel-viewport" id="fuelViewport" tabindex="0" role="button" aria-label="Malaysia fuel prices — activate for next fuel"><div class="fuel-track" id="fuelTrack"></div></div>
-    <div class="fuel-dots" id="fuelDots" aria-hidden="true"></div>
     <p class="src-foot"><span id="fuelMeta"></span></p>
   </section>
 
@@ -1368,15 +1364,13 @@
      good (still current-week) prices in place. ============ */
   var fuelPage = 0, fuelTimer = null;
   function fuelShow(){
-    var track = $('fuelTrack'), dots = $('fuelDots');
+    var track = $('fuelTrack');
     if(!track || !track.children.length) return;
     fuelPage = ((fuelPage % track.children.length) + track.children.length) % track.children.length;
     track.style.transform = 'translateY(-' + (fuelPage * 62) + 'px)';
     var vp = $('fuelViewport'), cur = track.children[fuelPage];
     if(vp && cur) vp.setAttribute('aria-label',
       cur.textContent.replace(/\s+/g, ' ').trim() + ' — activate for next fuel');
-    if(dots) for(var k = 0; k < dots.children.length; k++)
-      dots.children[k].className = 'fuel-dot' + (k === fuelPage ? ' on' : '');
   }
   function fuelFlipStart(){
     fuelFlipStop();
@@ -1473,8 +1467,6 @@
         '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' + fuelChgHtml(it.chg) + '</div>' +
         '<div class="fuel-budi">' + (it.budi ? esc(it.budi) : '&nbsp;') + '</div></div>';
     }).join('');
-    var dots = $('fuelDots');
-    if(dots) dots.innerHTML = items.map(function(){ return '<span class="fuel-dot"></span>'; }).join('');
     fuelShow();
     fuelFlipStart();
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
