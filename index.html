@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.12 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.13 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -590,7 +590,7 @@
     footer_sources: "Sources:", footer_rights: "All rights reserved.", footer_terms: "Terms & Disclaimer", footer_feedback: "Report a problem",
     header_place: "Singapore / Malaysia (UTC+8)",
     rain_likely: "likely", rain_possible: "possible", rain_unlikely: "unlikely",
-    fuel_title: "Malaysia fuel prices", fuel_sub: "Weekly · per litre", fuel_tag: "⛽ FUEL", jam_tag: "🛣 JAMS", fuel_diesel: "Diesel",
+    fuel_title: "Malaysia fuel prices", fuel_sub: "Weekly · per litre", fuel_tag: "⛽ FUEL", jam_tag: "🛣 JAMS", jam_heavy: "Heavy traffic", fuel_diesel: "Diesel",
     fuel_effective: "From {date}", fuel_next: "next {date}",
     jam_title: "Expressway jams", jam_sub: "LTA reports · 10 expressways", jam_none: "No expressway jams reported", jam_none_sub: "Only LTA-flagged heavy traffic is shown",
     feels_like: "Feels like {f}°C, H {h}°C / L {l}°C",
@@ -651,7 +651,7 @@
     footer_sources: "来源：", footer_rights: "版权所有。", footer_terms: "条款与免责声明", footer_feedback: "反馈问题",
     header_place: "新加坡 / 马来西亚 (UTC+8)",
     rain_likely: "很可能", rain_possible: "可能", rain_unlikely: "不太可能",
-    fuel_title: "马来西亚油价", fuel_sub: "每周更新 · 每升", fuel_tag: "⛽ 油价", jam_tag: "🛣 塞车", fuel_diesel: "柴油",
+    fuel_title: "马来西亚油价", fuel_sub: "每周更新 · 每升", fuel_tag: "⛽ 油价", jam_tag: "🛣 塞车", jam_heavy: "塞车", fuel_diesel: "柴油",
     fuel_effective: "{date} 起", fuel_next: "下次 {date}",
     jam_title: "快速路塞车", jam_sub: "LTA 通告 · 10 条快速路", jam_none: "快速路暂无塞车报告", jam_none_sub: "只显示 LTA 标记的塞车路段",
     feels_like: "体感 {f}° · 最高 {h}° / 最低 {l}°",
@@ -712,7 +712,7 @@
     footer_sources: "Sumber:", footer_rights: "Hak cipta terpelihara.", footer_terms: "Terma & Penafian", footer_feedback: "Laporkan masalah",
     header_place: "Singapura / Malaysia (UTC+8)",
     rain_likely: "kemungkinan besar", rain_possible: "mungkin", rain_unlikely: "tidak mungkin",
-    fuel_title: "Harga minyak Malaysia", fuel_sub: "Mingguan · seliter", fuel_tag: "⛽ MINYAK", jam_tag: "🛣 JEM", fuel_diesel: "Diesel",
+    fuel_title: "Harga minyak Malaysia", fuel_sub: "Mingguan · seliter", fuel_tag: "⛽ MINYAK", jam_tag: "🛣 JEM", jam_heavy: "Jem teruk", fuel_diesel: "Diesel",
     fuel_effective: "Dari {date}", fuel_next: "seterusnya {date}",
     jam_title: "Kesesakan lebuh raya", jam_sub: "Laporan LTA · 10 lebuh raya", jam_none: "Lebuh raya tiada kesesakan dilaporkan", jam_none_sub: "Hanya kesesakan yang ditandakan LTA dipaparkan",
     feels_like: "Terasa seperti {f}° · Tertinggi {h}° / Terendah {l}°",
@@ -1437,7 +1437,7 @@
         var seg = j.towards ? 'towards ' + j.towards : '';
         return '<div class="fuel-page"><div class="fuel-row">' +
           '<span class="jam-pill">' + esc(j.road || '') + '</span>' +
-          '<span class="jam-seg">' + esc((seg + ' ' + (j.detail || '')).trim()) + '</span>' +
+          '<span class="jam-seg">' + esc((t('jam_heavy') + ' ' + seg + ' ' + (j.detail || '')).trim()) + '</span>' +
           (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div></div>';
       });
     }
