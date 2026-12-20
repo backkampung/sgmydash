@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.9 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.10 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -65,7 +65,7 @@
   .card-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
   .src-foot{margin:12px 0 0;font-size:11.5px;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:9px;line-height:1.55}
   .src-foot a{font-weight:600}
-  .cp-dir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;margin-top:7px;background:var(--surface-2)}
+  .cp-dir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;margin-top:7px;background:var(--surface-2);border:1px solid var(--line)}
   .cp-dir:first-of-type{margin-top:0}
   .cp-main{min-width:0}
   .cp-name{font-weight:800;font-size:16px}
@@ -78,15 +78,15 @@
   .cp-speed-num small{font-size:12px;color:var(--muted);font-weight:600}
   .status{display:block;font-size:14px;font-weight:800;white-space:nowrap}
   .status i{display:none}
-  .cp-dir.st-smooth{background:#e9f7f0}.cp-dir.st-smooth .status{color:#067a52}
-  .cp-dir.st-moderate{background:#fff6e0}.cp-dir.st-moderate .status{color:#b06000}
-  .cp-dir.st-busy{background:#ffefe3}.cp-dir.st-busy .status{color:#b54708}
-  .cp-dir.st-jammed{background:#fdecea}.cp-dir.st-jammed .status{color:#b42318}
+  .cp-dir.st-smooth{border-color:#bfe3cc;background:#e9f7f0}.cp-dir.st-smooth .status{color:#067a52}
+  .cp-dir.st-moderate{border-color:#f2dd9a;background:#fff6e0}.cp-dir.st-moderate .status{color:#b06000}
+  .cp-dir.st-busy{border-color:#f5cf9f;background:#ffefe3}.cp-dir.st-busy .status{color:#b54708}
+  .cp-dir.st-jammed{border-color:#f5b5ae;background:#fdecea}.cp-dir.st-jammed .status{color:#b42318}
   @media(prefers-color-scheme:dark){
-    .cp-dir.st-smooth{background:#12291c}.cp-dir.st-smooth .status{color:#7bc98d}
-    .cp-dir.st-moderate{background:#2e2410}.cp-dir.st-moderate .status{color:#e3b341}
-    .cp-dir.st-busy{background:#2e1c0d}.cp-dir.st-busy .status{color:#f0a35e}
-    .cp-dir.st-jammed{background:#2a1512}.cp-dir.st-jammed .status{color:#f97066}
+    .cp-dir.st-smooth{border-color:#2e6b4a;background:#12291c}.cp-dir.st-smooth .status{color:#7bc98d}
+    .cp-dir.st-moderate{border-color:#8a6d1f;background:#2e2410}.cp-dir.st-moderate .status{color:#e3b341}
+    .cp-dir.st-busy{border-color:#8a5426;background:#2e1c0d}.cp-dir.st-busy .status{color:#f0a35e}
+    .cp-dir.st-jammed{border-color:#8a3a32;background:#2a1512}.cp-dir.st-jammed .status{color:#f97066}
   }
   .incident{display:flex;gap:8px;align-items:flex-start;margin-top:10px;background:#fdecea;border:1px solid #f5b5ae;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5;color:#7a271a}
   @media(prefers-color-scheme:dark){.incident{background:#2a1512;border-color:#5a2a22;color:#fda29b}}
@@ -225,7 +225,8 @@
   .ann-bar{margin:10px 0 0}
   .ann-bar[hidden]{display:none}
   .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
-  .fuel-bar .fuel-viewport{background:#eef4ff;border:1px solid #b2ccff}
+  .fuel-bar .fuel-viewport{height:74px;background:#eef4ff;border:1px solid #b2ccff}
+  .fuel-bar .fuel-page{height:74px;flex-direction:column;align-items:stretch;justify-content:center}
   .jam-bar.jam-ok .fuel-viewport{background:#e9f7f0;border:1px solid #bfe3cc}
   .jam-bar.jam-bad .fuel-viewport{background:#fdecea;border:1px solid #f5b5ae}
   @media(prefers-color-scheme:dark){
@@ -242,7 +243,7 @@
   .fuel-name{font-size:16px;font-weight:800;letter-spacing:.02em}
   .fuel-price{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800}
   .fuel-unit{font-size:12px;color:var(--muted)}
-  .fuel-budi{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .fuel-budi{font-size:13px;color:var(--muted);margin-top:3px}
   .fuel-chg{font-size:14px;font-weight:700;margin-left:auto;flex:none}
   .fuel-chg.up{color:#b42318}
   .fuel-chg.down{color:#067a52}
@@ -1330,7 +1331,7 @@
   // flip. Track holds clones at both ends ([last, ...pages, first]) so
   // flipping past either end animates one step, then snaps invisibly to
   // the real page — an endless loop with no rewind/bounce.
-  function makeFlipper(vpId, trackId, labelSuffix){
+  function makeFlipper(vpId, trackId, labelSuffix, pageH){ pageH = pageH || 50;
     var page = 0, timer = null, count = 0, snap = 0;
     function label(idx){
       var vp = $(vpId), track = $(trackId), cur = track && track.children[idx + 1];
@@ -1346,12 +1347,12 @@
         // of pointing outside the track (blank viewport).
         page = ((page % count) + count) % count;
         track.style.transition = 'none';
-        track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
+        track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
         label(page);
         return;
       }
       track.style.transition = '';
-      track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
+      track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
       var real = ((page % count) + count) % count;
       label(real);
       if(page >= count || page < 0){
@@ -1360,7 +1361,7 @@
           if(mySnap !== snap) return;
           page = real;
           track.style.transition = 'none';
-          track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
+          track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
         }, 580);
       }
     }
@@ -1419,7 +1420,7 @@
     })();
     return { setPages: setPages, stop: stop };
   }
-  var fuelFlip = makeFlipper('fuelViewport', 'fuelTrack', ' — activate for next fuel');
+  var fuelFlip = makeFlipper('fuelViewport', 'fuelTrack', ' — activate for next fuel', 74);
   var jamFlip = makeFlipper('jamViewport', 'jamTrack', ' — activate for next report');
   function applyJams(jams){
     var block = $('jamBlock');
@@ -1484,16 +1485,16 @@
       {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
     var pages = items.map(function(it){
-      return '<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('fuel_tag')) + '</span>' +
+      return '<div class="fuel-page"><div class="fuel-row">' +
         '<span class="fuel-name">' + esc(it.name) + '</span>' +
         '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' +
-        (it.budi ? '<span class="fuel-budi">' + esc(it.budi) + '</span>' : '') + fuelChgHtml(it.chg) + '</div></div>';
+        fuelChgHtml(it.chg) + '</div>' +
+        '<div class="fuel-budi">' + (it.budi ? esc(it.budi) + ' /L' : '&nbsp;') + '</div></div>';
     });
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
-    pages.push('<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('fuel_tag')) + '</span>' +
-      '<span class="fuel-budi">' + esc(meta) + '</span></div></div>');
+    pages.push('<div class="fuel-page"><div class="fuel-budi">' + esc(meta) + '</div></div>');
     fuelFlip.setPages(pages);
     var block = $('fuelBlock');
     if(block) block.hidden = false;
