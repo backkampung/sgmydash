@@ -1369,6 +1369,7 @@
   function fuelShow(){
     var track = $('fuelTrack');
     if(!track || !fuelCount) return;
+    fuelSnap++;   // any newer navigation cancels a pending boundary snap
     track.style.transition = '';
     track.style.transform = 'translateY(-' + ((fuelPage + 1) * 62) + 'px)';
     var real = ((fuelPage % fuelCount) + fuelCount) % fuelCount;
@@ -1376,7 +1377,7 @@
     if(vp && cur) vp.setAttribute('aria-label',
       cur.textContent.replace(/\s+/g, ' ').trim() + ' — activate for next fuel');
     if(fuelPage >= fuelCount || fuelPage < 0){
-      var snap = ++fuelSnap;
+      var snap = fuelSnap;
       setTimeout(function(){
         if(snap !== fuelSnap) return;
         fuelPage = real;
