@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.9 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.10 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -225,7 +225,8 @@
   .ann-bar{margin:10px 0 0}
   .ann-bar[hidden]{display:none}
   .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
-  .fuel-bar .fuel-viewport{background:#eef4ff;border:1px solid #b2ccff}
+  .fuel-bar .fuel-viewport{height:74px;background:#eef4ff;border:1px solid #b2ccff}
+  .fuel-bar .fuel-page{height:74px;flex-direction:column;align-items:stretch;justify-content:center}
   .jam-bar.jam-ok .fuel-viewport{background:#e9f7f0;border:1px solid #bfe3cc}
   .jam-bar.jam-bad .fuel-viewport{background:#fdecea;border:1px solid #f5b5ae}
   @media(prefers-color-scheme:dark){
@@ -242,7 +243,7 @@
   .fuel-name{font-size:16px;font-weight:800;letter-spacing:.02em}
   .fuel-price{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800}
   .fuel-unit{font-size:12px;color:var(--muted)}
-  .fuel-budi{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .fuel-budi{font-size:13px;color:var(--muted);margin-top:3px}
   .fuel-chg{font-size:14px;font-weight:700;margin-left:auto;flex:none}
   .fuel-chg.up{color:#b42318}
   .fuel-chg.down{color:#067a52}
@@ -1330,7 +1331,7 @@
   // flip. Track holds clones at both ends ([last, ...pages, first]) so
   // flipping past either end animates one step, then snaps invisibly to
   // the real page — an endless loop with no rewind/bounce.
-  function makeFlipper(vpId, trackId, labelSuffix){
+  function makeFlipper(vpId, trackId, labelSuffix, pageH){ pageH = pageH || 50;
     var page = 0, timer = null, count = 0, snap = 0;
     function label(idx){
       var vp = $(vpId), track = $(trackId), cur = track && track.children[idx + 1];
@@ -1346,12 +1347,12 @@
         // of pointing outside the track (blank viewport).
         page = ((page % count) + count) % count;
         track.style.transition = 'none';
-        track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
+        track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
         label(page);
         return;
       }
       track.style.transition = '';
-      track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
+      track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
       var real = ((page % count) + count) % count;
       label(real);
       if(page >= count || page < 0){
@@ -1360,7 +1361,7 @@
           if(mySnap !== snap) return;
           page = real;
           track.style.transition = 'none';
-          track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
+          track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
         }, 580);
       }
     }
@@ -1419,7 +1420,7 @@
     })();
     return { setPages: setPages, stop: stop };
   }
-  var fuelFlip = makeFlipper('fuelViewport', 'fuelTrack', ' — activate for next fuel');
+  var fuelFlip = makeFlipper('fuelViewport', 'fuelTrack', ' — activate for next fuel', 74);
   var jamFlip = makeFlipper('jamViewport', 'jamTrack', ' — activate for next report');
   function applyJams(jams){
     var block = $('jamBlock');
@@ -1484,16 +1485,16 @@
       {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
     var pages = items.map(function(it){
-      return '<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('fuel_tag')) + '</span>' +
+      return '<div class="fuel-page"><div class="fuel-row">' +
         '<span class="fuel-name">' + esc(it.name) + '</span>' +
         '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' +
-        (it.budi ? '<span class="fuel-budi">' + esc(it.budi) + '</span>' : '') + fuelChgHtml(it.chg) + '</div></div>';
+        fuelChgHtml(it.chg) + '</div>' +
+        '<div class="fuel-budi">' + (it.budi ? esc(it.budi) + ' /L' : '&nbsp;') + '</div></div>';
     });
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
-    pages.push('<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('fuel_tag')) + '</span>' +
-      '<span class="fuel-budi">' + esc(meta) + '</span></div></div>');
+    pages.push('<div class="fuel-page"><div class="fuel-budi">' + esc(meta) + '</div></div>');
     fuelFlip.setPages(pages);
     var block = $('fuelBlock');
     if(block) block.hidden = false;
