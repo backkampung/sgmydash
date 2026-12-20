@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -239,22 +239,19 @@
      Up = red, down = green, unchanged = grey dash. */
   .fuel{margin:14px 0 0}
   .fuel[hidden]{display:none}
-  .fuel-viewport{height:104px;overflow:hidden;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);touch-action:pan-y;cursor:pointer}
+  .fuel-viewport{height:62px;overflow:hidden;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);touch-action:pan-x pinch-zoom;cursor:pointer}
   .fuel-track{transition:transform .55s cubic-bezier(.4,0,.2,1)}
-  .fuel-page{height:104px;display:flex;flex-direction:column;justify-content:center;padding:0 18px}
-  .fuel-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .fuel-name{font-size:19px;font-weight:800;letter-spacing:.02em}
-  .fuel-price{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:800}
-  .fuel-unit{font-size:13px;color:var(--muted)}
-  .fuel-chg{font-size:15px;font-weight:700}
+  .fuel-page{height:62px;display:flex;flex-direction:column;justify-content:center;padding:0 14px}
+  .fuel-row{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+  .fuel-name{font-size:16px;font-weight:800;letter-spacing:.02em;min-width:64px}
+  .fuel-price{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:800}
+  .fuel-unit{font-size:12px;color:var(--muted)}
+  .fuel-chg{font-size:14px;font-weight:700;margin-left:auto}
   .fuel-chg.up{color:#b42318}
   .fuel-chg.down{color:#067a52}
   @media(prefers-color-scheme:dark){.fuel-chg.up{color:#f97066}.fuel-chg.down{color:#34d399}}
   .fuel-chg.flat{color:var(--muted-2)}
-  .fuel-budi{font-size:14px;color:var(--muted);margin-top:5px;min-height:1.4em}
-  .fuel-dots{display:flex;gap:6px;justify-content:center;margin-top:9px}
-  .fuel-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .3s}
-  .fuel-dot.on{background:var(--accent);width:20px;border-radius:99px}
+  .fuel-budi{font-size:12.5px;color:var(--muted);margin-top:2px;min-height:1.35em}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -292,7 +289,6 @@
       </div>
     </div>
     <div class="fuel-viewport" id="fuelViewport" tabindex="0" role="button" aria-label="Malaysia fuel prices — activate for next fuel"><div class="fuel-track" id="fuelTrack"></div></div>
-    <div class="fuel-dots" id="fuelDots" aria-hidden="true"></div>
     <p class="src-foot"><span id="fuelMeta"></span></p>
   </section>
 
@@ -1368,15 +1364,13 @@
      good (still current-week) prices in place. ============ */
   var fuelPage = 0, fuelTimer = null;
   function fuelShow(){
-    var track = $('fuelTrack'), dots = $('fuelDots');
+    var track = $('fuelTrack');
     if(!track || !track.children.length) return;
     fuelPage = ((fuelPage % track.children.length) + track.children.length) % track.children.length;
-    track.style.transform = 'translateY(-' + (fuelPage * 104) + 'px)';
+    track.style.transform = 'translateY(-' + (fuelPage * 62) + 'px)';
     var vp = $('fuelViewport'), cur = track.children[fuelPage];
     if(vp && cur) vp.setAttribute('aria-label',
       cur.textContent.replace(/\s+/g, ' ').trim() + ' — activate for next fuel');
-    if(dots) for(var k = 0; k < dots.children.length; k++)
-      dots.children[k].className = 'fuel-dot' + (k === fuelPage ? ' on' : '');
   }
   function fuelFlipStart(){
     fuelFlipStop();
@@ -1401,9 +1395,29 @@
         e.preventDefault(); fuelPage++; fuelShow(); fuelFlipStart();
       }
     });
+    // Swipe up/down on touch, mouse wheel on desktop — both flip pages.
+    var startY = null, swiped = false, wheelAt = 0;
+    vp.addEventListener('pointerdown', function(e){ startY = e.clientY; swiped = false; });
+    vp.addEventListener('pointerup', function(e){
+      if(startY == null) return;
+      var dy = e.clientY - startY;
+      startY = null;
+      if(Math.abs(dy) < 24) return;
+      swiped = true;
+      fuelPage += (dy < 0 ? 1 : -1);
+      fuelShow(); fuelFlipStart();
+    });
+    vp.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var now = Date.now();
+      if(now - wheelAt < 400 || Math.abs(e.deltaY) < 4) return;
+      wheelAt = now;
+      fuelPage += (e.deltaY > 0 ? 1 : -1);
+      fuelShow(); fuelFlipStart();
+    }, {passive:false});
     // A long hold is reading time — releasing it must not also flip.
     vp.addEventListener('click', function(){
-      if(Date.now() - downAt > 300) return;
+      if(swiped || Date.now() - downAt > 300) return;
       fuelPage++; fuelShow(); fuelFlipStart();
     });
   })();
@@ -1453,8 +1467,6 @@
         '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' + fuelChgHtml(it.chg) + '</div>' +
         '<div class="fuel-budi">' + (it.budi ? esc(it.budi) : '&nbsp;') + '</div></div>';
     }).join('');
-    var dots = $('fuelDots');
-    if(dots) dots.innerHTML = items.map(function(){ return '<span class="fuel-dot"></span>'; }).join('');
     fuelShow();
     fuelFlipStart();
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
