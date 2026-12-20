@@ -1593,7 +1593,7 @@
     if(!data || typeof data !== 'object'){ if(coreOnly) showCoreNA(); else showDataNA(); return; }
     lastData = Object.assign({}, lastData || {}, data);   // merge, never replace — a core-only refresh carries no holidays/fuel, and dropping them would blank those cards on the next language switch
     ['checkpoints','weather','psi'].forEach(function(k){ if(!(k in data)) delete lastData[k]; });   // but a section this payload omitted is N/A now — the cache must not resurrect its stale value on a language switch
-    try{ if(data.checkpoints) applyCheckpoints(data.checkpoints); else showCheckpointsNA(); }catch(e){ showCheckpointsNA(); }
+    try{ if(data.checkpoints) applyCheckpoints(data.checkpoints); else { showCheckpointsNA(); applyJams(null); } }catch(e){ showCheckpointsNA(); }
     try{ if(data.weather) applyWeather(data.weather); else showWeatherNA(); }catch(e){ showWeatherNA(); }
     try{ if(data.psi) applyPsi(data.psi); else showPsiNA(); }catch(e){ showPsiNA(); }
     if(!coreOnly){
@@ -1625,7 +1625,6 @@
     var b1 = $('cpIncident'); if(b1) b1.style.display = 'none';
     var b2 = $('cpIncidentTuas'); if(b2) b2.style.display = 'none';
     setText('cpUpdated', 'N/A');
-    try{ applyJams(null); }catch(e){}
   }
   function showWeatherNA(){
     ['sg','jb','muar'].forEach(function(k){ WX[k] = Object.assign({}, WX_NA); });
