@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.7 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.8 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -220,33 +220,40 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .loader-text{font-size:14px;color:var(--muted)}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-  /* MY fuel prices — one fuel per page, auto-flipping up every 3s in a
-     loop (hold to pause, tap for next). Big price for phone readability.
-     Up = red, down = green, unchanged = grey dash. */
-  .fuel{margin:14px 0 0}
-  .fuel[hidden]{display:none}
-  .fuel-viewport{height:62px;overflow:hidden;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);touch-action:pan-x pinch-zoom;cursor:pointer}
+  /* Announcement bars — fuel first, then expressway jams. One line each,
+     auto-flipping every 3s (hold to pause, tap/swipe/wheel for next). */
+  .ann-bar{margin:10px 0 0}
+  .ann-bar[hidden]{display:none}
+  .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
+  .fuel-bar .fuel-viewport{background:#eef4ff;border:1px solid #b2ccff}
+  .jam-bar.jam-ok .fuel-viewport{background:#e9f7f0;border:1px solid #bfe3cc}
+  .jam-bar.jam-bad .fuel-viewport{background:#fdecea;border:1px solid #f5b5ae}
+  @media(prefers-color-scheme:dark){
+    .fuel-bar .fuel-viewport{background:#1e1b4b;border-color:#3538cd}
+    .jam-bar.jam-ok .fuel-viewport{background:#12291c;border-color:#1f4630}
+    .jam-bar.jam-bad .fuel-viewport{background:#2a1512;border-color:#5a2a22}
+  }
   .fuel-track{transition:transform .55s cubic-bezier(.4,0,.2,1)}
-  .fuel-page{height:62px;display:flex;flex-direction:column;justify-content:center;padding:0 14px}
-  .fuel-row{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
-  .fuel-name{font-size:16px;font-weight:800;letter-spacing:.02em;min-width:64px}
-  .fuel-price{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:800}
+  .fuel-page{height:50px;display:flex;align-items:center;padding:0 14px}
+  .fuel-row{display:flex;align-items:baseline;gap:9px;white-space:nowrap;width:100%;min-width:0}
+  .bar-tag{font-size:12px;font-weight:800;letter-spacing:.04em;flex:none}
+  .fuel-bar .bar-tag{color:#175cd3}
+  @media(prefers-color-scheme:dark){.fuel-bar .bar-tag{color:#b2ccff}}
+  .fuel-name{font-size:16px;font-weight:800;letter-spacing:.02em}
+  .fuel-price{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800}
   .fuel-unit{font-size:12px;color:var(--muted)}
-  .fuel-chg{font-size:14px;font-weight:700;margin-left:auto}
+  .fuel-budi{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .fuel-chg{font-size:14px;font-weight:700;margin-left:auto;flex:none}
   .fuel-chg.up{color:#b42318}
   .fuel-chg.down{color:#067a52}
   @media(prefers-color-scheme:dark){.fuel-chg.up{color:#f97066}.fuel-chg.down{color:#34d399}}
   .fuel-chg.flat{color:var(--muted-2)}
-  .fuel-budi{font-size:12.5px;color:var(--muted);margin-top:2px;min-height:1.35em}
-  /* Expressway jams — same compact flipping card as fuel. */
-  .jam{margin:14px 0 0}
-  .jam[hidden]{display:none}
   .jam-pill{background:#e23b4a;color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;flex:0 0 auto}
   .jam-seg{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
   .jam-time{margin-left:auto;font-size:12.5px;color:var(--muted);flex:0 0 auto}
-  .jam-clear{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
-  .jam-ok{color:#067a52;font-weight:800}
-  @media(prefers-color-scheme:dark){.jam-ok{color:#34d399}}
+  .jam-clear{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+  .jam-ok-tick{color:#067a52;font-weight:800}
+  @media(prefers-color-scheme:dark){.jam-ok-tick{color:#34d399}}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -275,26 +282,11 @@
     </div>
   </header>
 
-  <!-- MY fuel prices — data.gov.my, auto-flipping card -->
-  <section class="fuel card" id="fuelBlock" aria-labelledby="fuel-h" hidden>
-    <div class="card-head">
-      <div class="card-title">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h14"/><path d="M15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L20 6"/><path d="M8 7h4v4H8z"/></svg></div>
-        <div><h2 id="fuel-h" data-i18n="fuel_title">Malaysia fuel prices</h2><p data-i18n="fuel_sub">Weekly · per litre</p></div>
-      </div>
-    </div>
+  <!-- Announcement bars: fuel first, then expressway jams -->
+  <section class="ann-bar fuel-bar" id="fuelBlock" aria-label="Malaysia fuel prices" hidden>
     <div class="fuel-viewport" id="fuelViewport" tabindex="0" role="button" aria-label="Malaysia fuel prices — activate for next fuel"><div class="fuel-track" id="fuelTrack"></div></div>
-    <p class="src-foot"><span id="fuelMeta"></span></p>
   </section>
-
-  <!-- Expressway jams — LTA Heavy Traffic reports, flipping card -->
-  <section class="jam card" id="jamBlock" aria-labelledby="jam-h" hidden>
-    <div class="card-head">
-      <div class="card-title">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17a6 6 0 0 1 12 0M12 11V7M12 7l3-2M9 21h6"/></svg></div>
-        <div><h2 id="jam-h" data-i18n="jam_title">Expressway jams</h2><p data-i18n="jam_sub">LTA reports · 10 expressways</p></div>
-      </div>
-    </div>
+  <section class="ann-bar jam-bar jam-ok" id="jamBlock" aria-label="Expressway jams" hidden>
     <div class="fuel-viewport" id="jamViewport" tabindex="0" role="button" aria-label="Expressway jams — activate for next report"><div class="fuel-track" id="jamTrack"></div></div>
   </section>
 
@@ -595,7 +587,7 @@
     footer_sources: "Sources:", footer_rights: "All rights reserved.", footer_terms: "Terms & Disclaimer", footer_feedback: "Report a problem",
     header_place: "Singapore / Malaysia (UTC+8)",
     rain_likely: "likely", rain_possible: "possible", rain_unlikely: "unlikely",
-    fuel_title: "Malaysia fuel prices", fuel_sub: "Weekly · per litre", fuel_diesel: "Diesel",
+    fuel_title: "Malaysia fuel prices", fuel_sub: "Weekly · per litre", fuel_tag: "⛽ FUEL", jam_tag: "🛣 JAMS", fuel_diesel: "Diesel",
     fuel_effective: "Effective from {date}", fuel_next: "Next update {date}",
     jam_title: "Expressway jams", jam_sub: "LTA reports · 10 expressways", jam_none: "No expressway jams reported", jam_none_sub: "Only LTA-flagged heavy traffic is shown",
     feels_like: "Feels like {f}°C, H {h}°C / L {l}°C",
@@ -656,7 +648,7 @@
     footer_sources: "来源：", footer_rights: "版权所有。", footer_terms: "条款与免责声明", footer_feedback: "反馈问题",
     header_place: "新加坡 / 马来西亚 (UTC+8)",
     rain_likely: "很可能", rain_possible: "可能", rain_unlikely: "不太可能",
-    fuel_title: "马来西亚油价", fuel_sub: "每周更新 · 每升", fuel_diesel: "柴油",
+    fuel_title: "马来西亚油价", fuel_sub: "每周更新 · 每升", fuel_tag: "⛽ 油价", jam_tag: "🛣 塞车", fuel_diesel: "柴油",
     fuel_effective: "自 {date} 起生效", fuel_next: "下次更新 {date}",
     jam_title: "快速路塞车", jam_sub: "LTA 通告 · 10 条快速路", jam_none: "快速路暂无塞车报告", jam_none_sub: "只显示 LTA 标记的塞车路段",
     feels_like: "体感 {f}° · 最高 {h}° / 最低 {l}°",
@@ -717,7 +709,7 @@
     footer_sources: "Sumber:", footer_rights: "Hak cipta terpelihara.", footer_terms: "Terma & Penafian", footer_feedback: "Laporkan masalah",
     header_place: "Singapura / Malaysia (UTC+8)",
     rain_likely: "kemungkinan besar", rain_possible: "mungkin", rain_unlikely: "tidak mungkin",
-    fuel_title: "Harga minyak Malaysia", fuel_sub: "Mingguan · seliter", fuel_diesel: "Diesel",
+    fuel_title: "Harga minyak Malaysia", fuel_sub: "Mingguan · seliter", fuel_tag: "⛽ MINYAK", jam_tag: "🛣 JEM", fuel_diesel: "Diesel",
     fuel_effective: "Berkuat kuasa dari {date}", fuel_next: "Kemas kini seterusnya {date}",
     jam_title: "Kesesakan lebuh raya", jam_sub: "Laporan LTA · 10 lebuh raya", jam_none: "Lebuh raya tiada kesesakan dilaporkan", jam_none_sub: "Hanya kesesakan yang ditandakan LTA dipaparkan",
     feels_like: "Terasa seperti {f}° · Tertinggi {h}° / Terendah {l}°",
@@ -1354,12 +1346,12 @@
         // of pointing outside the track (blank viewport).
         page = ((page % count) + count) % count;
         track.style.transition = 'none';
-        track.style.transform = 'translateY(-' + ((page + 1) * 62) + 'px)';
+        track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
         label(page);
         return;
       }
       track.style.transition = '';
-      track.style.transform = 'translateY(-' + ((page + 1) * 62) + 'px)';
+      track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
       var real = ((page % count) + count) % count;
       label(real);
       if(page >= count || page < 0){
@@ -1368,7 +1360,7 @@
           if(mySnap !== snap) return;
           page = real;
           track.style.transition = 'none';
-          track.style.transform = 'translateY(-' + ((page + 1) * 62) + 'px)';
+          track.style.transform = 'translateY(-' + ((page + 1) * 50) + 'px)';
         }, 580);
       }
     }
@@ -1435,17 +1427,18 @@
     if(!Array.isArray(jams)){ block.hidden = true; jamFlip.stop(); return; }   // feed failed — unknown, never claim clear
     var pages;
     if(!jams.length){
-      pages = ['<div class="fuel-page"><div class="jam-clear"><span class="jam-ok">✓</span><span>' +
-        esc(t('jam_none')) + '</span></div><div class="fuel-budi">' + esc(t('jam_none_sub')) + '</div></div>'];
+      pages = ['<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('jam_tag')) + '</span>' +
+        '<span class="jam-clear"><span class="jam-ok-tick">✓</span> ' + esc(t('jam_none')) + '</span></div></div>'];
     } else {
       pages = jams.map(function(j){
         var seg = j.towards ? 'towards ' + j.towards : '';
-        return '<div class="fuel-page"><div class="fuel-row"><span class="jam-pill">' + esc(j.road || '') + '</span>' +
-          '<span class="jam-seg">' + esc(seg) + '</span>' +
-          (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div>' +
-          '<div class="fuel-budi">' + esc(j.detail || '') + '</div></div>';
+        return '<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('jam_tag')) + '</span>' +
+          '<span class="jam-pill">' + esc(j.road || '') + '</span>' +
+          '<span class="jam-seg">' + esc((seg + ' ' + (j.detail || '')).trim()) + '</span>' +
+          (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div></div>';
       });
     }
+    block.className = 'ann-bar jam-bar ' + (jams.length ? 'jam-bad' : 'jam-ok');
     block.hidden = false;
     jamFlip.setPages(pages);
   }
@@ -1491,15 +1484,17 @@
       {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
     var pages = items.map(function(it){
-      return '<div class="fuel-page"><div class="fuel-row"><span class="fuel-name">' + esc(it.name) + '</span>' +
-        '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' + fuelChgHtml(it.chg) + '</div>' +
-        '<div class="fuel-budi">' + (it.budi ? esc(it.budi) : '&nbsp;') + '</div></div>';
+      return '<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('fuel_tag')) + '</span>' +
+        '<span class="fuel-name">' + esc(it.name) + '</span>' +
+        '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' +
+        (it.budi ? '<span class="fuel-budi">' + esc(it.budi) + '</span>' : '') + fuelChgHtml(it.chg) + '</div></div>';
     });
-    fuelFlip.setPages(pages);
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
-    setText('fuelMeta', meta);
+    pages.push('<div class="fuel-page"><div class="fuel-row"><span class="bar-tag">' + esc(t('fuel_tag')) + '</span>' +
+      '<span class="fuel-budi">' + esc(meta) + '</span></div></div>');
+    fuelFlip.setPages(pages);
     var block = $('fuelBlock');
     if(block) block.hidden = false;
   }
