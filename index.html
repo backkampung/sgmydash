@@ -239,7 +239,7 @@
      Up = red, down = green, unchanged = grey dash. */
   .fuel{margin:14px 0 0}
   .fuel[hidden]{display:none}
-  .fuel-viewport{height:62px;overflow:hidden;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);touch-action:pan-y;cursor:pointer}
+  .fuel-viewport{height:62px;overflow:hidden;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);touch-action:none;cursor:pointer}
   .fuel-track{transition:transform .55s cubic-bezier(.4,0,.2,1)}
   .fuel-page{height:62px;display:flex;flex-direction:column;justify-content:center;padding:0 14px}
   .fuel-row{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
@@ -1401,9 +1401,29 @@
         e.preventDefault(); fuelPage++; fuelShow(); fuelFlipStart();
       }
     });
+    // Swipe up/down on touch, mouse wheel on desktop — both flip pages.
+    var startY = null, swiped = false, wheelAt = 0;
+    vp.addEventListener('pointerdown', function(e){ startY = e.clientY; swiped = false; });
+    vp.addEventListener('pointerup', function(e){
+      if(startY == null) return;
+      var dy = e.clientY - startY;
+      startY = null;
+      if(Math.abs(dy) < 24) return;
+      swiped = true;
+      fuelPage += (dy < 0 ? 1 : -1);
+      fuelShow(); fuelFlipStart();
+    });
+    vp.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var now = Date.now();
+      if(now - wheelAt < 400 || Math.abs(e.deltaY) < 4) return;
+      wheelAt = now;
+      fuelPage += (e.deltaY > 0 ? 1 : -1);
+      fuelShow(); fuelFlipStart();
+    }, {passive:false});
     // A long hold is reading time — releasing it must not also flip.
     vp.addEventListener('click', function(){
-      if(Date.now() - downAt > 300) return;
+      if(swiped || Date.now() - downAt > 300) return;
       fuelPage++; fuelShow(); fuelFlipStart();
     });
   })();
