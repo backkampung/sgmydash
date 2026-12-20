@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.6 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-20.7 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -74,7 +74,8 @@
   .cp-best[hidden]{display:none}
   .cp-best b{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
   .cp-right{text-align:right;flex:none}
-  .cp-speed-num{display:block;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:24px;white-space:nowrap}
+  .cp-speed-num{display:block;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:23px;white-space:nowrap}
+  .cp-speed-num small{font-size:12px;color:var(--muted);font-weight:600}
   .status{display:block;font-size:14px;font-weight:800;white-space:nowrap}
   .status i{display:none}
   .cp-dir.st-smooth{background:#e9f7f0}.cp-dir.st-smooth .status{color:#067a52}
@@ -324,12 +325,12 @@
         <div class="cp-right"><span class="cp-speed-num">70+ km/h</span><span class="status st-smooth"><i></i><span class="status-label">Smooth</span></span></div>
       </div>
       <div class="cp-dir st-moderate" data-cp="tuas_sg_jb">
-        <div class="cp-main"><span class="cp-name" data-i18n="cp_tuas">Tuas · Second Link</span><span class="cp-dir-name">SG → JB</span>
+        <div class="cp-main"><span class="cp-name" data-i18n="cp_tuas">Tuas</span><span class="cp-dir-name">SG → JB</span>
           <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
         <div class="cp-right"><span class="cp-speed-num">48 km/h</span><span class="status st-moderate"><i></i><span class="status-label">Moderate</span></span></div>
       </div>
       <div class="cp-dir st-busy" data-cp="tuas_jb_sg">
-        <div class="cp-main"><span class="cp-name" data-i18n="cp_tuas">Tuas · Second Link</span><span class="cp-dir-name">JB → SG</span>
+        <div class="cp-main"><span class="cp-name" data-i18n="cp_tuas">Tuas</span><span class="cp-dir-name">JB → SG</span>
           <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
         <div class="cp-right"><span class="cp-speed-num">31 km/h</span><span class="status st-busy"><i></i><span class="status-label">Busy</span></span></div>
       </div>
@@ -546,7 +547,7 @@
     noscript: "Live data needs JavaScript — please enable it. The values below are from 15 Nov 2026.",
     cp_title: "Causeway checkpoints", cp_sub: "Jam or smooth", updated: "Updated",
     na_label: "Unavailable",
-    cp_woodlands: "Woodlands", cp_tuas: "Tuas · Second Link",
+    cp_woodlands: "Woodlands", cp_tuas: "Tuas",
     st_jammed: "Jammed", st_busy: "Busy", st_moderate: "Moderate", st_smooth: "Smooth",
     leg_jammed: "Jammed <20", leg_busy: "Busy 20–39", leg_moderate: "Moderate 40–59", leg_smooth: "Smooth 60+ km/h",
     cp_foot: "Singapore-side approach speeds only — not immigration clearance time.",
@@ -668,7 +669,7 @@
     noscript: "Data langsung memerlukan JavaScript — sila dayakannya. Nilai di bawah adalah dari 15 Nov 2026.",
     cp_title: "Pusat Pemeriksaan Causeway", cp_sub: "Sesak atau lancar", updated: "Dikemas kini",
     na_label: "Tidak tersedia",
-    cp_woodlands: "Woodlands", cp_tuas: "Tuas · Second Link",
+    cp_woodlands: "Woodlands", cp_tuas: "Tuas",
     st_jammed: "Sesak Teruk", st_busy: "Sesak", st_moderate: "Sederhana", st_smooth: "Lancar",
     leg_jammed: "Sesak Teruk <20", leg_busy: "Sesak 20–39", leg_moderate: "Sederhana 40–59", leg_smooth: "Lancar 60+ km/h",
     cp_foot: "Hanya kelajuan pendekatan di sebelah Singapura — bukan masa pelepasan imigresen.",
@@ -983,7 +984,7 @@
       var st = stMap[rawStatus]
         ? {label: t(stMap[rawStatus]), cls: 'st-' + rawStatus}
         : statusForSpeed(speed);   // unknown status — derive it from the speed, never build a class from it
-      var numEl = el.querySelector('.cp-speed-num'); if(numEl) numEl.textContent = (band === 8) ? '70+ km/h' : speed + ' km/h';
+      var numEl = el.querySelector('.cp-speed-num'); if(numEl) numEl.innerHTML = ((band === 8) ? '70+' : speed) + ' <small>km/h</small>';
       var statusEl = el.querySelector('.status');
       el.className = 'cp-dir ' + st.cls;
       if(statusEl){ statusEl.className = 'status ' + st.cls; var lab = statusEl.querySelector('.status-label'); if(lab) lab.textContent = st.label; }
@@ -1060,7 +1061,7 @@
         labelKey = 'bt_tomorrow';
       }
       if(!win){ slot.hidden = true; return; }
-      var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + ' – ' + fmt12(win.end);
+      var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + '–' + fmt12(win.end);
       slot.querySelector('.cp-best-label').textContent = t(labelKey);
       slot.querySelector('.cp-best-time').textContent = when;
       slot.hidden = false;
