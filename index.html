@@ -1467,7 +1467,7 @@
     grid.innerHTML = items.map(function(it){
       return '<div class="fuel-cell">' +
         '<span class="fuel-name">' + esc(it.name) + '</span>' +
-        '<span class="fuel-price">' + esc(it.price) + '</span>' +
+        '<span class="fuel-price">' + esc(it.price) + '<span class="fuel-unit"> /L</span></span>' +
         fuelChgHtml(it.chg) +
         '<div class="fuel-budi">' + (it.budi ? esc(it.budi) + ' /L' : '&nbsp;') + '</div></div>';
     }).join('');
