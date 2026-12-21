@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-21.5 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-21.6 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -44,26 +44,23 @@
   a{color:var(--accent)}
   .wrap{max-width:640px;margin:0 auto;padding:0 16px 32px}
   p{overflow-wrap:break-word}
-  .topbar{background:var(--accent-dark);color:#eafff8;margin:0 -16px;padding:14px 14px 16px;border-radius:0 0 20px 20px;display:flex;flex-direction:column;gap:2px;position:relative;z-index:30}
-  .topbar-row{display:flex;gap:8px;align-items:center;justify-content:center}
-  .topbar h1{font-size:18px;line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:800}
-  .topbar h1 span{color:#facc15}
-  .topbar-title{flex:1;text-align:center;min-width:0}
-  .date-line{text-align:center}
-  .lang-toggle{position:absolute;top:12px;right:12px}
-  #langBtn{font:800 13px "Inter",sans-serif;color:#1e1b4b;background:#fff;border:1px solid #fff;border-radius:999px;padding:0 14px;cursor:pointer;height:36px;min-height:36px}
-  .lang-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:92px;background:#1e1b4b;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:20}
-  .lang-menu button{min-height:44px;display:block;width:100%;text-align:left;font:800 11px "Inter",sans-serif;color:#c3c6f2;background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
-  .lang-menu button:hover{background:rgba(255,255,255,.12);color:#fff}
-  .lang-menu button.active{background:#fff;color:#1e1b4b}
-  .date-line{font-size:12px;color:#c3c6f2;margin-top:3px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0 2px;position:relative;z-index:30}
+  .topbar h1{font-size:20px;line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:800}
+  .topbar h1 span{color:var(--accent)}
+  .date-line{font-size:13px;color:var(--muted);margin-top:2px}
+  .lang-toggle{position:relative;flex:none}
+  #langBtn{font:800 13px "Inter",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 14px;cursor:pointer;height:36px;min-height:36px}
+  .lang-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:92px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:var(--shadow);z-index:20}
+  .lang-menu button{min-height:44px;display:block;width:100%;text-align:left;font:800 13px "Inter",sans-serif;color:var(--muted);background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+  .lang-menu button:hover{background:var(--surface-2);color:var(--ink)}
+  .lang-menu button.active{background:var(--accent);color:#fff}
   .stack{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;min-width:0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
   .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
   .card-title{display:flex;gap:10px;align-items:center;min-width:0}
   .icon{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:0 0 auto}
   .icon svg{width:20px;height:20px}
-  .card-title h2{font-size:16px;margin:0;letter-spacing:-.01em}
+  .card-title h2{font-size:17px;margin:0;letter-spacing:-.01em}
   .card-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
   .src-foot{margin:12px 0 0;font-size:11.5px;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:9px;line-height:1.55}
   .src-foot a{font-weight:600}
@@ -132,7 +129,7 @@
   @keyframes btnpulse{0%,100%{box-shadow:0 0 0 0 rgba(68,76,231,.45)}50%{box-shadow:0 0 0 7px rgba(68,76,231,0)}}
   .tabs{display:flex;gap:8px;margin-bottom:14px}
   .tabs button{flex:1;border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:10px 6px;cursor:pointer;font:700 13px "Inter",sans-serif;color:var(--muted);min-height:44px}
-  .tabs button[aria-selected="true"]{background:var(--accent-dark);color:#fff;border-color:var(--accent-dark)}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
   .wx-main{display:flex;gap:14px;align-items:center}
   .wx-temp{font-family:"JetBrains Mono",monospace;font-size:54px;font-weight:700;letter-spacing:-.05em;line-height:1}
   .wx-cond{font-weight:700;font-size:15.5px}
@@ -206,10 +203,10 @@
   .hol li.hol-year::after{content:"";flex:1;border-top:2px solid var(--accent-soft)}
   .hol li.hol-empty{border-top:0;color:var(--muted);font-size:12.5px;line-height:1.5}
   #holAll{max-height:500px;overflow-y:auto}
-  footer{margin-top:18px;text-align:center;font-size:11.5px;color:var(--muted-2);line-height:1.7}
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--muted-2);line-height:1.6}
   footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   .foot-sources{margin-top:2px;font-size:11px}
-  .foot-legal{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .foot-legal{margin-top:4px}
   .share-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,.28)}
   .share-btn svg{width:20px;height:20px;flex:none}
   @media (prefers-color-scheme:dark){.share-btn{color:#1e1b4b}}
@@ -231,12 +228,15 @@
   .jam-line2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ann-bar[hidden]{display:none}
   .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
-  .fuel-bar .fuel-viewport{height:74px;background:#eef4ff;border:1px solid #b2ccff}
-  .fuel-bar .fuel-page{height:74px;flex-direction:column;align-items:stretch;justify-content:center}
+  .fuel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+  .fuel-cell{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px;min-width:0}
+  .fuel-cell .fuel-name{display:block;font-size:13px;font-weight:800;color:var(--muted)}
+  .fuel-cell .fuel-price{display:block;font-size:21px;margin:3px 0}
+  .fuel-cell .fuel-chg{display:block;margin:0;font-size:13px}
+  .fuel-cell .fuel-budi{font-size:12px}
   .jam-bar.jam-ok .fuel-viewport{background:#e9f7f0;border:1px solid #bfe3cc}
   .jam-bar.jam-bad .fuel-viewport{background:#fdecea;border:1px solid #f5b5ae}
   @media(prefers-color-scheme:dark){
-    .fuel-bar .fuel-viewport{background:#1e1b4b;border-color:#3538cd}
     .jam-bar.jam-ok .fuel-viewport{background:#12291c;border-color:#1f4630}
     .jam-bar.jam-bad .fuel-viewport{background:#2a1512;border-color:#5a2a22}
   }
@@ -274,12 +274,10 @@
   <noscript><div style="background:var(--amber-soft);border:1px solid #ecd28a;border-radius:12px;padding:12px 13px;margin:14px 0 0;font-size:13px;line-height:1.5" data-i18n="noscript">Live data needs JavaScript — please enable it. The values below are from 15 Nov 2026.</div></noscript>
 
   <header class="topbar">
-    <div class="topbar-row">
-      <div class="topbar-title">
-        <h1>SG ⇄ MY <span>Dashboard</span></h1>
-      </div>
+    <div>
+      <h1>SG ⇄ MY <span>Dashboard</span></h1>
+      <div class="date-line" id="headerDate">Sun 15 Nov 2026</div>
     </div>
-    <div class="date-line" id="headerDate">Sun 15 Nov 2026</div>
     <div class="lang-toggle">
       <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">EN ▾</button>
       <div class="lang-menu" id="langMenu" role="menu" hidden>
@@ -291,8 +289,8 @@
   </header>
 
   <!-- Announcement bars: fuel first, then expressway jams -->
-  <section class="ann-bar fuel-bar" id="fuelBlock" aria-label="Malaysia fuel prices" hidden>
-    <div class="fuel-viewport" id="fuelViewport" tabindex="0" role="button" aria-label="Malaysia fuel prices — activate for next fuel"><div class="fuel-track" id="fuelTrack"></div></div>
+  <section class="fuel-bar" id="fuelBlock" aria-label="Malaysia fuel prices" hidden>
+    <div class="fuel-grid" id="fuelGrid"></div>
     <p class="fuel-meta" id="fuelMeta"></p>
   </section>
 
@@ -341,7 +339,7 @@
         <span><i style="background:#d9930d"></i><span data-i18n="leg_moderate">Moderate 40–59</span></span>
         <span><i style="background:#00a87e"></i><span data-i18n="leg_smooth">Smooth 60+ km/h</span></span>
       </div>
-      <p class="src-foot"><span id="bestTimeNote" data-i18n="bt_note" hidden>Based on the past few weeks — usually smooth, not a guarantee.</span> <span data-i18n="cp_foot">Singapore-side approach speeds only — not immigration clearance time.</span></p>
+      <p class="src-foot"><span data-i18n="cp_foot">Approach speeds only, not clearance time. Best times are past patterns, not a guarantee.</span></p>
     </section>
 
     <!-- 2 · CIMB vs Wise -->
@@ -548,7 +546,7 @@
     cp_woodlands: "Woodlands", cp_tuas: "Tuas",
     st_jammed: "Jammed", st_busy: "Busy", st_moderate: "Moderate", st_smooth: "Smooth",
     leg_jammed: "Jammed <20", leg_busy: "Busy 20–39", leg_moderate: "Moderate 40–59", leg_smooth: "Smooth 60+ km/h",
-    cp_foot: "Singapore-side approach speeds only — not immigration clearance time.",
+    cp_foot: "Approach speeds only, not clearance time. Best times are past patterns, not a guarantee.",
     bt_today: "Best today", bt_tomorrow: "Best tomorrow", bt_allday: "All day", share_btn: "Share", share_copied: "Link copied", share_text: "SG ⇄ MY Dashboard — checkpoint speeds, SGD→MYR rates, fuel prices, weather & holidays", bt_note: "Based on the past few weeks — usually smooth, not a guarantee.", lta_advisory: "LTA advisory:", refreshing: "Refreshing…", hol_remaining: "· remaining",
     fx_title: "Send SGD → MYR", fx_sub: "CIMB vs Wise — what the recipient gets",
     fx_compare: "Compare on your amount", fx_send: "You send (SGD)",
@@ -609,7 +607,7 @@
     cp_woodlands: "兀兰", cp_tuas: "大士 · 第二通道",
     st_jammed: "严重拥堵", st_busy: "拥堵", st_moderate: "一般", st_smooth: "顺畅",
     leg_jammed: "严重拥堵 <20", leg_busy: "拥堵 20–39", leg_moderate: "一般 40–59", leg_smooth: "顺畅 60+ km/h",
-    cp_foot: "仅为新加坡一侧的接近路段车速 — 不是通关时间。",
+    cp_foot: "仅为接近路段车速，不是通关时间。最佳时段为过往规律，不保证。",
     bt_today: "今天最佳", bt_tomorrow: "明天最佳", bt_allday: "全天", share_btn: "分享", share_copied: "链接已复制", share_text: "SG ⇄ MY Dashboard — 关卡速度、SGD→MYR 汇率、油价、天气和假期", bt_note: "根据过去几周 — 通常顺畅，不保证。", lta_advisory: "LTA 通告：", refreshing: "刷新中…", hol_remaining: "· 今年剩余",
     fx_title: "汇款 新元 → 马币", fx_sub: "CIMB 对比 Wise — 收款人实际到手",
     fx_compare: "按您的金额比较", fx_send: "您汇出 (新元)",
@@ -670,7 +668,7 @@
     cp_woodlands: "Woodlands", cp_tuas: "Tuas",
     st_jammed: "Sesak Teruk", st_busy: "Sesak", st_moderate: "Sederhana", st_smooth: "Lancar",
     leg_jammed: "Sesak Teruk <20", leg_busy: "Sesak 20–39", leg_moderate: "Sederhana 40–59", leg_smooth: "Lancar 60+ km/h",
-    cp_foot: "Hanya kelajuan pendekatan di sebelah Singapura — bukan masa pelepasan imigresen.",
+    cp_foot: "Kelajuan pendekatan sahaja, bukan masa pelepasan. Masa terbaik berdasarkan corak lalu, bukan jaminan.",
     bt_today: "Terbaik hari ini", bt_tomorrow: "Terbaik esok", bt_allday: "Sepanjang hari", share_btn: "Kongsi", share_copied: "Pautan disalin", share_text: "SG ⇄ MY Dashboard — kelajuan pusat pemeriksaan, kadar SGD→MYR, harga minyak, cuaca & cuti", bt_note: "Berdasarkan beberapa minggu lalu — biasanya lancar, bukan jaminan.", lta_advisory: "Makluman LTA:", refreshing: "Menyegar…", hol_remaining: "· baki tahun ini",
     fx_title: "Hantar SGD → MYR", fx_sub: "CIMB lawan Wise — jumlah yang diterima",
     fx_compare: "Bandingkan dengan jumlah anda", fx_send: "Anda hantar (SGD)",
@@ -1009,10 +1007,10 @@
     return null;
   }
   function toMin(hhmm){ var p = String(hhmm).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
-  function fmt12(hhmm){   // "14:30" -> "2:30 PM", "24:00" -> "12:00 AM"
+  function fmt24(hhmm){   // "9:30" -> "09:30", "24:00" stays "24:00"
     var p = String(hhmm).split(':'); var h = parseInt(p[0], 10);
     if(isNaN(h)) return hhmm;
-    return (h % 12 || 12) + ':' + (p[1] || '00') + (h % 24 < 12 ? 'AM' : 'PM');
+    return (h < 10 ? '0' : '') + h + ':' + (p[1] || '00');
   }
   function applyBestTime(best){
     var now = nowSg();
@@ -1036,7 +1034,7 @@
         labelKey = 'bt_tomorrow';
       }
       if(!win){ slot.hidden = true; return; }
-      var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt12(win.start) + '–' + fmt12(win.end);
+      var when = (win.start === '00:00' && win.end === '24:00') ? t('bt_allday') : fmt24(win.start) + '–' + fmt24(win.end);
       slot.querySelector('.cp-best-label').textContent = t(labelKey);
       slot.querySelector('.cp-best-time').textContent = when;
       slot.hidden = false;
@@ -1402,7 +1400,6 @@
     })();
     return { setPages: setPages, stop: stop };
   }
-  var fuelFlip = makeFlipper('fuelViewport', 'fuelTrack', ' — activate for next fuel', 74);
   var jamFlip = makeFlipper('jamViewport', 'jamTrack', ' — activate for next report', 64);
   function applyJams(jams){
     var block = $('jamBlock');
@@ -1458,8 +1455,8 @@
     var ron95 = fuelFmt(f.ron95), ron97 = fuelFmt(f.ron97), diesel = fuelFmt(f.diesel);
     if(ron95 == null || ron97 == null || diesel == null) return;
     var chg = (f.change && typeof f.change === 'object') ? f.change : {};
-    var track = $('fuelTrack');
-    if(!track) return;
+    var grid = $('fuelGrid');
+    if(!grid) return;
     // SKPS/SKDS (commercial-vehicle schemes) and East Malaysia diesel (same
     // price as Peninsular since the 1 Jul 2026 unification) are not shown.
     var items = [
@@ -1467,18 +1464,17 @@
       {name:'RON97', price:ron97, chg:chg.ron97, budi:''},
       {name:t('fuel_diesel'), price:diesel, chg:chg.diesel, budi:(fuelFmt(f.diesel_budi) != null ? 'BUDI ' + fuelFmt(f.diesel_budi) : '')}
     ];
-    var pages = items.map(function(it){
-      return '<div class="fuel-page"><div class="fuel-row">' +
+    grid.innerHTML = items.map(function(it){
+      return '<div class="fuel-cell">' +
         '<span class="fuel-name">' + esc(it.name) + '</span>' +
-        '<span class="fuel-price">' + esc(it.price) + '</span><span class="fuel-unit">/L</span>' +
-        fuelChgHtml(it.chg) + '</div>' +
+        '<span class="fuel-price">' + esc(it.price) + '<span class="fuel-unit"> /L</span></span>' +
+        fuelChgHtml(it.chg) +
         '<div class="fuel-budi">' + (it.budi ? esc(it.budi) + ' /L' : '&nbsp;') + '</div></div>';
-    });
+    }).join('');
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
     if(next) meta += ' · ' + t('fuel_next').replace('{date}', next);
     setText('fuelMeta', meta);
-    fuelFlip.setPages(pages);
     var block = $('fuelBlock');
     if(block) block.hidden = false;
   }
