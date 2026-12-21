@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-21.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-21.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -39,6 +39,8 @@
   *{box-sizing:border-box}
   body{margin:0;padding-bottom:24px;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
   button,input{min-height:2.25rem}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{overflow-wrap:break-word}
   a{color:var(--accent)}
   .wrap{max-width:640px;margin:0 auto;padding:0 16px 32px}
   p{overflow-wrap:break-word}
@@ -49,9 +51,9 @@
   .topbar-title{flex:1;text-align:center;min-width:0}
   .date-line{text-align:center}
   .lang-toggle{position:absolute;top:12px;right:12px}
-  #langBtn{font:800 11px "Inter",sans-serif;color:#1e1b4b;background:#fff;border:1px solid #fff;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:26px}
+  #langBtn{font:800 11px "Inter",sans-serif;color:#1e1b4b;background:#fff;border:1px solid #fff;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:44px}
   .lang-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:92px;background:#1e1b4b;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:20}
-  .lang-menu button{display:block;width:100%;text-align:left;font:800 11px "Inter",sans-serif;color:#c3c6f2;background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+  .lang-menu button{min-height:44px;display:block;width:100%;text-align:left;font:800 11px "Inter",sans-serif;color:#c3c6f2;background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
   .lang-menu button:hover{background:rgba(255,255,255,.12);color:#fff}
   .lang-menu button.active{background:#fff;color:#1e1b4b}
   .date-line{font-size:12px;color:#c3c6f2;margin-top:3px}
@@ -65,7 +67,7 @@
   .card-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
   .src-foot{margin:12px 0 0;font-size:11.5px;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:9px;line-height:1.55}
   .src-foot a{font-weight:600}
-  .cp-dir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;margin-top:7px;background:var(--surface-2);border:1px solid var(--line)}
+  .cp-dir{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;margin-top:7px;background:var(--surface-2);border:1px solid var(--line)}
   .cp-dir:first-of-type{margin-top:0}
   .cp-main{min-width:0}
   .cp-name{font-weight:800;font-size:16px}
@@ -110,16 +112,16 @@
   .cmp-results{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
   .cmp-box{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--surface-2)}
   .cmp-box.best{border-color:var(--accent);background:var(--accent-soft)}
-  .cmp-box h4{margin:0 0 8px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cmp-box h4{flex-wrap:wrap;margin:0 0 8px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
   .cmp-box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
   .cmp-box dt{color:var(--muted)} .cmp-box dd{margin:0;text-align:right;font-family:"JetBrains Mono",monospace;font-weight:600}
-  .cmp-box .recv{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .cmp-box .recv{flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
   .cmp-box .recv span,.cmp-box .recv b{white-space:nowrap}
   .cmp-box .recv b{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:600}
   .best-tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--accent);color:#fff;padding:4px 8px;border-radius:999px}
-  .rate-type{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--surface);color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:999px;white-space:nowrap}
+  .rate-type{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--surface);color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:999px;white-space:nowrap}
   .cmp-box .recv b .trail{color:var(--muted)}
-  .verdict{margin-top:12px;font-size:13.5px;line-height:1.6;background:var(--amber-soft);border:1px solid #ecd28a;border-radius:12px;padding:11px 13px}
+  .verdict{margin:12px 0;font-size:13.5px;line-height:1.6;background:var(--amber-soft);border:1px solid #ecd28a;border-radius:12px;padding:11px 13px}
   @media(prefers-color-scheme:dark){.verdict{border-color:#5a4718}}
   .rate-refresh-row{margin-top:12px}
   .rate-refresh-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--surface-2);color:var(--muted);border:1.5px solid var(--line);border-radius:12px;padding:12px;font:800 15px "Inter",sans-serif;cursor:pointer;min-height:48px;opacity:.72;transition:opacity .3s ease,background .3s ease,color .3s ease,border-color .3s ease}
@@ -138,7 +140,7 @@
   .wx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
   .wx-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px}
   .wx-cell b{display:block;font-size:15px;margin-top:2px}
-  .wx-cell span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .wx-cell span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .rainbar{height:6px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden}
   .rainbar i{display:block;height:100%;background:#0284c7;border-radius:99px;transition:width .4s ease}
   .rain-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);margin-top:6px}
@@ -163,10 +165,10 @@
   .psi-scale-bar i{display:block;height:100%}
   .psi-marker{position:absolute;top:-5px;width:3px;height:18px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.45);transform:translateX(-50%)}
   .psi-scale-labels{display:flex;margin-top:6px}
-  .psi-scale-labels span{font-size:10px;font-weight:700;color:var(--muted-2);text-align:center}
+  .psi-scale-labels span{font-size:11px;font-weight:700;color:var(--muted-2);text-align:center}
   .psi-scale-labels span:nth-child(1),.psi-scale-labels span:nth-child(2){flex:0 0 12.5%}
   .psi-scale-labels span:nth-child(3),.psi-scale-labels span:nth-child(4),.psi-scale-labels span:nth-child(5){flex:0 0 25%}
-  .psi-row{display:grid;grid-template-columns:58px 1fr 32px;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:13px}
+  .psi-row{display:grid;grid-template-columns:minmax(52px,auto) 1fr minmax(28px,auto);gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:13px}
   .psi-row:first-of-type{border-top:0}
   .bar{height:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
   .bar i{display:block;height:100%;border-radius:99px}
@@ -181,15 +183,15 @@
   .offline-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--amber-soft);border:1px solid #ecd28a;border-radius:14px;padding:12px 13px;margin:14px 0 0;font-size:13px;line-height:1.5}
   @media(prefers-color-scheme:dark){.offline-banner{border-color:#5a4718}}
   .offline-banner[hidden]{display:none}
-  .offline-banner button{flex:0 0 auto;font:800 13px "Inter",sans-serif;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+  .offline-banner button{min-height:44px;flex:0 0 auto;font:800 13px "Inter",sans-serif;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
   .hol-cols h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 6px;display:flex;align-items:center;gap:8px}
   .hol-cols h3:first-child{margin-top:0}
   .hol{list-style:none;margin:0;padding:0}
-  .hol li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13px;align-items:baseline}
+  .hol li{flex-wrap:wrap;display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13px;align-items:baseline}
   .hol li:first-child{border-top:0}
   .hol time{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;min-width:84px}
   .hol .dow{color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}
-  .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:999px;vertical-align:1px;margin-left:6px;white-space:nowrap}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:999px;vertical-align:1px;margin-left:6px;white-space:nowrap}
   .tag-only{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe}
   .tag-replace{background:var(--amber-soft);color:#92400e;border:1px solid #ecd28a}
   .tag-sg{background:#fdecea;color:#b42318;border:1px solid #f5b5ae}
@@ -351,6 +353,7 @@
       <div class="calc">
         <h3 data-i18n="fx_compare">Compare on your amount</h3>
         <div><label for="sendAmt" data-i18n="fx_send">You send (SGD)</label><div class="field"><span>SGD</span><input id="sendAmt" type="number" inputmode="decimal" value="1000" min="0" step="any"></div></div>
+        <p class="verdict" id="verdict"></p>
         <div class="cmp-results">
           <div class="cmp-box" id="cimbBox">
             <h4><span>CIMB Singapore <span class="rate-type" data-i18n="fx_bank_rate">Bank rate</span></span> <span class="best-tag" id="cimbBest" data-i18n="fx_best" hidden>Best</span></h4>
@@ -363,7 +366,6 @@
             <div class="recv"><span data-i18n="fx_recv">Recipient gets</span><b id="wiseRecv">—</b></div>
           </div>
         </div>
-        <p class="verdict" id="verdict"></p>
         <p class="fresh" id="ratesUpdated" style="margin:10px 0 0"><span data-i18n="fx_rates_updated">Rates updated</span> <span id="ratesUpdatedAt">—</span></p>
         <div class="rate-refresh-row">
           <button type="button" id="rateRefreshBtn" class="rate-refresh-btn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg><span id="rateRefreshLabel">Refresh rate</span></button>
