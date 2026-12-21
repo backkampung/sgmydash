@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-21.3 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-21.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -51,7 +51,7 @@
   .topbar-title{flex:1;text-align:center;min-width:0}
   .date-line{text-align:center}
   .lang-toggle{position:absolute;top:12px;right:12px}
-  #langBtn{font:800 13px "Inter",sans-serif;color:#1e1b4b;background:#fff;border:1px solid #fff;border-radius:999px;padding:0 14px;cursor:pointer;height:44px;min-height:44px}
+  #langBtn{font:800 13px "Inter",sans-serif;color:#1e1b4b;background:#fff;border:1px solid #fff;border-radius:999px;padding:0 14px;cursor:pointer;height:36px;min-height:36px}
   .lang-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:92px;background:#1e1b4b;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:20}
   .lang-menu button{min-height:44px;display:block;width:100%;text-align:left;font:800 11px "Inter",sans-serif;color:#c3c6f2;background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
   .lang-menu button:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -1012,7 +1012,7 @@
   function fmt12(hhmm){   // "14:30" -> "2:30 PM", "24:00" -> "12:00 AM"
     var p = String(hhmm).split(':'); var h = parseInt(p[0], 10);
     if(isNaN(h)) return hhmm;
-    return (h % 12 || 12) + ':' + (p[1] || '00') + ' ' + (h % 24 < 12 ? 'AM' : 'PM');
+    return (h % 12 || 12) + ':' + (p[1] || '00') + (h % 24 < 12 ? 'AM' : 'PM');
   }
   function applyBestTime(best){
     var now = nowSg();
