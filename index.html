@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-21.4 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-21.5 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -279,7 +279,7 @@
         <h1>SG ⇄ MY <span>Dashboard</span></h1>
       </div>
     </div>
-    <div class="date-line" id="headerDate">Sun 15 Nov 2026 · Singapore / Malaysia (UTC+8)</div>
+    <div class="date-line" id="headerDate">Sun 15 Nov 2026</div>
     <div class="lang-toggle">
       <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">EN ▾</button>
       <div class="lang-menu" id="langMenu" role="menu" hidden>
@@ -1869,7 +1869,7 @@
   setCity('sg');
 
   /* Header date (live, Asia/Singapore) — no live clock */
-  function setHeaderDate(){ try{ $('headerDate').textContent = new Intl.DateTimeFormat(loc(),{timeZone:'Asia/Singapore', weekday:'short', day:'numeric', month:'short', year:'numeric'}).format(new Date()) + ' · ' + t('header_place'); }catch(e){} }
+  function setHeaderDate(){ try{ $('headerDate').textContent = new Intl.DateTimeFormat(loc(),{timeZone:'Asia/Singapore', weekday:'short', day:'numeric', month:'short', year:'numeric'}).format(new Date()); }catch(e){} }
   setHeaderDate(); setInterval(setHeaderDate, 30000);
 
   /* == card-view tracker == */
