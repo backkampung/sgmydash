@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-21.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-21.3 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -51,7 +51,7 @@
   .topbar-title{flex:1;text-align:center;min-width:0}
   .date-line{text-align:center}
   .lang-toggle{position:absolute;top:12px;right:12px}
-  #langBtn{font:800 11px "Inter",sans-serif;color:#1e1b4b;background:#fff;border:1px solid #fff;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:44px}
+  #langBtn{font:800 13px "Inter",sans-serif;color:#1e1b4b;background:#fff;border:1px solid #fff;border-radius:999px;padding:0 14px;cursor:pointer;height:44px;min-height:44px}
   .lang-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:92px;background:#1e1b4b;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:20}
   .lang-menu button{min-height:44px;display:block;width:100%;text-align:left;font:800 11px "Inter",sans-serif;color:#c3c6f2;background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
   .lang-menu button:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -67,7 +67,7 @@
   .card-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
   .src-foot{margin:12px 0 0;font-size:11.5px;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:9px;line-height:1.55}
   .src-foot a{font-weight:600}
-  .cp-dir{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;margin-top:7px;background:var(--surface-2);border:1px solid var(--line)}
+  .cp-dir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;margin-top:7px;background:var(--surface-2);border:1px solid var(--line)}
   .cp-dir:first-of-type{margin-top:0}
   .cp-main{min-width:0}
   .cp-name{font-weight:800;font-size:16px}
@@ -226,6 +226,9 @@
      auto-flipping every 3s (hold to pause, tap/swipe/wheel for next). */
   .ann-bar{margin:10px 0 0}
   #jamBlock{margin:8px 0 2px}
+  .jam-bar .fuel-viewport{height:64px}
+  .jam-bar .fuel-page{height:64px;flex-direction:column;align-items:stretch;justify-content:center;gap:2px}
+  .jam-line2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ann-bar[hidden]{display:none}
   .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
   .fuel-bar .fuel-viewport{height:74px;background:#eef4ff;border:1px solid #b2ccff}
@@ -353,7 +356,6 @@
       <div class="calc">
         <h3 data-i18n="fx_compare">Compare on your amount</h3>
         <div><label for="sendAmt" data-i18n="fx_send">You send (SGD)</label><div class="field"><span>SGD</span><input id="sendAmt" type="number" inputmode="decimal" value="1000" min="0" step="any"></div></div>
-        <p class="verdict" id="verdict"></p>
         <div class="cmp-results">
           <div class="cmp-box" id="cimbBox">
             <h4><span>CIMB Singapore <span class="rate-type" data-i18n="fx_bank_rate">Bank rate</span></span> <span class="best-tag" id="cimbBest" data-i18n="fx_best" hidden>Best</span></h4>
@@ -852,9 +854,9 @@
   function calcCmp(){
     if(!sendAmt) return;
     var amt = parseFloat(sendAmt.value);
-    var cimbRecvEl = $('cimbRecv'), wiseRecvEl = $('wiseRecv'), verdict = $('verdict');
-    if(!cimbRecvEl || !wiseRecvEl || !verdict) return;   // a missing id must not abort setLang / applyRates mid-way
-    if(!isFinite(amt) || amt <= 0){ cimbRecvEl.textContent='—'; wiseRecvEl.textContent='—'; verdict.textContent=t('verdict_type'); return; }
+    var cimbRecvEl = $('cimbRecv'), wiseRecvEl = $('wiseRecv');
+    if(!cimbRecvEl || !wiseRecvEl) return;   // a missing id must not abort setLang / applyRates mid-way
+    if(!isFinite(amt) || amt <= 0){ cimbRecvEl.textContent='—'; wiseRecvEl.textContent='—'; return; }
     // No live rate — show — while still loading, N/A only once a fetch has really failed.
     var cimbOk = (CIMB_RATE != null && !isNaN(CIMB_RATE));
     var wiseOk = (MID_RATE != null && !isNaN(MID_RATE));
@@ -877,7 +879,6 @@
       setHidden('wiseBest', true);
       toggleBest('cimbBox', false);
       toggleBest('wiseBox', false);
-      verdict.textContent = ratesSettled ? t('verdict_na') : t('verdict_loading');
       return;
     }
     var wf = wiseFee(amt);
@@ -896,15 +897,6 @@
     setHidden('cimbBest', wiseWins);
     toggleBest('wiseBox', wiseWins);
     toggleBest('cimbBox', !wiseWins);
-    var diff = Math.abs(wiseOut - cimbOut);
-    var breakeven = amt - (cimbOut / MID_RATE);
-    // Verdict is built only from fmt() output (numbers) — never interpolate raw strings here.
-    function fillTpl(s){ return s.replace('{diff}', fmt(diff)).replace('{amt}', fmt(amt)).replace('{fee}', fmt(fee)).replace('{breakeven}', fmt(breakeven)); }
-    if(wiseWins){
-      verdict.innerHTML = fillTpl(t('verdict_wise'));
-    } else {
-      verdict.innerHTML = fillTpl(t('verdict_cimb'));
-    }
   }
   if(sendAmt) sendAmt.addEventListener('input', calcCmp);
 
@@ -1411,7 +1403,7 @@
     return { setPages: setPages, stop: stop };
   }
   var fuelFlip = makeFlipper('fuelViewport', 'fuelTrack', ' — activate for next fuel', 74);
-  var jamFlip = makeFlipper('jamViewport', 'jamTrack', ' — activate for next report');
+  var jamFlip = makeFlipper('jamViewport', 'jamTrack', ' — activate for next report', 64);
   function applyJams(jams){
     var block = $('jamBlock');
     if(!block) return;
@@ -1425,8 +1417,9 @@
         var seg = j.towards ? 'towards ' + j.towards : '';
         return '<div class="fuel-page"><div class="fuel-row">' +
           '<span class="jam-pill">' + esc(j.road || '') + '</span>' +
-          '<span class="jam-seg">' + esc((t('jam_heavy') + ' ' + seg + ' ' + (j.detail || '')).trim()) + '</span>' +
-          (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div></div>';
+          '<span class="jam-seg">' + esc(t('jam_heavy')) + '</span>' +
+          (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div>' +
+          '<div class="jam-line2">' + esc((seg + ' ' + (j.detail || '')).trim()) + '</div></div>';
       });
     }
     block.className = 'ann-bar jam-bar ' + (jams.length ? 'jam-bad' : 'jam-ok');
