@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-20.13 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-21.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -223,6 +223,7 @@
   /* Announcement bars — fuel first, then expressway jams. One line each,
      auto-flipping every 3s (hold to pause, tap/swipe/wheel for next). */
   .ann-bar{margin:10px 0 0}
+  #jamBlock{margin:8px 0 2px}
   .ann-bar[hidden]{display:none}
   .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
   .fuel-bar .fuel-viewport{height:74px;background:#eef4ff;border:1px solid #b2ccff}
@@ -289,9 +290,6 @@
     <div class="fuel-viewport" id="fuelViewport" tabindex="0" role="button" aria-label="Malaysia fuel prices — activate for next fuel"><div class="fuel-track" id="fuelTrack"></div></div>
     <p class="fuel-meta" id="fuelMeta"></p>
   </section>
-  <section class="ann-bar jam-bar jam-ok" id="jamBlock" aria-label="Expressway jams" hidden>
-    <div class="fuel-viewport" id="jamViewport" tabindex="0" role="button" aria-label="Expressway jams — activate for next report"><div class="fuel-track" id="jamTrack"></div></div>
-  </section>
 
   <div class="offline-banner" id="offlineBanner" role="alert" hidden>
     <span data-i18n-html="offline"><strong>No internet connection.</strong> Please check your device network, then refresh this page.</span>
@@ -309,6 +307,9 @@
         </div>
       </div>
       <p class="updated"><span data-i18n="updated">Updated</span> <strong id="cpUpdated">15 Nov 2026, 11:45 pm</strong></p>
+      <div class="ann-bar jam-bar jam-ok" id="jamBlock" aria-label="Expressway jams" hidden>
+    <div class="fuel-viewport" id="jamViewport" tabindex="0" role="button" aria-label="Expressway jams — activate for next report"><div class="fuel-track" id="jamTrack"></div></div>
+  </div>
       <div class="cp-dir st-jammed" data-cp="woodlands_sg_jb">
         <div class="cp-main"><span class="cp-name" data-i18n="cp_woodlands">Woodlands</span><span class="cp-dir-name">SG → JB</span>
           <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
@@ -329,8 +330,6 @@
           <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
         <div class="cp-right"><span class="cp-speed-num">31 km/h</span><span class="status st-busy"><i></i><span class="status-label">Busy</span></span></div>
       </div>
-      <div class="incident" id="cpIncident" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentText"></span></div>
-      <div class="incident" id="cpIncidentTuas" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3ZM12 10v4M12 17.5v.5"/></svg><span id="cpIncidentTuasText"></span></div>
       <div class="legend" aria-label="How the status is decided">
         <span><i style="background:#e23b4a"></i><span data-i18n="leg_jammed">Jammed &lt;20</span></span>
         <span><i style="background:#ec7e00"></i><span data-i18n="leg_busy">Busy 20–39</span></span>
@@ -989,21 +988,8 @@
     ['woodlands_sg_jb','woodlands_jb_sg','tuas_sg_jb','tuas_jb_sg'].forEach(function(key){
       if(keys.indexOf(key) === -1) showDirectionNA(document.querySelector('[data-cp="'+key+'"]'));
     });
-    // Per-card LTA advisories, from each card's own directions.
-    // A missing/null incident hides the box — the baked HTML must
-    // not leave a stale advisory on screen.
-    function dirIncident(d){ return (d && typeof d === 'object') ? (d.incident || null) : null; }
-    function setIncident(boxId, textId, msg){
-      var box = $(boxId), txt = $(textId);
-      if(!box || !txt) return;
-      if(msg){ box.style.display=''; txt.innerHTML = '<strong>' + esc(t('lta_advisory')) + '</strong> ' + esc(msg); }
-      else { box.style.display='none'; }
-    }
-    setIncident('cpIncident', 'cpIncidentText',
-      dirIncident(dirs.woodlands_sg_jb) || dirIncident(dirs.woodlands_jb_sg) ||
-      (cp.incident != null ? cp.incident : cp.advisory));
-    setIncident('cpIncidentTuas', 'cpIncidentTuasText',
-      dirIncident(dirs.tuas_sg_jb) || dirIncident(dirs.tuas_jb_sg));
+    // LTA heavy-traffic advisories live only in the jam bar above -
+    // repeating them here duplicated the same message.
     var updTime = fmtTime(cp.updatedAt || cp.snapshotAt);
     setText('cpUpdated', updTime || 'N/A');
   }
