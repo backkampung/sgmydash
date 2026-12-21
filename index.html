@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-21.6 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-21.7 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -42,9 +42,9 @@
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{overflow-wrap:break-word}
   a{color:var(--accent)}
-  .wrap{max-width:640px;margin:0 auto;padding:0 16px 32px}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
   p{overflow-wrap:break-word}
-  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0 2px;position:relative;z-index:30}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;position:relative;z-index:30}
   .topbar h1{font-size:20px;line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:800}
   .topbar h1 span{color:var(--accent)}
   .date-line{font-size:13px;color:var(--muted);margin-top:2px}
@@ -54,26 +54,26 @@
   .lang-menu button{min-height:44px;display:block;width:100%;text-align:left;font:800 13px "Inter",sans-serif;color:var(--muted);background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
   .lang-menu button:hover{background:var(--surface-2);color:var(--ink)}
   .lang-menu button.active{background:var(--accent);color:#fff}
-  .stack{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
-  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
-  .card-title{display:flex;gap:10px;align-items:center;min-width:0}
-  .icon{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:0 0 auto}
+  .stack{display:grid;grid-template-columns:1fr;gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+  .card-head{margin-bottom:12px}
+  .card-title{min-width:0}
+  .icon{display:none}
   .icon svg{width:20px;height:20px}
   .card-title h2{font-size:17px;margin:0;letter-spacing:-.01em}
-  .card-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
-  .src-foot{margin:12px 0 0;font-size:11.5px;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:9px;line-height:1.55}
+  .card-title p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+  .src-foot{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
   .src-foot a{font-weight:600}
-  .cp-dir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;margin-top:7px;background:var(--surface-2);border:1px solid var(--line)}
+  .cp-dir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border-radius:12px;margin-top:8px;background:var(--surface-2);border:1px solid var(--line)}
   .cp-dir:first-of-type{margin-top:0}
   .cp-main{min-width:0}
   .cp-name{font-weight:800;font-size:16px}
   .cp-dir-name{font-weight:700;font-size:13px;color:var(--muted);margin-left:6px;white-space:nowrap}
   .cp-best{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
   .cp-best[hidden]{display:none}
-  .cp-best b{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
+  .cp-best b{color:var(--muted);font-weight:400}
   .cp-right{text-align:right;flex:none}
-  .cp-speed-num{display:block;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:23px;white-space:nowrap}
+  .cp-speed-num{display:block;font-weight:800;font-size:26px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .cp-speed-num small{font-size:12px;color:var(--muted);font-weight:600}
   .status{display:block;font-size:14px;font-weight:800;white-space:nowrap}
   .status i{display:none}
@@ -90,33 +90,35 @@
   .incident{display:flex;gap:8px;align-items:flex-start;margin-top:10px;background:#fdecea;border:1px solid #f5b5ae;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5;color:#7a271a}
   @media(prefers-color-scheme:dark){.incident{background:#2a1512;border-color:#5a2a22;color:#fda29b}}
   .incident svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px}
-  .wx-rain-areas{display:flex;gap:8px;align-items:flex-start;margin-top:10px;background:#fdecea;border:1px solid #f5b5ae;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5;color:#7a271a}
+  .wx-rain-areas{margin-top:12px;background:#fdecea;border:1px solid #f5b5ae;color:#b42318;border-radius:12px;padding:11px 12px;font-size:13.5px}
   @media(prefers-color-scheme:dark){.wx-rain-areas{background:#2a1512;border-color:#5a2a22;color:#fda29b}}
-  .wx-rain-areas svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px}
-  .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
+  .wx-rain-areas svg{display:none}
+  #wxAdvice{display:none}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
-  .legend i{width:8px;height:8px;border-radius:50%}
-  .updated{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
-  .updated strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600}
+  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .updated{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+  .updated strong{color:var(--muted);font-weight:400}
   .fresh{font-size:11px;color:var(--muted-2)}
-  .calc{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:16px}
-  .calc h3{margin:0 0 10px;font-size:14px}
-  label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
-  .field{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:4px 12px}
+  .calc{margin-top:0}
+  .calc h3{display:none}
+  label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+  .field{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px;margin-bottom:12px}
   .field:focus-within{border-color:var(--accent)}
-  .field span{font-weight:800;font-size:13px;color:var(--accent)}
-  .field input{border:0;outline:0;background:transparent;width:100%;font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:600;color:var(--ink);padding:8px 0;min-width:0}
-  .cmp-results{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-  .cmp-box{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--surface-2)}
-  .cmp-box.best{border-color:var(--accent);background:var(--accent-soft)}
-  .cmp-box h4{flex-wrap:wrap;margin:0 0 8px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .cmp-box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
-  .cmp-box dt{color:var(--muted)} .cmp-box dd{margin:0;text-align:right;font-family:"JetBrains Mono",monospace;font-weight:600}
-  .cmp-box .recv{flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .field span{font-weight:800;color:var(--accent)}
+  .field input{border:0;outline:0;background:transparent;width:100%;font-size:19px;font-weight:600;color:var(--ink);padding:9px 0;min-width:0;font-variant-numeric:tabular-nums}
+  .cmp-results{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:520px){.cmp-results{grid-template-columns:1fr}}
+  .cmp-box{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--surface-2)}
+  .cmp-box.best{border-color:var(--accent)}
+  .cmp-box h4{margin:0;font-size:14px;font-weight:800}
+  .cmp-box dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px}
+  .cmp-box dt{color:var(--muted)} .cmp-box dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  .cmp-box .recv{flex-wrap:wrap;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
   .cmp-box .recv span,.cmp-box .recv b{white-space:nowrap}
-  .cmp-box .recv b{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:600}
-  .best-tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--accent);color:#fff;padding:4px 8px;border-radius:999px}
-  .rate-type{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--surface);color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:999px;white-space:nowrap}
+  .cmp-box .recv b{font-size:19px;font-variant-numeric:tabular-nums}
+  .best-tag{font-size:11px;font-weight:800;text-transform:uppercase;background:var(--accent);color:#fff;padding:3px 8px;border-radius:999px;margin-left:6px}
+  .rate-type{display:none}
   .cmp-box .recv b .trail{color:var(--muted)}
   .verdict{margin:12px 0;font-size:13.5px;line-height:1.6;background:var(--amber-soft);border:1px solid #ecd28a;border-radius:12px;padding:11px 13px}
   @media(prefers-color-scheme:dark){.verdict{border-color:#5a4718}}
@@ -128,22 +130,22 @@
   .rate-refresh-btn.busy:disabled{cursor:wait}
   @keyframes btnpulse{0%,100%{box-shadow:0 0 0 0 rgba(68,76,231,.45)}50%{box-shadow:0 0 0 7px rgba(68,76,231,0)}}
   .tabs{display:flex;gap:8px;margin-bottom:14px}
-  .tabs button{flex:1;border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:10px 6px;cursor:pointer;font:700 13px "Inter",sans-serif;color:var(--muted);min-height:44px}
+  .tabs button{flex:1;border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:11px 6px;cursor:pointer;font:700 14px "Inter",sans-serif;color:var(--muted);min-height:44px}
   .tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .wx-main{display:flex;gap:14px;align-items:center}
-  .wx-temp{font-family:"JetBrains Mono",monospace;font-size:54px;font-weight:700;letter-spacing:-.05em;line-height:1}
-  .wx-cond{font-weight:700;font-size:15.5px}
-  .wx-feels{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .wx-main{display:block}
+  .wx-temp{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .wx-cond{font-weight:700;font-size:16px;margin-top:6px}
+  .wx-feels{color:var(--muted);font-size:13px;margin-top:3px}
   .wx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-  .wx-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px}
-  .wx-cell b{display:block;font-size:15px;margin-top:2px}
-  .wx-cell span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .rainbar{height:6px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden}
+  .wx-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px}
+  .wx-cell b{display:block;font-size:16px;margin-top:3px}
+  .wx-cell span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .rainbar{display:none}
   .rainbar i{display:block;height:100%;background:#0284c7;border-radius:99px;transition:width .4s ease}
-  .rain-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);margin-top:6px}
-  .psi-hero{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-  .psi-num{font-family:"JetBrains Mono",monospace;font-size:44px;font-weight:700;line-height:1}
-  .band{font-weight:800;font-size:12.5px;padding:6px 10px;border-radius:999px;background:var(--amber-soft);color:#b54708;border:1px solid #f5d48b}
+  .rain-label{display:none}
+  .psi-hero{display:flex;align-items:baseline;gap:12px}
+  .psi-num{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .band{font-weight:800;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--amber-soft);color:#b54708;border:1px solid #f5d48b}
   .band-good{background:#e6f4ea;color:#067a52;border-color:#bfe3cc}
   .band-moderate{background:#fef7e0;color:#b06000;border-color:#f2dd9a}
   .band-unhealthy{background:#feefe3;color:#b54708;border-color:#f5cf9f}
@@ -157,21 +159,21 @@
     .band-hazardous{background:#2a1512;color:#fda29b;border-color:#5a2a22}
   }
   /* PSI severity scale — five labelled bands, marker at the overall PSI (AccuWeather-style) */
-  .psi-scale{position:relative;margin:14px 0 2px}
-  .psi-scale-bar{position:relative;display:flex;height:8px;border-radius:99px;overflow:hidden}
+  .psi-scale{position:relative;margin-top:14px}
+  .psi-scale-bar{position:relative;display:flex;height:10px;border-radius:99px;overflow:hidden}
   .psi-scale-bar i{display:block;height:100%}
-  .psi-marker{position:absolute;top:-5px;width:3px;height:18px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.45);transform:translateX(-50%)}
-  .psi-scale-labels{display:flex;margin-top:6px}
-  .psi-scale-labels span{font-size:11px;font-weight:700;color:var(--muted-2);text-align:center}
-  .psi-scale-labels span:nth-child(1),.psi-scale-labels span:nth-child(2){flex:0 0 12.5%}
-  .psi-scale-labels span:nth-child(3),.psi-scale-labels span:nth-child(4),.psi-scale-labels span:nth-child(5){flex:0 0 25%}
-  .psi-row{display:grid;grid-template-columns:minmax(52px,auto) 1fr minmax(28px,auto);gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:13px}
+  .psi-marker{display:none}
+  .psi-scale-labels{display:flex;margin-top:5px}
+  .psi-scale-labels span{flex:1;font-size:11px;color:var(--muted);text-align:center;line-height:1.45}
+  
+  
+  .psi-row{display:grid;grid-template-columns:64px 1fr 36px;gap:10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
   .psi-row:first-of-type{border-top:0}
-  .bar{height:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
   .bar i{display:block;height:100%;border-radius:99px}
-  .psi-val{font-family:"JetBrains Mono",monospace;font-weight:600;text-align:right}
-  .note{font-size:12.5px;color:var(--muted-2);line-height:1.55;margin:10px 0 0}
-  .longweekend{display:flex;gap:11px;background:var(--amber-soft);border:1px solid #ecd28a;border-radius:14px;padding:12px 13px;margin-bottom:14px}
+  .psi-val{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+  .longweekend{display:flex;gap:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:12px}
   @media(prefers-color-scheme:dark){.longweekend{border-color:#5a4718}}
   .longweekend strong{font-size:13.5px}
   .longweekend p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
@@ -184,28 +186,28 @@
   .hol-cols h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 6px;display:flex;align-items:center;gap:8px}
   .hol-cols h3:first-child{margin-top:0}
   .hol{list-style:none;margin:0;padding:0}
-  .hol li{flex-wrap:wrap;display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13px;align-items:baseline}
+  .hol li{flex-wrap:wrap;display:flex;gap:10px;padding:11px 2px;border-top:1px dashed var(--line);font-size:15px;align-items:baseline;justify-content:space-between}
   .hol li:first-child{border-top:0}
-  .hol time{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;min-width:84px}
-  .hol .dow{color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}
-  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:999px;vertical-align:1px;margin-left:6px;white-space:nowrap}
-  .tag-only{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe}
-  .tag-replace{background:var(--amber-soft);color:#92400e;border:1px solid #ecd28a}
-  .tag-sg{background:#fdecea;color:#b42318;border:1px solid #f5b5ae}
-  .tag-my{background:#e8effc;color:#175cd3;border:1px solid #b8cdf5}
-  .tag-now{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+  .hol time{order:2;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;text-align:right}
+  .hol .dow{display:none}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:1px;margin-left:6px;white-space:nowrap}
+  .tag-only{background:#f4f0ff;color:#6941c6}
+  .tag-replace{background:var(--amber-soft);color:#92400e}
+  .tag-sg{background:#fdecea;color:#b42318}
+  .tag-my{background:#eef4ff;color:#175cd3}
+  .tag-now{background:#e9f7f0;color:#067a52}
   @media(prefers-color-scheme:dark){.tag-replace{color:#fbbf24;border-color:#5a4718}.tag-sg{background:#2a1512;color:#f97066;border-color:#5a2a22}.tag-my{background:#14213d;color:#84adff;border-color:#2f4a7a}.tag-only{background:#2e1065;color:#c084fc;border-color:#581c87}.tag-now{background:#052e16;color:#4ade80;border-color:#166534}}
   .hol-merged li{align-items:flex-start}
-  .hol-merged .hol-main{flex:1;min-width:0;line-height:1.4}
+  .hol-merged .hol-main{order:1;flex:1;min-width:0;line-height:1.4;font-weight:700}
   .hol-merged .hol-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
-  .hol li.hol-year{border-top:0;padding:14px 0 3px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);align-items:center}
+  .hol li.hol-year{border-top:0;padding:14px 0 2px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);justify-content:flex-start}
   .hol li.hol-year:first-child{padding-top:2px}
-  .hol li.hol-year::after{content:"";flex:1;border-top:2px solid var(--accent-soft)}
+  
   .hol li.hol-empty{border-top:0;color:var(--muted);font-size:12.5px;line-height:1.5}
-  #holAll{max-height:500px;overflow-y:auto}
-  footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--muted-2);line-height:1.6}
+  
+  footer{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
   footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-  .foot-sources{margin-top:2px;font-size:11px}
+  .foot-sources{margin-top:2px;font-size:12px}
   .foot-legal{margin-top:4px}
   .share-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,.28)}
   .share-btn svg{width:20px;height:20px;flex:none}
@@ -222,16 +224,16 @@
   /* Announcement bars — fuel first, then expressway jams. One line each,
      auto-flipping every 3s (hold to pause, tap/swipe/wheel for next). */
   .ann-bar{margin:10px 0 0}
-  #jamBlock{margin:8px 0 2px}
-  .jam-bar .fuel-viewport{height:64px}
+  #jamBlock{margin:0 0 10px}
+  .jam-bar .fuel-viewport{height:64px;border-radius:12px}
   .jam-bar .fuel-page{height:64px;flex-direction:column;align-items:stretch;justify-content:center;gap:2px}
   .jam-line2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ann-bar[hidden]{display:none}
   .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
-  .fuel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+  .fuel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
   .fuel-cell{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px;min-width:0}
   .fuel-cell .fuel-name{display:block;font-size:13px;font-weight:800;color:var(--muted)}
-  .fuel-cell .fuel-price{display:block;font-size:21px;margin:3px 0}
+  .fuel-cell .fuel-price{display:block;font-size:21px;font-weight:800;margin:3px 0;font-variant-numeric:tabular-nums}
   .fuel-cell .fuel-chg{display:block;margin:0;font-size:13px}
   .fuel-cell .fuel-budi{font-size:12px}
   .jam-bar.jam-ok .fuel-viewport{background:#e9f7f0;border:1px solid #bfe3cc}
@@ -247,10 +249,10 @@
   .fuel-bar .bar-tag{color:#175cd3}
   @media(prefers-color-scheme:dark){.fuel-bar .bar-tag{color:#b2ccff}}
   .fuel-name{font-size:16px;font-weight:800;letter-spacing:.02em}
-  .fuel-price{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800}
+  .fuel-price{font-size:20px;font-weight:800}
   .fuel-unit{font-size:12px;color:var(--muted)}
   .fuel-budi{font-size:13px;color:var(--muted);margin-top:3px}
-  .fuel-meta{font-size:11.5px;color:var(--muted-2);text-align:right;margin:4px 2px 0}
+  .fuel-meta{font-size:11.5px;color:var(--muted);text-align:right;margin:6px 2px 14px}
   .fuel-chg{font-size:14px;font-weight:700;margin-left:auto;flex:none}
   .fuel-chg.up{color:#b42318}
   .fuel-chg.down{color:#067a52}
@@ -305,11 +307,9 @@
     <section class="card" id="card-checkpoints" aria-labelledby="cp-h">
       <div class="card-head">
         <div class="card-title">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17a6 6 0 0 1 12 0M12 11V7M12 7l3-2M9 21h6"/></svg></div>
-          <div><h2 id="cp-h" data-i18n="cp_title">Causeway checkpoints</h2><p data-i18n="cp_sub">Jam or smooth</p></div>
+          <div><h2 id="cp-h" data-i18n="cp_title">Causeway checkpoints</h2><p class="updated"><span data-i18n="updated">Updated</span> <strong id="cpUpdated">15 Nov 2026, 11:45 pm</strong> · <span data-i18n="cp_sub">Jam or smooth</span></p></div>
         </div>
       </div>
-      <p class="updated"><span data-i18n="updated">Updated</span> <strong id="cpUpdated">15 Nov 2026, 11:45 pm</strong></p>
       <div class="ann-bar jam-bar jam-ok" id="jamBlock" aria-label="Expressway jams" hidden>
     <div class="fuel-viewport" id="jamViewport" tabindex="0" role="button" aria-label="Expressway jams — activate for next report"><div class="fuel-track" id="jamTrack"></div></div>
   </div>
@@ -346,7 +346,6 @@
     <section class="card" id="card-fx" aria-labelledby="cmp-h">
       <div class="card-head">
         <div class="card-title">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M17 7l-3-3M17 7l-3 3M20 17H7m0 0 3 3M7 17l3-3"/></svg></div>
           <div><h2 id="cmp-h" data-i18n="fx_title">Send SGD → MYR</h2><p data-i18n="fx_sub">CIMB vs Wise — what the recipient gets</p></div>
         </div>
       </div>
@@ -378,8 +377,7 @@
     <section class="card" id="card-weather" aria-labelledby="wx-h">
       <div class="card-head">
         <div class="card-title">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5Z"/></svg></div>
-          <div><h2 id="wx-h" data-i18n="wx_title">Weather</h2><p data-i18n="wx_sub">Singapore · JB · Muar</p></div>
+          <div><h2 id="wx-h" data-i18n="wx_title">Weather</h2><p data-i18n="wx_sub">Source: NEA · OpenWeather</p></div>
         </div>
       </div>
       <div class="tabs" role="tablist" aria-label="Choose city">
@@ -410,33 +408,32 @@
     <section class="card" id="card-psi" aria-labelledby="psi-h">
       <div class="card-head">
         <div class="card-title">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18M6 11c1.5-4 4-6 6-6s4.5 2 6 6M12 15v6M8 21h8"/></svg></div>
-          <div><h2 id="psi-h" data-i18n="psi_title">Air quality — PSI</h2><p data-i18n="psi_sub">Singapore, 24-hour by region</p></div>
+          <div><h2 id="psi-h" data-i18n="psi_title">Singapore PSI</h2><p data-i18n="psi_sub">Air quality</p></div>
         </div>
       </div>
       <div class="psi-hero">
         <div class="psi-num" id="psiOverall">52</div>
-        <div><span class="band" id="psiBand">MODERATE</span><p id="psiAdvice" style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">Normal activities fine.</p></div>
+        <span class="band" id="psiBand">MODERATE</span>
       </div>
-      <div class="psi-scale" aria-hidden="true">
-        <div class="psi-scale-bar">
-          <i style="width:12.5%;background:#00a87e"></i>
-          <i style="width:12.5%;background:#d9930d"></i>
-          <i style="width:25%;background:#ec7e00"></i>
-          <i style="width:25%;background:#e23b4a"></i>
-          <i style="width:25%;background:#991b1b"></i>
-        </div>
-        <b class="psi-marker" id="psiMarker" style="left:13%"></b>
-        <div class="psi-scale-labels"><span data-i18n="psi_good">Good</span><span data-i18n="psi_moderate">Moderate</span><span data-i18n="psi_unhealthy">Unhealthy</span><span data-i18n="psi_vunhealthy">Very Unhealthy</span><span data-i18n="psi_hazardous">Hazardous</span></div>
-      </div>
-      <div id="psiList">
+      <div id="psiList" style="margin-top:12px">
         <div class="psi-row" data-region="central"><span data-i18n="psi_region_central">Central</span><div class="bar"><i style="width:52%;background:#d9930d"></i></div><span class="psi-val">52</span></div>
         <div class="psi-row" data-region="west"><span data-i18n="psi_region_west">West</span><div class="bar"><i style="width:55%;background:#d9930d"></i></div><span class="psi-val">55</span></div>
         <div class="psi-row" data-region="south"><span data-i18n="psi_region_south">South</span><div class="bar"><i style="width:51%;background:#d9930d"></i></div><span class="psi-val">51</span></div>
         <div class="psi-row" data-region="east"><span data-i18n="psi_region_east">East</span><div class="bar"><i style="width:48%;background:#00a87e"></i></div><span class="psi-val">48</span></div>
         <div class="psi-row" data-region="north"><span data-i18n="psi_region_north">North</span><div class="bar"><i style="width:44%;background:#00a87e"></i></div><span class="psi-val">44</span></div>
       </div>
-      <p class="note" id="psiNote" data-i18n="psi_note">0–50 Good · 51–100 Moderate · 101–200 Unhealthy · 201–300 Very Unhealthy · 301+ Hazardous</p>
+      <div class="psi-scale" aria-hidden="true">
+        <div class="psi-scale-bar">
+          <i style="flex:1;background:#00a87e"></i>
+          <i style="flex:1;background:#d9930d"></i>
+          <i style="flex:1;background:#ec7e00"></i>
+          <i style="flex:1;background:#e23b4a"></i>
+          <i style="flex:1;background:#7a271a"></i>
+        </div>
+        <b class="psi-marker" id="psiMarker" style="left:13%"></b>
+        <div class="psi-scale-labels"><span><span data-i18n="psi_good">Good</span><br>0–50</span><span><span data-i18n="psi_moderate">Moderate</span><br>51–100</span><span><span data-i18n="psi_unhealthy">Unhealthy</span><br>101–200</span><span><span data-i18n="psi_vunhealthy">Very Unhealthy</span><br>201–300</span><span><span data-i18n="psi_hazardous">Hazardous</span><br>301+</span></div>
+      </div>
+      <p class="note" id="psiAdvice">Normal activities fine.</p><p class="note" id="psiNote" data-i18n="psi_note" hidden>0–50 Good · 51–100 Moderate · 101–200 Unhealthy · 201–300 Very Unhealthy · 301+ Hazardous</p>
       <p class="src-foot"><span data-i18n="updated">Updated</span> <span id="psiUpdated">15 Nov 2026</span> · <span data-i18n="wx_source">Source:</span> <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg</a> · <a href="https://www.nea.gov.sg/" target="_blank" rel="noopener">NEA</a></p>
     </section>
 
@@ -444,12 +441,10 @@
     <section class="card" id="card-holidays" aria-labelledby="hol-h">
       <div class="card-head">
         <div class="card-title">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
-          <div><h2 id="hol-h" data-i18n="hol_title">Holidays &amp; long weekends</h2><p data-i18n="hol_sub">Singapore · Malaysia · Johor — upcoming only, in date order</p></div>
+          <div><h2 id="hol-h" data-i18n="hol_title">Holidays</h2><p data-i18n="hol_sub">Singapore · Malaysia · Johor — upcoming</p></div>
         </div>
       </div>
       <div class="longweekend">
-        <div style="font-size:20px;line-height:1" aria-hidden="true">★</div>
         <div><strong id="lwTitle">Next long weekend: Christmas — Fri 25 to Sun 27 Dec 2026</strong><p id="lwDetail">Both countries off Fri 25 Dec. Add Mon 28 Dec leave for 4 days.</p></div>
       </div>
       <div class="hol-cols">
@@ -562,19 +557,19 @@
     fx_foot_a: "Wise rate",
     fx_foot_b: "— full precision, used unrounded. Wise fee is an estimate (bank-transfer funding, based on the Wise app, Nov 2026). Sources:",
     fx_foot_c: "Verify in the Wise app before sending.",
-    wx_title: "Weather", wx_sub: "Singapore · JB · Muar",
+    wx_title: "Weather", wx_sub: "Source: NEA · OpenWeather",
     wx_tab_sg: "Singapore", wx_tab_jb: "Johor Bahru", wx_tab_muar: "Muar",
     wx_rain: "Rain chance", wx_hum: "Humidity", wx_wind: "Wind",
     wx_rain_today: "Chance of rain today", wx_source: "Source:", wx_rain_areas: "Rain expected:", wx_rain_more: "and {n} more",
     wx_warm_humid: "warm and humid",
-    psi_title: "Air quality — PSI", psi_sub: "Singapore, 24-hour by region",
+    psi_title: "Singapore PSI", psi_sub: "Air quality",
     psi_region_central: "Central", psi_region_west: "West", psi_region_south: "South",
     psi_region_east: "East", psi_region_north: "North",
     psi_good: "Good", psi_moderate: "Moderate", psi_unhealthy: "Unhealthy",
     psi_vunhealthy: "Very Unhealthy", psi_hazardous: "Hazardous",
     psi_note: "0–50 Good · 51–100 Moderate · 101–200 Unhealthy · 201–300 Very Unhealthy · 301+ Hazardous",
     psi_na: "PSI unavailable.", psi_advice_na: "PSI data unavailable.",
-    hol_title: "Holidays & long weekends", hol_sub: "Singapore · Malaysia · Johor — upcoming only, in date order",
+    hol_title: "Holidays", hol_sub: "Singapore · Malaysia · Johor — upcoming",
     hol_note: "Sunday holidays are replaced on Monday; lunar dates are subject to official announcement.",
     hol_empty: "Enable JavaScript to load live holidays.",
     hol_unavailable: "Holidays unavailable.", hol_lw_na: "Holidays unavailable",
@@ -623,19 +618,19 @@
     fx_foot_a: "Wise 汇率",
     fx_foot_b: "— 完整精度，未四舍五入使用。Wise 费用为预估（银行转账方式，根据 2026 年 11 月 Wise 应用）。来源：",
     fx_foot_c: "汇款前请在 Wise 应用内确认。",
-    wx_title: "天气", wx_sub: "新加坡 · 新山 · 麻坡",
+    wx_title: "天气", wx_sub: "来源：NEA · OpenWeather",
     wx_tab_sg: "新加坡", wx_tab_jb: "新山", wx_tab_muar: "麻坡",
     wx_rain: "降雨概率", wx_hum: "湿度", wx_wind: "风速",
     wx_rain_today: "今日降雨概率", wx_source: "来源：", wx_rain_areas: "预计有雨：", wx_rain_more: "等 {n} 个地区",
     wx_warm_humid: "温暖潮湿",
-    psi_title: "空气质量 — PSI", psi_sub: "新加坡，24 小时分地区",
+    psi_title: "新加坡 PSI", psi_sub: "空气质量",
     psi_region_central: "中部", psi_region_west: "西部", psi_region_south: "南部",
     psi_region_east: "东部", psi_region_north: "北部",
     psi_good: "良好", psi_moderate: "中等", psi_unhealthy: "不健康",
     psi_vunhealthy: "非常不健康", psi_hazardous: "有害",
     psi_note: "0–50 良好 · 51–100 中等 · 101–200 不健康 · 201–300 非常不健康 · 301+ 有害",
     psi_na: "PSI 不可用。", psi_advice_na: "PSI 数据不可用。",
-    hol_title: "假期与长周末", hol_sub: "新加坡 · 马来西亚 · 柔佛 — 仅显示即将到来的假期，按日期排序",
+    hol_title: "假期", hol_sub: "新加坡 · 马来西亚 · 柔佛 — 即将到来",
     hol_note: "星期日的假期顺延至星期一补假；农历日期以官方公布为准。",
     hol_empty: "请启用 JavaScript 以加载实时假期。",
     hol_unavailable: "假期不可用。", hol_lw_na: "假期不可用",
@@ -684,19 +679,19 @@
     fx_foot_a: "Kadar Wise",
     fx_foot_b: "— ketepatan penuh, digunakan tanpa pembundaran. Yuran Wise adalah anggaran (pembiayaan pindahan bank, berdasarkan aplikasi Wise, Nov 2026). Sumber:",
     fx_foot_c: "Sahkan dalam aplikasi Wise sebelum menghantar.",
-    wx_title: "Cuaca", wx_sub: "Singapura · JB · Muar",
+    wx_title: "Cuaca", wx_sub: "Sumber: NEA · OpenWeather",
     wx_tab_sg: "Singapura", wx_tab_jb: "Johor Bahru", wx_tab_muar: "Muar",
     wx_rain: "Peluang hujan", wx_hum: "Kelembapan", wx_wind: "Angin",
     wx_rain_today: "Peluang hujan hari ini", wx_source: "Sumber:", wx_rain_areas: "Hujan dijangka:", wx_rain_more: "dan {n} lagi",
     wx_warm_humid: "panas dan lembap",
-    psi_title: "Kualiti udara — PSI", psi_sub: "Singapura, 24 jam mengikut kawasan",
+    psi_title: "PSI Singapura", psi_sub: "Kualiti udara",
     psi_region_central: "Tengah", psi_region_west: "Barat", psi_region_south: "Selatan",
     psi_region_east: "Timur", psi_region_north: "Utara",
     psi_good: "Baik", psi_moderate: "Sederhana", psi_unhealthy: "Tidak sihat",
     psi_vunhealthy: "Sangat tidak sihat", psi_hazardous: "Berbahaya",
     psi_note: "0–50 Baik · 51–100 Sederhana · 101–200 Tidak sihat · 201–300 Sangat tidak sihat · 301+ Berbahaya",
     psi_na: "PSI tidak tersedia.", psi_advice_na: "Data PSI tidak tersedia.",
-    hol_title: "Cuti & hujung minggu panjang", hol_sub: "Singapura · Malaysia · Johor — hanya yang akan datang, mengikut tarikh",
+    hol_title: "Cuti", hol_sub: "Singapura · Malaysia · Johor — akan datang",
     hol_note: "Cuti hari Ahad diganti pada hari Isnin; tarikh lunar tertakluk kepada pengumuman rasmi.",
     hol_empty: "Dayakan JavaScript untuk memuatkan cuti langsung.",
     hol_unavailable: "Cuti tidak tersedia.", hol_lw_na: "Cuti tidak tersedia",
@@ -1469,7 +1464,7 @@
         '<span class="fuel-name">' + esc(it.name) + '</span>' +
         '<span class="fuel-price">' + esc(it.price) + '<span class="fuel-unit"> /L</span></span>' +
         fuelChgHtml(it.chg) +
-        '<div class="fuel-budi">' + (it.budi ? esc(it.budi) + ' /L' : '&nbsp;') + '</div></div>';
+        '<div class="fuel-budi">' + (it.budi ? esc(it.budi) : '&nbsp;') + '</div></div>';
     }).join('');
     var meta = t('fuel_effective').replace('{date}', fuelDate(f.date));
     var next = fuelNextDate(f.date);
