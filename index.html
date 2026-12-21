@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-21.7 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-21.8 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -185,7 +185,10 @@
   .offline-banner button{min-height:44px;flex:0 0 auto;font:800 13px "Inter",sans-serif;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
   .hol-cols h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 6px;display:flex;align-items:center;gap:8px}
   .hol-cols h3:first-child{margin-top:0}
-  .hol{list-style:none;margin:0;padding:0}
+  .hol{list-style:none;margin:0;padding:0 6px 0 0;max-height:360px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .hol::-webkit-scrollbar{width:6px}
+  .hol::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  .hol::-webkit-scrollbar-track{background:transparent}
   .hol li{flex-wrap:wrap;display:flex;gap:10px;padding:11px 2px;border-top:1px dashed var(--line);font-size:15px;align-items:baseline;justify-content:space-between}
   .hol li:first-child{border-top:0}
   .hol time{order:2;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;text-align:right}
