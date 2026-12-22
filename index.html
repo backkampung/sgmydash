@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-21.8 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-22.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -132,7 +132,10 @@
   .tabs{display:flex;gap:8px;margin-bottom:14px}
   .tabs button{flex:1;border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:11px 6px;cursor:pointer;font:700 14px "Inter",sans-serif;color:var(--muted);min-height:44px}
   .tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .wx-main{display:block}
+  .wx-main{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .wx-main-text{min-width:0;flex:1 1 auto}
+  .wx-icon{flex:0 1 96px;min-width:0}
+  .wx-icon svg{display:block;width:100%;height:auto;max-width:96px}
   .wx-temp{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
   .wx-cond{font-weight:700;font-size:16px;margin-top:6px}
   .wx-feels{color:var(--muted);font-size:13px;margin-top:3px}
@@ -224,30 +227,25 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .loader-text{font-size:14px;color:var(--muted)}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-  /* Announcement bars — fuel first, then expressway jams. One line each,
-     auto-flipping every 3s (hold to pause, tap/swipe/wheel for next). */
-  .ann-bar{margin:10px 0 0}
+  /* Expressway jams — stacked list inside checkpoint card: road pill +
+     Heavy traffic + time right, detail below. All reports shown, no flipping. */
   #jamBlock{margin:0 0 10px}
-  .jam-bar .fuel-viewport{height:64px;border-radius:12px}
-  .jam-bar .fuel-page{height:64px;flex-direction:column;align-items:stretch;justify-content:center;gap:2px}
-  .jam-line2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ann-bar[hidden]{display:none}
-  .fuel-viewport{height:50px;overflow:hidden;border-radius:12px;touch-action:pan-x pinch-zoom;cursor:pointer}
+  #jamBlock[hidden]{display:none}
+  .jam-item{border-radius:12px;padding:11px 12px;font-size:14px;border:1px solid;background:#fdecea;border-color:#f5b5ae;color:#b42318}
+  .jam-item + .jam-item{margin-top:8px}
+  .jam-item.jam-ok{background:#e9f7f0;border-color:#bfe3cc;color:#067a52;font-weight:700;font-size:15px}
+  .jam-head{display:flex;align-items:center;gap:8px;min-width:0}
+  .jam-line2{font-size:13px;opacity:.85;margin-top:2px;line-height:1.45}
+  @media(prefers-color-scheme:dark){
+    .jam-item{background:#2a1512;border-color:#5a2a22;color:#f97066}
+    .jam-item.jam-ok{background:#12291c;border-color:#1f4630;color:#34d399}
+  }
   .fuel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
   .fuel-cell{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px;min-width:0}
   .fuel-cell .fuel-name{display:block;font-size:13px;font-weight:800;color:var(--muted)}
   .fuel-cell .fuel-price{display:block;font-size:21px;font-weight:800;margin:3px 0;font-variant-numeric:tabular-nums}
   .fuel-cell .fuel-chg{display:block;margin:0;font-size:13px}
   .fuel-cell .fuel-budi{font-size:12px}
-  .jam-bar.jam-ok .fuel-viewport{background:#e9f7f0;border:1px solid #bfe3cc}
-  .jam-bar.jam-bad .fuel-viewport{background:#fdecea;border:1px solid #f5b5ae}
-  @media(prefers-color-scheme:dark){
-    .jam-bar.jam-ok .fuel-viewport{background:#12291c;border-color:#1f4630}
-    .jam-bar.jam-bad .fuel-viewport{background:#2a1512;border-color:#5a2a22}
-  }
-  .fuel-track{transition:transform .55s cubic-bezier(.4,0,.2,1)}
-  .fuel-page{height:50px;display:flex;align-items:center;padding:0 14px}
-  .fuel-row{display:flex;align-items:baseline;gap:9px;white-space:nowrap;width:100%;min-width:0}
   .bar-tag{font-size:12px;font-weight:800;letter-spacing:.04em;flex:none}
   .fuel-bar .bar-tag{color:#175cd3}
   @media(prefers-color-scheme:dark){.fuel-bar .bar-tag{color:#b2ccff}}
@@ -261,12 +259,9 @@
   .fuel-chg.down{color:#067a52}
   @media(prefers-color-scheme:dark){.fuel-chg.up{color:#f97066}.fuel-chg.down{color:#34d399}}
   .fuel-chg.flat{color:var(--muted-2)}
-  .jam-pill{background:#e23b4a;color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;flex:0 0 auto}
-  .jam-seg{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
-  .jam-time{margin-left:auto;font-size:12.5px;color:var(--muted);flex:0 0 auto}
-  .jam-clear{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
-  .jam-ok-tick{color:#067a52;font-weight:800}
-  @media(prefers-color-scheme:dark){.jam-ok-tick{color:#34d399}}
+  .jam-pill{background:#b42318;color:#fff;font-weight:800;font-size:13px;padding:2px 8px;border-radius:8px;flex:0 0 auto}
+  .jam-seg{font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jam-time{margin-left:auto;font-size:13px;color:var(--muted);flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 </head>
@@ -313,9 +308,7 @@
           <div><h2 id="cp-h" data-i18n="cp_title">Causeway checkpoints</h2><p class="updated"><span data-i18n="updated">Updated</span> <strong id="cpUpdated">15 Nov 2026, 11:45 pm</strong> · <span data-i18n="cp_sub">Jam or smooth</span></p></div>
         </div>
       </div>
-      <div class="ann-bar jam-bar jam-ok" id="jamBlock" aria-label="Expressway jams" hidden>
-    <div class="fuel-viewport" id="jamViewport" tabindex="0" role="button" aria-label="Expressway jams — activate for next report"><div class="fuel-track" id="jamTrack"></div></div>
-  </div>
+      <div id="jamBlock" aria-label="Expressway jams" hidden></div>
       <div class="cp-dir st-jammed" data-cp="woodlands_sg_jb">
         <div class="cp-main"><span class="cp-name" data-i18n="cp_woodlands">Woodlands</span><span class="cp-dir-name">SG → JB</span>
           <span class="cp-best" hidden>• <span class="cp-best-label"></span> <b class="cp-best-time"></b></span></div>
@@ -389,12 +382,13 @@
         <button type="button" role="tab" aria-selected="false" data-city="muar" data-i18n="wx_tab_muar">Muar</button>
       </div>
       <div class="wx-main">
-        <div class="wx-temp" id="wxTemp">31°</div>
-        <div>
+        <div class="wx-main-text">
+          <div class="wx-temp" id="wxTemp">31°</div>
           <div class="wx-cond" id="wxCond">Thundery showers</div>
           <div class="wx-feels" id="wxFeels">Feels like 36° · H 32° / L 26°</div>
           <div class="wx-feels" id="wxAdvice">Pack an umbrella — heaviest rain mid-afternoon.</div>
         </div>
+        <div class="wx-icon" id="wxIcon" aria-hidden="true"></div>
       </div>
       <div class="wx-grid">
         <div class="wx-cell"><span data-i18n="wx_rain">Rain chance</span><b id="wxRain">70%</b></div>
@@ -815,6 +809,33 @@
   };
   /* Translate a Worker-formatted string at render time (source English is kept in state). */
   function trCond(s){ return trMap(WEATHER_COND, s); }
+  /* Weather condition icon — pure inline SVG beside the big temperature,
+     like a phone home-screen widget. Five variants from the condition
+     string (NEA mapped to OpenWeather wording by the Worker; JB/Muar are
+     OpenWeather directly). Unknown / N/A falls back to a plain cloud. */
+  function wxIconSvg(cond){
+    var c = String(cond || '').toLowerCase();
+    var sun = '<circle cx="66" cy="24" r="16" fill="#fdb022"/>';
+    var sunBig = '<circle cx="48" cy="40" r="20" fill="#fdb022"/>' +
+      '<g stroke="#fdb022" stroke-width="5" stroke-linecap="round">' +
+      '<line x1="48" y1="6" x2="48" y2="14"/><line x1="48" y1="66" x2="48" y2="74"/>' +
+      '<line x1="14" y1="40" x2="22" y2="40"/><line x1="74" y1="40" x2="82" y2="40"/>' +
+      '<line x1="24" y1="16" x2="30" y2="22"/><line x1="66" y1="58" x2="72" y2="64"/>' +
+      '<line x1="72" y1="16" x2="66" y2="22"/><line x1="30" y1="58" x2="24" y2="64"/></g>';
+    var cloud = '<path d="M28 62a16 16 0 1 1 4-31 20 20 0 0 1 38 6 14 14 0 0 1-2 25z" fill="#d0d5dd"/>';
+    var rain = '<g stroke="#444ce7" stroke-width="4" stroke-linecap="round">' +
+      '<line x1="34" y1="68" x2="30" y2="76"/><line x1="50" y1="68" x2="46" y2="76"/>' +
+      '<line x1="66" y1="68" x2="62" y2="76"/></g>';
+    var bolt = '<path d="M52 58 40 76h9l-4 12 16-20h-10l6-10z" fill="#fdb022" transform="translate(0,-8)"/>';
+    var inner;
+    if(c.indexOf('thunder') >= 0) inner = cloud + bolt;
+    else if(c.indexOf('rain') >= 0 || c.indexOf('shower') >= 0 || c.indexOf('drizzle') >= 0) inner = sun + cloud + rain;
+    else if(c.indexOf('clear') >= 0 || c.indexOf('sunny') >= 0 || c.indexOf('fair') >= 0) inner = sunBig;
+    else if(c.indexOf('few clouds') >= 0 || c.indexOf('scattered') >= 0 || c.indexOf('broken') >= 0 || c.indexOf('partly') >= 0) inner = sun + cloud;
+    else inner = cloud;   // overcast / mist / haze / unknown / N/A
+    return '<svg viewBox="0 0 96 80" role="img" aria-hidden="true">' + inner + '</svg>';
+  }
+
   function trHoliday(s){ return trMap(HOLIDAY_NAMES, s); }
   function trFeels(s){
     var m = String(s || '').match(/Feels like\s+(\d+).*?H\s+(\d+).*?L\s+(\d+)/);
@@ -903,6 +924,7 @@
     currentCity = key;
     setText('wxTemp', degC(d.temp));
     setText('wxCond', trCond(d.cond));
+    var wxIc = $('wxIcon'); if(wxIc) wxIc.innerHTML = wxIconSvg(d.cond);
     setText('wxFeels', trFeels(d.feels));
     setText('wxAdvice', trWxAdvice(d.advice));
     setText('wxRain', d.rain);
@@ -1299,127 +1321,31 @@
     }
     renderMergedList($('holAll'), merged, h.school);
   }
-  /* ============ MY fuel prices — data.gov.my, weekly. One fuel per page,
-     auto-flipping up every 3s in a loop; hold to pause, tap for next.
-     Up = red, down = green, unchanged = grey dash — every state has a
-     label. Only updates on valid data — a failed refresh leaves the last
-     good (still current-week) prices in place. ============ */
-  // Shared flipping-card engine (fuel + expressway jams): one page at a
-  // time, auto-flip up every 3s, hold to pause, tap/swipe/wheel/keys to
-  // flip. Track holds clones at both ends ([last, ...pages, first]) so
-  // flipping past either end animates one step, then snaps invisibly to
-  // the real page — an endless loop with no rewind/bounce.
-  function makeFlipper(vpId, trackId, labelSuffix, pageH){ pageH = pageH || 50;
-    var page = 0, timer = null, count = 0, snap = 0;
-    function label(idx){
-      var vp = $(vpId), track = $(trackId), cur = track && track.children[idx + 1];
-      if(vp && cur) vp.setAttribute('aria-label',
-        cur.textContent.replace(/\s+/g, ' ').trim() + labelSuffix);
-    }
-    function show(){
-      var track = $(trackId);
-      if(!track || !count) return;
-      snap++;   // any newer navigation cancels a pending boundary snap
-      if(page > count || page < -1){
-        // Rapid navigation past the single clone — snap instantly instead
-        // of pointing outside the track (blank viewport).
-        page = ((page % count) + count) % count;
-        track.style.transition = 'none';
-        track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
-        label(page);
-        return;
-      }
-      track.style.transition = '';
-      track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
-      var real = ((page % count) + count) % count;
-      label(real);
-      if(page >= count || page < 0){
-        var mySnap = snap;
-        setTimeout(function(){
-          if(mySnap !== snap) return;
-          page = real;
-          track.style.transition = 'none';
-          track.style.transform = 'translateY(-' + ((page + 1) * pageH) + 'px)';
-        }, 580);
-      }
-    }
-    function start(){
-      stop();
-      if(count < 2) return;
-      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      timer = setInterval(function(){ page++; show(); }, 3000);
-    }
-    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
-    function setPages(pages){
-      var track = $(trackId);
-      if(!track || !pages.length) return;
-      count = pages.length;
-      page = ((page % count) + count) % count;
-      track.innerHTML = pages[pages.length - 1] + pages.join('') + pages[0];
-      show(); start();
-    }
-    (function(){
-      var vp = $(vpId);
-      if(!vp) return;
-      var downAt = 0, startY = null, swiped = false, wheelAt = 0;
-      vp.addEventListener('pointerdown', function(e){ downAt = Date.now(); startY = e.clientY; swiped = false; stop(); });
-      // Resume on release/cancel only — pointerleave fires mid-hold if the
-      // pointer drags outside, which would restart flipping during a pause.
-      vp.addEventListener('pointerup', function(e){
-        if(startY != null && Math.abs(e.clientY - startY) >= 24){
-          swiped = true;
-          page += (e.clientY < startY ? 1 : -1);
-          show();
-        }
-        startY = null;
-        start();
-      });
-      vp.addEventListener('pointercancel', start);
-      window.addEventListener('pointerup', start);
-      window.addEventListener('pointercancel', start);
-      vp.addEventListener('keydown', function(e){
-        if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowRight'){
-          e.preventDefault(); page++; show(); start();
-        }
-      });
-      vp.addEventListener('wheel', function(e){
-        e.preventDefault();
-        var now = Date.now();
-        if(now - wheelAt < 400 || Math.abs(e.deltaY) < 4) return;
-        wheelAt = now;
-        page += (e.deltaY > 0 ? 1 : -1);
-        show(); start();
-      }, {passive:false});
-      // A long hold is reading time — releasing it must not also flip.
-      vp.addEventListener('click', function(){
-        if(swiped || Date.now() - downAt > 300) return;
-        page++; show(); start();
-      });
-    })();
-    return { setPages: setPages, stop: stop };
-  }
-  var jamFlip = makeFlipper('jamViewport', 'jamTrack', ' — activate for next report', 64);
+  /* ============ MY fuel prices — data.gov.my, weekly, static three
+     columns. Up = red, down = green, unchanged = grey dash — every state
+     has a label. Only updates on valid data — a failed refresh leaves the
+     last good (still current-week) prices in place. ============ */
+  // Expressway jams: every LTA heavy-traffic report listed stacked —
+  // road pill + Heavy traffic + time right, detail below. No flipping:
+  // one glance shows all of them.
   function applyJams(jams){
     var block = $('jamBlock');
     if(!block) return;
-    if(!Array.isArray(jams)){ block.hidden = true; jamFlip.stop(); return; }   // feed failed — unknown, never claim clear
-    var pages;
+    if(!Array.isArray(jams)){ block.hidden = true; block.innerHTML = ''; return; }   // feed failed — unknown, never claim clear
     if(!jams.length){
-      pages = ['<div class="fuel-page"><div class="fuel-row">' +
-        '<span class="jam-clear"><span class="jam-ok-tick">✓</span> ' + esc(t('jam_none')) + '</span></div></div>'];
+      block.innerHTML = '<div class="jam-item jam-ok">✓ ' + esc(t('jam_none')) + '</div>';
     } else {
-      pages = jams.map(function(j){
+      block.innerHTML = jams.map(function(j){
         var seg = j.towards ? 'towards ' + j.towards : '';
-        return '<div class="fuel-page"><div class="fuel-row">' +
+        var detail = (seg + ' ' + (j.detail || '')).trim();
+        return '<div class="jam-item"><div class="jam-head">' +
           '<span class="jam-pill">' + esc(j.road || '') + '</span>' +
           '<span class="jam-seg">' + esc(t('jam_heavy')) + '</span>' +
           (j.time ? '<span class="jam-time">' + esc(j.time) + '</span>' : '') + '</div>' +
-          '<div class="jam-line2">' + esc((seg + ' ' + (j.detail || '')).trim()) + '</div></div>';
-      });
+          (detail ? '<div class="jam-line2">' + esc(detail) + '</div>' : '') + '</div>';
+      }).join('');
     }
-    block.className = 'ann-bar jam-bar ' + (jams.length ? 'jam-bad' : 'jam-ok');
     block.hidden = false;
-    jamFlip.setPages(pages);
   }
   function fuelFmt(v){ return (v == null || !isFinite(Number(v))) ? null : 'RM' + Number(v).toFixed(2); }
   function fuelChgHtml(chg){
