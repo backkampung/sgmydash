@@ -1792,14 +1792,14 @@
   document.querySelectorAll('[data-jump]').forEach(function(b){
     b.addEventListener('click', function(){
       var el = $(b.getAttribute('data-jump'));
-      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      if(el) el.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
     });
   });
   var topBtn = $('topBtn');
   if(topBtn){
     var onScroll = function(){ topBtn.classList.toggle('show', window.scrollY > 600); };
     window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-    topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+    topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
   }
   var shareBtn = $('shareBtn');
   if(shareBtn) shareBtn.addEventListener('click', function(){
