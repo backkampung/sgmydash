@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- sgmydash page version: 2026-12-22.1 — bump on every deploy so the live version can be confirmed from the served HTML -->
+<!-- sgmydash page version: 2026-12-22.2 — bump on every deploy so the live version can be confirmed from the served HTML -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -218,6 +218,13 @@
   .share-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,.28)}
   .share-btn svg{width:20px;height:20px;flex:none}
   @media (prefers-color-scheme:dark){.share-btn{color:#1e1b4b}}
+  .jump-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:10px;scrollbar-width:none}
+  .jump-chips::-webkit-scrollbar{display:none}
+  .jump-chips button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+  .top-btn{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+  .top-btn.show{opacity:1;pointer-events:auto}
+  .top-btn svg{width:20px;height:20px;flex:none}
+  @media (prefers-color-scheme:dark){.top-btn{color:#1e1b4b}}
   @media (max-width:700px){body{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}}
   /* Loading screen — covers the page until the first data pull finishes,
      so the first paint is never a stale snapshot. Fades out once ready. */
@@ -293,6 +300,14 @@
     <div class="fuel-grid" id="fuelGrid"></div>
     <p class="fuel-meta" id="fuelMeta"></p>
   </section>
+
+  <nav class="jump-chips" aria-label="Jump to section">
+    <button type="button" data-jump="card-checkpoints" data-i18n="nav_cp">Checkpoints</button>
+    <button type="button" data-jump="card-fx" data-i18n="nav_fx">Exchange</button>
+    <button type="button" data-jump="card-weather" data-i18n="nav_wx">Weather</button>
+    <button type="button" data-jump="card-psi">PSI</button>
+    <button type="button" data-jump="card-holidays" data-i18n="nav_hol">Holidays</button>
+  </nav>
 
   <div class="offline-banner" id="offlineBanner" role="alert" hidden>
     <span data-i18n-html="offline"><strong>No internet connection.</strong> Please check your device network, then refresh this page.</span>
@@ -454,6 +469,10 @@
 
   </main>
 
+  <button class="top-btn" id="topBtn" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
   <button class="share-btn" id="shareBtn" type="button" aria-label="Share">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
   </button>
@@ -533,7 +552,7 @@
     offline_refresh: "Refresh",
     loading: "Loading live data…",
     noscript: "Live data needs JavaScript — please enable it. The values below are from 15 Nov 2026.",
-    cp_title: "Causeway checkpoints", cp_sub: "Jam or smooth", updated: "Updated",
+    nav_cp: "Checkpoints", nav_fx: "Exchange", nav_wx: "Weather", nav_hol: "Holidays", top_btn: "Back to top", cp_title: "Causeway checkpoints", cp_sub: "Jam or smooth", updated: "Updated",
     na_label: "Unavailable",
     cp_woodlands: "Woodlands", cp_tuas: "Tuas",
     st_jammed: "Jammed", st_busy: "Busy", st_moderate: "Moderate", st_smooth: "Smooth",
@@ -594,7 +613,7 @@
     offline_refresh: "刷新",
     loading: "正在加载实时数据…",
     noscript: "实时数据需要 JavaScript — 请启用它。以下数值为 2026 年 11 月 15 日的数据。",
-    cp_title: "新柔关卡", cp_sub: "堵还是顺", updated: "更新于",
+    nav_cp: "关卡", nav_fx: "汇率", nav_wx: "天气", nav_hol: "假期", top_btn: "回到顶部", cp_title: "新柔关卡", cp_sub: "堵还是顺", updated: "更新于",
     na_label: "不可用",
     cp_woodlands: "兀兰", cp_tuas: "大士 · 第二通道",
     st_jammed: "严重拥堵", st_busy: "拥堵", st_moderate: "一般", st_smooth: "顺畅",
@@ -655,7 +674,7 @@
     offline_refresh: "Muat Semula",
     loading: "Memuatkan data langsung…",
     noscript: "Data langsung memerlukan JavaScript — sila dayakannya. Nilai di bawah adalah dari 15 Nov 2026.",
-    cp_title: "Pusat Pemeriksaan Causeway", cp_sub: "Sesak atau lancar", updated: "Dikemas kini",
+    nav_cp: "Pusat Pemeriksaan", nav_fx: "Tukaran", nav_wx: "Cuaca", nav_hol: "Cuti", top_btn: "Kembali ke atas", cp_title: "Pusat Pemeriksaan Causeway", cp_sub: "Sesak atau lancar", updated: "Dikemas kini",
     na_label: "Tidak tersedia",
     cp_woodlands: "Woodlands", cp_tuas: "Tuas",
     st_jammed: "Sesak Teruk", st_busy: "Sesak", st_moderate: "Sederhana", st_smooth: "Lancar",
@@ -1708,7 +1727,7 @@
     if(lastRatesAt) setText('ratesUpdatedAt', fmtTime(lastRatesAt) || 'N/A');
     if(lastData) applyData(lastData, false);
     if(lastBestTime) applyBestTime(lastBestTime);   // re-render best-time chips in the new language — same data, no new fetch
-    var sb = $('shareBtn'); if(sb) sb.setAttribute('aria-label', t('share_btn'));
+    var sb = $('shareBtn'); if(sb) sb.setAttribute('aria-label', t('share_btn')); var tb2 = $('topBtn'); if(tb2) tb2.setAttribute('aria-label', t('top_btn'));
   }
   var langBtnEl = document.getElementById('langBtn');
   var langMenuEl = document.getElementById('langMenu');
@@ -1770,6 +1789,18 @@
   Promise.all([loadDataRetry(applyData, showCoreNA, 'core').then(function(data){ if(!data) setText('footerSnapshot', t('footer_data_na')); return loadDataRetry(applyHolidaysSection, showHolidaysNA, 'holidays'); }).then(function(data){ if(!data) showHolidaysNA(); }), loadRatesRetry()]).then(hideLoader, hideLoader);   // hide the loader even if a promise rejects — never block the page forever
   loadBestTime();   // best-time history — once on load, independent of the loader
   // Share button — native share sheet where available, else copy the link.
+  document.querySelectorAll('[data-jump]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = $(b.getAttribute('data-jump'));
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  var topBtn = $('topBtn');
+  if(topBtn){
+    var onScroll = function(){ topBtn.classList.toggle('show', window.scrollY > 600); };
+    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+    topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  }
   var shareBtn = $('shareBtn');
   if(shareBtn) shareBtn.addEventListener('click', function(){
     var url = 'https://sgmydash.backkampung.com/';
