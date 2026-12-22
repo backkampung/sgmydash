@@ -221,8 +221,8 @@
   .jump-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:10px;scrollbar-width:none}
   .jump-chips::-webkit-scrollbar{display:none}
   .jump-chips button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
-  .top-btn{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,.28);opacity:0;pointer-events:none;transition:opacity .25s}
-  .top-btn.show{opacity:1;pointer-events:auto}
+  .top-btn{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,.28);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .top-btn.show{opacity:1;pointer-events:auto;visibility:visible}
   .top-btn svg{width:20px;height:20px;flex:none}
   @media (prefers-color-scheme:dark){.top-btn{color:#1e1b4b}}
   @media (max-width:700px){body{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}}
